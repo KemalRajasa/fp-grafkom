@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-// Material bersama (dibuat sekali). Tahap ini: warna polos; tekstur CC0 ditambahkan oleh loadTextures (Task 12).
+// Material bersama (dibuat sekali). Tahap ini: warna polos; tekstur CC0 ditambahkan oleh loadTextures.
 const COLORS = {
   thatch: 0xc9a25a,
   thatchUnder: 0x7a5a32,
@@ -9,11 +9,12 @@ const COLORS = {
   wood: 0x7a5230,
   woodDark: 0x3e2a18,
   ground: 0x6f7d45,
+  stone: 0x77736c,
 };
 
 let materials = null;
 
-/** @returns {{ thatch, thatchUnder, bamboo, plaster, wood, woodDark, ground }} MeshStandardMaterial bersama */
+/** @returns {{ thatch, thatchUnder, bamboo, plaster, wood, woodDark, ground, stone }} MeshStandardMaterial bersama */
 export function getMaterials() {
   if (!materials) {
     materials = {};
@@ -34,6 +35,7 @@ export const TEXTURE_SETS = {
   plaster: { dir: 'textures/plaster', maps: ['color', 'normal', 'roughness'], tileSize: 3.0 },
   wood: { dir: 'textures/wood', maps: ['color', 'normal', 'roughness'], tileSize: 0.5 },
   ground: { dir: 'textures/ground', maps: ['color', 'normal', 'roughness'], tileSize: 2.0 },
+  stone: { dir: 'textures/stone', maps: ['color', 'normal', 'roughness'], tileSize: 2.0 },
 };
 
 // Material yang memakai tekstur slot lain, dengan warna tint (dikalikan dengan tekstur) agar lebih gelap.
@@ -43,6 +45,7 @@ const SLOT_MATERIALS = {
   plaster: [['plaster', 0xffffff]],
   wood: [['wood', 0xffffff], ['woodDark', 0x5a4838]],
   ground: [['ground', 0xffffff]],
+  stone: [['stone', 0xffffff]],
 };
 
 const MAP_PROPS = { color: 'map', normal: 'normalMap', roughness: 'roughnessMap' };

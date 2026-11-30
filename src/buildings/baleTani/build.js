@@ -3,7 +3,7 @@ import { defaultParams } from './params.js';
 import { validateParams } from './validate.js';
 import { buildWalls } from './walls.js';
 import { getMaterials } from '../../shared/materials.js';
-import { boxWithWorldUV } from '../../shared/wallPanel.js';
+import { namedGroup, box } from '../../shared/parts.js';
 import { createInstancedBoxes } from '../../shared/post.js';
 import { createRoofMesh } from '../../shared/thatch.js';
 import { makeProfiles, roofHeightAt, buildRoofData } from '../../shared/roofMath.js';
@@ -14,20 +14,6 @@ const info = (id) => getPartInfo(NAMA, id);
 
 // Geser kecil agar muka yang seharusnya berimpit tidak sebidang persis (mencegah z-fighting). Bukan ukuran desain.
 const COPLANAR_EPS = 0.005;
-
-function namedGroup(name) {
-  const g = new THREE.Group();
-  g.name = name;
-  return g;
-}
-
-function box(w, h, d, material, position, userData) {
-  const m = new THREE.Mesh(boxWithWorldUV(w, h, d), material);
-  m.position.set(...position);
-  m.castShadow = m.receiveShadow = true;
-  if (userData) m.userData = userData;
-  return m;
-}
 
 function buildFoundation(p, mats) {
   const g = namedGroup('Foundation');

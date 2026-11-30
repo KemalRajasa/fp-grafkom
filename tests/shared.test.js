@@ -67,7 +67,7 @@ test('createInstancedBoxes', () => {
 test('getMaterials singleton dengan semua slot', () => {
   const m = getMaterials();
   expect(getMaterials()).toBe(m);
-  expect(Object.keys(m).sort()).toEqual(['bamboo', 'ground', 'plaster', 'thatch', 'thatchUnder', 'wood', 'woodDark']);
+  expect(Object.keys(m).sort()).toEqual(['bamboo', 'ground', 'plaster', 'stone', 'thatch', 'thatchUnder', 'wood', 'woodDark']);
 });
 
 test('createRoofMesh', () => {

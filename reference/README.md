@@ -83,15 +83,18 @@ Catatan: sumber gambar [isi sumber + URL].
 ### Ukuran (meter, estimasi)
 | Ukuran | Nilai | Sumber |
 |---|---|---|
-| Sisi denah | | |
-| Tinggi pondasi batu | | |
-| Tinggi dinding | | |
-| Jumlah tiang per sisi | | |
-| Tinggi atap utama | | |
-| Jorokan atap | | |
-| Tinggi tiang atap atas | | |
-| Lebar & tinggi atap atas | | |
-| Ukuran pintu (l × t) | | |
+| Sisi denah | 6,0 m (muka luar tiang) | estimasi dari render, disetujui tim 2026-11-30 |
+| Tinggi pondasi batu | 0,8 m; bawah lebih lebar 0,2 m tiap sisi (lihat §D) | estimasi dari render, disetujui tim 2026-11-30 |
+| Tinggi dinding | 1,55 m di atas pondasi | estimasi dari render, disetujui tim 2026-11-30 |
+| Jumlah tiang per sisi | 12 termasuk sudut (44 tiang), penampang 0,15 m | estimasi dari render, disetujui tim 2026-11-30 |
+| Tinggi atap utama | tepi 1,9 m, puncak 3,9 m dari tanah; setengah lebar tepi 3,9 m, puncak 1,0 m; tebal 0,2 m | estimasi dari render, disetujui tim 2026-11-30 |
+| Jorokan atap | 0,9 m dari muka tiang | estimasi dari render, disetujui tim 2026-11-30 |
+| Tinggi tiang atap atas | ±0,6 m; 8 tiang 0,12 m pada persegi bersisi 1,8 m | estimasi dari render, disetujui tim 2026-11-30 |
+| Lebar & tinggi atap atas | lebar 3,0 m; tepi 4,27 m, puncak 5,0 m dari tanah; tebal 0,12 m | estimasi dari render, disetujui tim 2026-11-30 |
+| Ukuran pintu (l × t) | 0,5 × 1,1 m (tanpa daun pintu) | estimasi dari render, disetujui tim 2026-11-30 |
+| Kayu jurai | penampang 0,14 m, menjulur 0,25 m melewati sudut tepi | estimasi dari render, disetujui tim 2026-11-30 |
+
+Ketelitian sekitar ±15%. Nilai yang dipakai program ada di `src/buildings/baleBonter/params.js`.
 
 ---
 
@@ -106,7 +109,8 @@ Rencana: simpan denah/potongan/foto di `reference/interior/` lalu isi tabel ruan
   https://publikasi.mercubuana.ac.id/index.php/virtuvian/article/download/27703/pdf
 - Bale Bonter memiliki pondasi lebih tinggi daripada Bale Tani: IJEET, Universitas Udayana,
   https://ojs.unud.ac.id/index.php/ijeet/article/download/78595/46065/
-  (Perhatikan: render Bale Bonter di folder ini justru menampilkan pondasi batu yang rendah. Putuskan di tahap 2.)
+  (Render Bale Bonter di folder ini menampilkan pondasi batu yang rendah. Keputusan tim 2026-11-30: ikuti catatan
+  jurnal, tinggi pondasi 0,8 m. Angka 0,8 m adalah perkiraan karena jurnalnya belum bisa dibuka.)
 
 ## E. Sumber tekstur (CC0)
 | File di public/textures/ | Sumber | Lisensi |
@@ -126,6 +130,9 @@ Rencana: simpan denah/potongan/foto di `reference/interior/` lalu isi tabel ruan
 | `textures/ground/color.jpg` | Ground 037 (ambientCG), https://ambientcg.com/view?id=Ground037 | CC0 |
 | `textures/ground/normal.jpg` | Ground 037 (ambientCG), https://ambientcg.com/view?id=Ground037 | CC0 |
 | `textures/ground/roughness.jpg` | Ground 037 (ambientCG), https://ambientcg.com/view?id=Ground037 | CC0 |
+| `textures/stone/color.jpg` | Rock Wall 12 (Poly Haven), https://polyhaven.com/a/rock_wall_12 | CC0 |
+| `textures/stone/normal.jpg` | Rock Wall 12 (Poly Haven), https://polyhaven.com/a/rock_wall_12 | CC0 |
+| `textures/stone/roughness.jpg` | Rock Wall 12 (Poly Haven), https://polyhaven.com/a/rock_wall_12 | CC0 |
 
 Catatan: semua 1K JPG, dikompres ulang (kualitas 80–90). Normal map versi OpenGL (`nor_gl` / `NormalGL`).
 Poly Haven dan ambientCG merilis semua asetnya dengan lisensi CC0.

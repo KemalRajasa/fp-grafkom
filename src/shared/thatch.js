@@ -1,33 +1,23 @@
-import * as THREE from 'three';
-
-function toGeometry(part) {
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(part.positions, 3));
-  g.setAttribute('uv', new THREE.BufferAttribute(part.uvs, 2));
-  g.setIndex(new THREE.BufferAttribute(part.indices, 1));
-  g.computeVertexNormals();
-  return g;
-}
+import { meshFromPart, namedGroup } from './parts.js';
 
 /**
- * Mesh atap dari buildRoofData: top/band (alang-alang), bottom (sisi bawah), gable (kayu gelap).
+ * Mesh atap dari data bagian atap: top/cap/band (alang-alang), bottom (sisi bawah), gable (kayu gelap).
+ * Hanya bagian yang ada pada `roofData` yang dibuat.
  * @returns {THREE.Group} bernama 'RoofShell'
  */
 export function createRoofMesh(roofData, materials, userData = {}, gableUserData = {}) {
-  const group = new THREE.Group();
-  group.name = 'RoofShell';
+  const group = namedGroup('RoofShell');
   const parts = [
     ['top', materials.thatch, userData],
+    ['cap', materials.thatch, userData],
     ['bottom', materials.thatchUnder, userData],
     ['band', materials.thatch, userData],
     ['gable', materials.woodDark, gableUserData],
   ];
   for (const [name, material, ud] of parts) {
-    const mesh = new THREE.Mesh(toGeometry(roofData[name]), material);
+    if (!roofData[name]) continue;
+    const mesh = meshFromPart(roofData[name], material, ud);
     mesh.name = name;
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    mesh.userData = { ...ud };
     group.add(mesh);
   }
   return group;
