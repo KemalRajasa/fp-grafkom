@@ -1,0 +1,26 @@
+// Semua ukuran Bale Tani dalam meter. Sumber: reference/README.md §A; nilai bertanda (usul) adalah keputusan
+// desain di docs/superpowers/specs/2026-11-30-tahap-1-bale-tani-design.md §5.3.
+export const defaultParams = {
+  footprint: { width: 5.5, depth: 4.5 }, // X (dinding depan) × Z
+  plinth: { height: 0.6, stepHeight: 0.25, stepOut: 0.3 }, // undakan (usul)
+  wall: { height: 1.5, thickness: 0.05, frame: 0.1 }, // tebal & rangka (usul)
+  door: { width: 0.9, height: 1.2, thickness: 0.04, openAngleDeg: 70 }, // daun pintu (usul)
+  window: { width: 1.1, height: 0.4, sill: 0.7, offsetX: 1.6, bars: 5, barSize: 0.04 },
+  roof: {
+    ridgeHeight: 5.2,
+    ridgeLength: 3.5,
+    ridgeOffsetZ: -0.5, // (usul) bubungan bergeser ke belakang
+    breakHeight: 3.4,
+    breakHalfWidth: 2.8,
+    eaveHeight: 2.1,
+    eaveHalfWidth: 3.9,
+    overhangFront: 0.5, // diputuskan pengguna 2026-11-30 (semula 1,75, lalu 1,0)
+    overhangBack: 0.5,
+    frontProfile: [[0, 1], [0.19, 0.64], [0.43, 0.33], [0.70, 0.14], [1, 0]], // [d, y] README
+    backBreakD: 0.35, // (usul)
+    thickness: 0.2, // (usul)
+    gableHeight: 0.6, // (usul)
+    segmentsSlope: 16,
+    segmentsEdge: 12,
+  },
+};
