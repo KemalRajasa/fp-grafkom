@@ -1,0 +1,54 @@
+import { test, expect } from 'vitest';
+import { updateWalkState, WALK_CONFIG } from '../src/interaction/walk.js';
+
+const C = WALK_CONFIG;
+const S0 = { x: 0, z: 10, vx: 0, vz: 0 };
+const NONE = { forward: false, back: false, left: false, right: false, run: false, yaw: 0 };
+const fwd = { ...NONE, forward: true };
+
+test('konfigurasi sesuai spesifikasi', () => {
+  expect(C).toMatchObject({ eyeHeight: 1.6, walkSpeed: 1.4, runSpeed: 3.0, accel: 8, radius: 0.3, maxDt: 0.1 });
+});
+
+test('maju ke −Z, bertahap menuju walkSpeed', () => {
+  const s = updateWalkState(S0, fwd, 0.05, C, []);
+  expect(s.z).toBeLessThan(10);
+  expect(Math.abs(s.vz)).toBeLessThan(C.walkSpeed);
+  let t = S0;
+  for (let i = 0; i < 100; i++) t = updateWalkState(t, fwd, 0.016, C, []);
+  expect(Math.abs(t.vz)).toBeCloseTo(C.walkSpeed, 2);
+});
+
+test('yaw memutar arah maju (yaw π/2 → maju ke −X)', () => {
+  let t = S0;
+  for (let i = 0; i < 100; i++) t = updateWalkState(t, { ...fwd, yaw: Math.PI / 2 }, 0.016, C, []);
+  expect(t.vx).toBeCloseTo(-C.walkSpeed, 2);
+  expect(t.vz).toBeCloseTo(0, 2);
+});
+
+test('lepas tombol → berhenti halus', () => {
+  let t = { ...S0, vz: -1.4 };
+  const one = updateWalkState(t, NONE, 0.016, C, []);
+  expect(Math.abs(one.vz)).toBeGreaterThan(0.5);
+  for (let i = 0; i < 120; i++) t = updateWalkState(t, NONE, 0.016, C, []);
+  expect(Math.abs(t.vz)).toBeLessThan(0.01);
+});
+
+test('lonjakan dt di-clamp', () => {
+  const s = updateWalkState({ ...S0, vz: -3 }, { ...fwd, run: true }, 5, C, []);
+  expect(Math.abs(s.z - 10)).toBeLessThanOrEqual(C.runSpeed * C.maxDt + 1e-9);
+});
+
+test('diagonal tidak lebih cepat', () => {
+  let t = S0;
+  for (let i = 0; i < 200; i++) t = updateWalkState(t, { ...fwd, right: true }, 0.016, C, []);
+  expect(Math.hypot(t.vx, t.vz)).toBeCloseTo(C.walkSpeed, 2);
+});
+
+test('tertahan dinding, kecepatan sumbu itu nol', () => {
+  const box = { minX: -1, maxX: 1, minZ: -1, maxZ: 1 };
+  let t = { x: 0, z: 1.35, vx: 0, vz: 0 };
+  for (let i = 0; i < 30; i++) t = updateWalkState(t, fwd, 0.016, C, [box]);
+  expect(t.z).toBeCloseTo(1.3, 6);
+  expect(t.vz).toBe(0);
+});

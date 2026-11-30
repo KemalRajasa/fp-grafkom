@@ -23,3 +23,63 @@ export function getMaterials() {
   }
   return materials;
 }
+
+/**
+ * Tekstur CC0 per slot (sumber: reference/README.md §E). tileSize = meter per satu ulangan tekstur;
+ * UV geometri sudah dalam meter. null = tidak ada tekstur, tetap warna polos.
+ */
+export const TEXTURE_SETS = {
+  thatch: { dir: 'textures/thatch', maps: ['color', 'normal', 'roughness'], tileSize: 1.5 },
+  bamboo: { dir: 'textures/bamboo', maps: ['color', 'normal', 'roughness'], tileSize: 1.7 },
+  plaster: { dir: 'textures/plaster', maps: ['color', 'normal', 'roughness'], tileSize: 3.0 },
+  wood: { dir: 'textures/wood', maps: ['color', 'normal', 'roughness'], tileSize: 0.5 },
+  ground: { dir: 'textures/ground', maps: ['color', 'normal', 'roughness'], tileSize: 2.0 },
+};
+
+// Material yang memakai tekstur slot lain, dengan warna tint (dikalikan dengan tekstur) agar lebih gelap.
+const SLOT_MATERIALS = {
+  thatch: [['thatch', 0xffffff], ['thatchUnder', 0x8a7660]],
+  bamboo: [['bamboo', 0xffffff]],
+  plaster: [['plaster', 0xffffff]],
+  wood: [['wood', 0xffffff], ['woodDark', 0x5a4838]],
+  ground: [['ground', 0xffffff]],
+};
+
+const MAP_PROPS = { color: 'map', normal: 'normalMap', roughness: 'roughnessMap' };
+
+/**
+ * Muat tekstur CC0 ke material bersama. Tidak pernah melempar: peta yang gagal dimuat dilewati dan material
+ * tetap berwarna polos. Jangan di-await sebelum render pertama.
+ */
+export async function loadTextures(
+  mats,
+  { baseUrl = import.meta.env?.BASE_URL ?? './', loader = new THREE.TextureLoader(), anisotropy = 1 } = {},
+) {
+  const jobs = [];
+  for (const [slot, set] of Object.entries(TEXTURE_SETS)) {
+    if (!set) continue;
+    for (const kind of set.maps) {
+      jobs.push(
+        loader.loadAsync(`${baseUrl}${set.dir}/${kind}.jpg`).then(
+          (tex) => {
+            tex.colorSpace = kind === 'color' ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+            tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+            tex.repeat.set(1 / set.tileSize, 1 / set.tileSize);
+            tex.anisotropy = anisotropy;
+            tex.needsUpdate = true;
+            for (const [name, tint] of SLOT_MATERIALS[slot]) {
+              const m = mats[name];
+              if (!m) continue;
+              m[MAP_PROPS[kind]] = tex;
+              if (kind === 'color') m.color.setHex(tint);
+              if (kind === 'roughness') m.roughness = 1;
+              m.needsUpdate = true;
+            }
+          },
+          () => {}, // gagal → tetap warna polos (tanpa error di konsol)
+        ),
+      );
+    }
+  }
+  await Promise.all(jobs);
+}
