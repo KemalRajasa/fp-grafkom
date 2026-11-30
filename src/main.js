@@ -2,7 +2,9 @@ import * as THREE from 'three';
 import { createEnvironment } from './scene/environment.js';
 import { createCameraControls } from './interaction/controls.js';
 import { createVillage } from './scene/village.js';
+import { createViews } from './interaction/views.js';
 import { createInfoPanel, createHints, uiVisibility } from './ui/info.js';
+import { createSelector, keyToView } from './ui/selector.js';
 import { setupDebug } from './debug.js';
 import './ui/style.css';
 import { getMaterials, loadTextures } from './shared/materials.js';
@@ -18,8 +20,6 @@ app.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 
 const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 2000);
-camera.position.set(0, 9, 20);
-camera.lookAt(0, 2, 0);
 
 /** Callback per frame: (dt detik) => void. Modul lain mendaftar lewat onUpdate. */
 const updaters = [];
@@ -34,17 +34,39 @@ const environment = createEnvironment(scene, renderer, { bounds: village.bounds 
 loadTextures(getMaterials(), { anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
 
 const ui = document.getElementById('ui');
-const infoPanel = createInfoPanel(ui, 'Bale Tani');
-const hints = createHints(ui);
+const views = createViews(village.buildings);
+const infoPanel = createInfoPanel(ui);
+const hints = createHints(ui, views.length);
+const selector = createSelector(ui, views, (id) => controls.selectView(id));
 setupDebug(scene, village.buildings);
+
+let mode = 'orbit';
+let activeView = views[0];
+function refreshUi() {
+  const visible = uiVisibility(mode, activeView.building);
+  infoPanel.setVisible(visible.info);
+  hints.setVisible(visible.hints);
+  selector.setVisible(visible.selector);
+}
+
 const controls = createCameraControls(camera, renderer, {
   buildings: village.buildings,
-  onModeChange: (mode) => {
-    const v = uiVisibility(mode);
-    infoPanel.setVisible(v.info);
-    hints.setVisible(v.hints);
+  views,
+  onModeChange: (next) => {
+    mode = next;
     hints.setMode(mode);
+    refreshUi();
   },
+  onViewChange: (view) => {
+    activeView = view;
+    infoPanel.setBuilding(view.building);
+    selector.setActive(view.id);
+    refreshUi();
+  },
+});
+window.addEventListener('keydown', (e) => {
+  const id = keyToView(e, views, controls.mode());
+  if (id) controls.selectView(id);
 });
 onUpdate((dt) => environment.update(dt));
 onUpdate((dt) => controls.update(dt));

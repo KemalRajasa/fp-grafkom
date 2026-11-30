@@ -8,7 +8,7 @@
   top: 16px;
   right: 16px;
   width: min(340px, calc(100vw - 32px));
-  max-height: calc(100vh - 32px);
+  max-height: calc(100vh - 104px); /* sisakan ruang untuk tombol tampilan di bawah */
   overflow-y: auto;
   pointer-events: auto;
   background: rgba(250, 244, 232, 0.92);
@@ -52,6 +52,45 @@
   background: rgba(20, 16, 10, 0.55);
   color: #f5efe2;
   font-size: 0.85rem;
+  max-width: calc(50vw - 240px); /* tidak menimpa tombol tampilan di tengah */
+}
+
+.selector {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 6px;
+  border-radius: 10px;
+  background: rgba(20, 16, 10, 0.55);
+  pointer-events: auto;
+}
+
+.selector button {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 6px 14px;
+  border: 1px solid rgba(245, 239, 226, 0.35);
+  border-radius: 7px;
+  background: transparent;
+  color: #f5efe2;
+  cursor: pointer;
+}
+
+.selector button:hover { background: rgba(245, 239, 226, 0.15); }
+.selector button[aria-pressed='true'] { background: #f5efe2; color: #2b2116; font-weight: 600; }
+
+/* Layar sempit: petunjuk selebar layar, tombol di atasnya, panel lebih pendek. */
+@media (max-width: 899px) {
+  .hints { right: 16px; max-width: none; }
+  .selector { bottom: 96px; }
+  .info-panel { max-height: calc(100vh - 200px); }
 }
 
 .hidden { display: none !important; }
