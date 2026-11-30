@@ -10,9 +10,9 @@ const buildingViews = views.slice(1);
 const distance = (a, b) => Math.hypot(...[0, 1, 2].map((k) => a[k] - b[k]));
 
 test('urutan dan label', () => {
-  expect(views.map((w) => w.id)).toEqual(['desa', 'baleTani', 'baleBonter']);
-  expect(views.map((w) => w.label)).toEqual(['Desa', 'Bale Tani', 'Bale Bonter']);
-  expect(views.map((w) => w.building)).toEqual([null, 'Bale Tani', 'Bale Bonter']);
+  expect(views.map((w) => w.id)).toEqual(['desa', 'baleTani', 'baleBonder']);
+  expect(views.map((w) => w.label)).toEqual(['Desa', 'Bale Tani', 'Bale Bonder']);
+  expect(views.map((w) => w.building)).toEqual([null, 'Bale Tani', 'Bale Bonder']);
 });
 
 test('tampilan bangunan dari depan fasad', () => {

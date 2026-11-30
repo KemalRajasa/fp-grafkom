@@ -1,5 +1,5 @@
 import { getBuildingInfo } from '../content/konten.js';
-import { displayText, TODO_TEXT } from '../content/kontenParser.js';
+import { displayText } from '../content/kontenParser.js';
 import { el } from './dom.js';
 
 /** Elemen teks yang diberi gaya "todo" bila nilainya belum diisi. */
@@ -14,19 +14,6 @@ function contentFor(namaIndonesia) {
   for (const [label, v] of [['Deskripsi', info.deskripsi], ['Fungsi', info.fungsi], ['Lokasi', info.lokasi]]) {
     nodes.push(el('dt', '', label), value('dd', v));
   }
-
-  nodes.push(el('dt', '', 'Bagian'));
-  const list = el('ul');
-  for (const part of info.parts) {
-    const li = el('li');
-    const nama = part.namaIndonesia ?? part.id;
-    li.append(el('strong', '', part.namaSasak ? `${nama} (${part.namaSasak})` : nama), document.createTextNode(' — '));
-    li.append(value('span', part.fungsi));
-    list.append(li);
-  }
-  if (info.parts.length === 0) list.append(el('li', 'todo', TODO_TEXT));
-  nodes.push(el('dd', '', ''), list);
-
   nodes.push(el('dt', '', 'Sumber'), value('dd', info.sumber));
   return nodes;
 }

@@ -1,12 +1,12 @@
 import { test, expect } from 'vitest';
 import { keyToView } from '../src/ui/selector.js';
 
-const V = [{ id: 'desa' }, { id: 'baleTani' }, { id: 'baleBonter' }];
+const V = [{ id: 'desa' }, { id: 'baleTani' }, { id: 'baleBonder' }];
 
 test('tombol angka sesuai urutan, baris atas dan numpad', () => {
   expect(keyToView({ code: 'Digit1' }, V, 'orbit')).toBe('desa');
   expect(keyToView({ code: 'Digit2' }, V, 'orbit')).toBe('baleTani');
-  expect(keyToView({ code: 'Numpad3' }, V, 'orbit')).toBe('baleBonter');
+  expect(keyToView({ code: 'Numpad3' }, V, 'orbit')).toBe('baleBonder');
 });
 
 test.each([

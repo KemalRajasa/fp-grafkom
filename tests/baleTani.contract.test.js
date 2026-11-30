@@ -3,7 +3,6 @@ import * as THREE from 'three';
 import { build } from '../src/buildings/baleTani/build.js';
 import { defaultParams } from '../src/buildings/baleTani/params.js';
 import { getMaterials } from '../src/shared/materials.js';
-import { getBuildingInfo } from '../src/content/konten.js';
 
 const g = build();
 g.updateMatrixWorld(true);
@@ -96,9 +95,10 @@ test('material dibagi', () => {
   expect(mats.size).toBeLessThanOrEqual(8);
 });
 
-test('setiap id bagian punya baris di konten.md (salah ketik tertangkap di CI)', () => {
-  const known = new Set(getBuildingInfo('Bale Tani').parts.map((p) => p.id));
-  g.traverse((o) => { if (o.isMesh && o.userData.id) expect(known.has(o.userData.id)).toBe(true); });
+test('id bagian tetap (salah ketik tertangkap di CI)', () => {
+  const ids = new Set();
+  g.traverse((o) => { if (o.isMesh && o.userData.id) ids.add(o.userData.id); });
+  expect([...ids].sort()).toEqual(['atap', 'dinding', 'gable', 'jendela', 'pintu', 'pondasi', 'rangka']);
 });
 
 test('rangka kusen mengisi pita di tepi bukaan (tanpa muka dinding sebidang → tanpa kedip)', () => {

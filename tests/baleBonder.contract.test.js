@@ -1,8 +1,8 @@
 import { test, expect } from 'vitest';
 import * as THREE from 'three';
-import { build } from '../src/buildings/baleBonter/build.js';
-import { defaultParams } from '../src/buildings/baleBonter/params.js';
-import { wallPostPositions, upperFramePositions, upperEaveHeight } from '../src/buildings/baleBonter/layout.js';
+import { build } from '../src/buildings/baleBonder/build.js';
+import { defaultParams } from '../src/buildings/baleBonder/params.js';
+import { wallPostPositions, upperFramePositions, upperEaveHeight } from '../src/buildings/baleBonder/layout.js';
 
 const g = build();
 g.updateMatrixWorld(true);
@@ -19,8 +19,8 @@ const instancedById = (id) => {
 };
 
 test('identitas dan lima group', () => {
-  expect(g.name).toBe('baleBonter');
-  expect(g.userData).toEqual({ id: 'baleBonter', namaIndonesia: 'Bale Bonter', namaSasak: null });
+  expect(g.name).toBe('baleBonder');
+  expect(g.userData).toEqual({ id: 'baleBonder', namaIndonesia: 'Bale Bonder', namaSasak: null });
   for (const n of ['Foundation', 'Structure', 'Walls', 'Roof', 'Interior']) {
     expect(g.children.find((c) => c.name === n)).toBeDefined();
   }
@@ -34,12 +34,11 @@ test('Interior hanya lantai', () => {
   expect(box(i).max.x).toBeCloseTo(3.48, 6);
 });
 
-test('id bagian = baris konten.md, tiap mesh punya 4 kunci', () => {
+test('id bagian tetap, tiap mesh punya 4 kunci', () => {
   const ids = new Set();
   g.traverse((o) => {
     if (o.isMesh && o.userData.id) {
       for (const k of ['id', 'namaIndonesia', 'namaSasak', 'fungsi']) expect(k in o.userData).toBe(true);
-      expect(o.userData.namaIndonesia).not.toBe(o.userData.id);
       ids.add(o.userData.id);
     }
   });

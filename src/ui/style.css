@@ -39,8 +39,7 @@
 .info-panel .body { padding: 8px 16px 14px; font-size: 0.9rem; line-height: 1.45; }
 .info-panel.collapsed .body { display: none; }
 .info-panel dt { font-weight: 600; margin-top: 8px; }
-.info-panel dd { margin: 2px 0 0; }
-.info-panel ul { margin: 4px 0 0; padding-left: 18px; }
+.info-panel dd { margin: 2px 0 0; overflow-wrap: anywhere; } /* URL sumber yang panjang ikut membungkus */
 .info-panel .todo { color: #8a6d3b; font-style: italic; }
 
 .hints {

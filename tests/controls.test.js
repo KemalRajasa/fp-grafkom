@@ -58,19 +58,19 @@ test('awal: tampilan Desa langsung diterapkan, onViewChange sekali', () => {
 
 test('pilih tampilan: meluncur, orbit mati selama meluncur, batas diterapkan saat selesai', () => {
   const { camera, controls, onViewChange, run } = setup();
-  controls.selectView('baleBonter');
-  expect(onViewChange.mock.calls.at(-1)[0].id).toBe('baleBonter');
-  expect(controls.activeView().id).toBe('baleBonter');
+  controls.selectView('baleBonder');
+  expect(onViewChange.mock.calls.at(-1)[0].id).toBe('baleBonder');
+  expect(controls.activeView().id).toBe('baleBonder');
   near(camera.position, view('desa').position);
   run(0.5);
   expect(controls.orbit.enabled).toBe(false);
-  expect(camera.position.distanceTo(new THREE.Vector3(...view('baleBonter').position))).toBeGreaterThan(1);
+  expect(camera.position.distanceTo(new THREE.Vector3(...view('baleBonder').position))).toBeGreaterThan(1);
   run(1);
   expect(controls.orbit.enabled).toBe(true);
-  near(camera.position, view('baleBonter').position);
-  lookingAt(camera, view('baleBonter').target);
-  expect(controls.orbit.minDistance).toBe(view('baleBonter').limits.minDistance);
-  expect(controls.orbit.maxDistance).toBe(view('baleBonter').limits.maxDistance);
+  near(camera.position, view('baleBonder').position);
+  lookingAt(camera, view('baleBonder').target);
+  expect(controls.orbit.minDistance).toBe(view('baleBonder').limits.minDistance);
+  expect(controls.orbit.maxDistance).toBe(view('baleBonder').limits.maxDistance);
 });
 
 test('pilih ulang di tengah luncuran: tanpa lompatan', () => {
@@ -78,7 +78,7 @@ test('pilih ulang di tengah luncuran: tanpa lompatan', () => {
   controls.selectView('baleTani');
   run(0.5);
   const mid = camera.position.clone();
-  controls.selectView('baleBonter');
+  controls.selectView('baleBonder');
   controls.update(1 / 60);
   expect(camera.position.distanceTo(mid)).toBeLessThan(0.1);
 });
@@ -95,14 +95,14 @@ test('mode jalan: pilihan tampilan diabaikan', () => {
   pressF();
   expect(controls.mode()).toBe('walk');
   expect(onModeChange).toHaveBeenLastCalledWith('walk');
-  controls.selectView('baleBonter');
+  controls.selectView('baleBonder');
   expect(controls.activeView().id).toBe('desa');
   expect(onViewChange).toHaveBeenCalledTimes(1);
 });
 
 test('F saat meluncur: luncuran dibatalkan, masuk mode jalan', () => {
   const { camera, controls, pressF, run } = setup();
-  controls.selectView('baleBonter');
+  controls.selectView('baleBonder');
   run(0.3);
   pressF();
   run(1.5);
@@ -112,9 +112,9 @@ test('F saat meluncur: luncuran dibatalkan, masuk mode jalan', () => {
 
 test('keluar mode jalan dari dekat rumah: meluncur kembali ke tampilan aktif tanpa lompatan', () => {
   const { camera, controls, onModeChange, pressF, run } = setup();
-  controls.selectView('baleBonter');
+  controls.selectView('baleBonder');
   run(1.5);
-  camera.position.set(0, 1.6, -4.7); // di bawah tepi atap, tepat di depan Bale Bonter
+  camera.position.set(0, 1.6, -4.7); // di bawah tepi atap, tepat di depan Bale Bonder
   pressF();
   run(0.2);
   const walking = camera.position.clone();
@@ -124,7 +124,7 @@ test('keluar mode jalan dari dekat rumah: meluncur kembali ke tampilan aktif tan
   controls.update(1 / 60);
   expect(camera.position.distanceTo(walking)).toBeLessThan(0.2);
   run(1.5);
-  near(camera.position, view('baleBonter').position);
+  near(camera.position, view('baleBonder').position);
   expect(controls.orbit.enabled).toBe(true);
 });
 
@@ -132,7 +132,7 @@ test('penjaga mengangkat kamera di atas tetangga, lalu kamera turun lagi', () =>
   const { camera, controls } = setup();
   const rig = controls.orbit.object;
   expect(rig).not.toBe(camera);
-  rig.position.set(0, 2.5, -15); // tepat di belakang Bale Bonter (2,5 m masih dalam batas sudut orbit)
+  rig.position.set(0, 2.5, -15); // tepat di belakang Bale Bonder (2,5 m masih dalam batas sudut orbit)
   controls.update(1 / 60);
   expect(camera.position.y).toBeGreaterThanOrEqual(minCameraHeight(0, -15, boxes, GUARD_CONFIG) - 1e-9);
   expect(camera.position.y).toBeGreaterThan(3); // jelas terangkat dari 2,5 m
@@ -166,9 +166,9 @@ test('matriks kamera orbit ikut diperbarui (arah geser benar setelah berputar)',
 test('sisa gerak damping tidak menggeser tujuan luncuran', () => {
   const { camera, controls, run } = setup();
   controls.orbit._rotateLeft(0.8); // putaran yang belum habis teredam saat tombol ditekan
-  controls.selectView('baleBonter');
+  controls.selectView('baleBonder');
   run(1.5);
-  near(camera.position, view('baleBonter').position);
+  near(camera.position, view('baleBonder').position);
   run(1);
-  near(camera.position, view('baleBonter').position);
+  near(camera.position, view('baleBonder').position);
 });

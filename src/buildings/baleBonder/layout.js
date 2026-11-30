@@ -1,4 +1,4 @@
-// Tata letak bagian Bale Bonter (fungsi murni, tanpa three.js). Koordinat lokal, pintu di sisi +Z.
+// Tata letak bagian Bale Bonder (fungsi murni, tanpa three.js). Koordinat lokal, pintu di sisi +Z.
 
 /** `count` koordinat berjarak sama dari −half ke +half. */
 function spread(half, count) {

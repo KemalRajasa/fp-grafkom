@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { build as buildBaleTani } from '../buildings/baleTani/build.js';
-import { build as buildBaleBonter } from '../buildings/baleBonter/build.js';
+import { build as buildBaleBonder } from '../buildings/baleBonder/build.js';
 import { getMaterials } from '../shared/materials.js';
 import { namedGroup } from '../shared/parts.js';
 import { createInstancedBoxes } from '../shared/post.js';
@@ -14,7 +14,7 @@ import { createInstancedBoxes } from '../shared/post.js';
  */
 export const VILLAGE_LAYOUT = [
   { id: 'baleTani', build: buildBaleTani, position: [-9, 0, 0], rotationY: Math.PI / 2 },
-  { id: 'baleBonter', build: buildBaleBonter, position: [0, 0, -9], rotationY: 0 },
+  { id: 'baleBonder', build: buildBaleBonder, position: [0, 0, -9], rotationY: 0 },
   {
     id: 'baleLumbung',
     placeholder: { width: 4, depth: 4, lineWidth: 0.15, lineHeight: 0.04 },

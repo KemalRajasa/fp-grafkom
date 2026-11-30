@@ -69,14 +69,16 @@ Kalau ada foto asli tampak samping, profil samping ini sebaiknya dijiplak ulang 
 
 ---
 
-## B. Bale Bonter
+## B. Bale Bonder
+
+Nama "Bale Bonder" mengikuti sumber yang dipakai di `konten.md` (sebelumnya ditulis "Bale Bonter"), diubah 2026-11-30.
 
 ### Gambar
 | File | Sudut pandang | Yang perlu diperhatikan |
 |---|---|---|
-| `bale-bonter/bale-bonter_front-view.png` | Depan | Proporsi atap limas vs dinding, atap kecil bertingkat di puncak, letak pintu |
-| `bale-bonter/bale-bonter_side-front-view.png` | Samping-depan | Kayu jurai (hip rafter) di empat sudut, jumlah tiang dinding |
-| `bale-bonter/bale-bonter_side-back-view.png` | Samping-belakang | Denah persegi, pondasi batu |
+| `bale-bonder/bale-bonder_front-view.png` | Depan | Proporsi atap limas vs dinding, atap kecil bertingkat di puncak, letak pintu |
+| `bale-bonder/bale-bonder_side-front-view.png` | Samping-depan | Kayu jurai (hip rafter) di empat sudut, jumlah tiang dinding |
+| `bale-bonder/bale-bonder_side-back-view.png` | Samping-belakang | Denah persegi, pondasi batu |
 
 Catatan: sumber gambar [isi sumber + URL].
 
@@ -94,7 +96,7 @@ Catatan: sumber gambar [isi sumber + URL].
 | Ukuran pintu (l × t) | 0,6 × 1,32 m (tanpa daun pintu) | estimasi dari render, disetujui tim 2026-11-30 |
 | Kayu jurai | penampang 0,168 m, menjulur 0,3 m melewati sudut tepi | estimasi dari render, disetujui tim 2026-11-30 |
 
-Ukuran di atas sudah diperbesar 1,2× dari estimasi render (permintaan 2026-11-30). Ketelitian sekitar ±15%. Nilai yang dipakai program ada di `src/buildings/baleBonter/params.js`.
+Ukuran di atas sudah diperbesar 1,2× dari estimasi render (permintaan 2026-11-30). Ketelitian sekitar ±15%. Nilai yang dipakai program ada di `src/buildings/baleBonder/params.js`.
 
 ---
 
@@ -107,9 +109,9 @@ Rencana: simpan denah/potongan/foto di `reference/interior/` lalu isi tabel ruan
 ## D. Sumber literatur
 - Ukuran denah Bale Tani 4,5 m × 5,5 m: jurnal Vitruvian, Universitas Mercu Buana,
   https://publikasi.mercubuana.ac.id/index.php/virtuvian/article/download/27703/pdf
-- Bale Bonter memiliki pondasi lebih tinggi daripada Bale Tani: IJEET, Universitas Udayana,
+- Bale Bonder memiliki pondasi lebih tinggi daripada Bale Tani: IJEET, Universitas Udayana,
   https://ojs.unud.ac.id/index.php/ijeet/article/download/78595/46065/
-  (Render Bale Bonter di folder ini menampilkan pondasi batu yang rendah. Keputusan tim 2026-11-30: ikuti catatan
+  (Render Bale Bonder di folder ini menampilkan pondasi batu yang rendah. Keputusan tim 2026-11-30: ikuti catatan
   jurnal, pondasi dibuat tinggi (0,8 m, menjadi 0,96 m setelah bangunan diperbesar 1,2×). Angka ini perkiraan
   karena jurnalnya belum bisa dibuka.)
 
