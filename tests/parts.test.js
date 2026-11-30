@@ -1,0 +1,72 @@
+import { test, expect } from 'vitest';
+import * as THREE from 'three';
+import { createRoofMesh } from '../src/shared/thatch.js';
+import { createInstancedBoxes } from '../src/shared/post.js';
+import { placeWallPanel } from '../src/shared/wallPanel.js';
+import { namedGroup, box, meshFromPart } from '../src/shared/parts.js';
+import { getMaterials } from '../src/shared/materials.js';
+import { buildPyramidRoofData } from '../src/shared/roofMath.js';
+
+const PYRAMID = { eaveHalf: 3.9, topHalf: 1, eaveY: 1.9, topY: 3.9, thickness: 0.2 };
+
+test('createRoofMesh limas: cap ada, tanpa gable', () => {
+  const g = createRoofMesh(buildPyramidRoofData(PYRAMID), getMaterials(), { id: 'atap' });
+  expect(g.children.map((c) => c.name)).toEqual(['top', 'cap', 'bottom', 'band']);
+  expect(g.getObjectByName('cap').material).toBe(getMaterials().thatch);
+  expect(g.getObjectByName('cap').userData.id).toBe('atap');
+});
+
+test('namedGroup dan box', () => {
+  expect(namedGroup('Walls').name).toBe('Walls');
+  const m = box(2, 1, 0.5, getMaterials().wood, [1, 2, 3], { id: 'tiang' });
+  expect(m.position.toArray()).toEqual([1, 2, 3]);
+  expect(m.castShadow && m.receiveShadow).toBe(true);
+  expect(m.userData.id).toBe('tiang');
+  expect(Math.max(...m.geometry.attributes.uv.array)).toBeCloseTo(2, 6);
+});
+
+test('meshFromPart: normal dihitung, bayangan, userData disalin', () => {
+  const ud = { id: 'pondasi' };
+  const m = meshFromPart(buildPyramidRoofData(PYRAMID).top, getMaterials().wood, ud);
+  expect(m.geometry.attributes.normal).toBeDefined();
+  expect(m.castShadow && m.receiveShadow).toBe(true);
+  expect(m.userData).toEqual(ud);
+  expect(m.userData).not.toBe(ud);
+});
+
+test('balok ber-arah: sumbu panjang mengikuti direction, tidak terpuntir', () => {
+  const m = createInstancedBoxes([{ position: [0, 0, 0], size: [0.1, 0.2, 2], direction: [1, 0, 0] }], getMaterials().wood);
+  const s = new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3());
+  expect(s.x).toBeCloseTo(2, 6);
+  expect(s.y).toBeCloseTo(0.2, 6);
+  expect(s.z).toBeCloseTo(0.1, 6);
+  const t = createInstancedBoxes([{ position: [0, 0, 0], size: [1, 1, 1], direction: [0.48, 0.6, 0.64] }], getMaterials().wood);
+  const mat = new THREE.Matrix4();
+  t.getMatrixAt(0, mat);
+  const x = new THREE.Vector3(), y = new THREE.Vector3(), z = new THREE.Vector3();
+  mat.extractBasis(x, y, z);
+  expect(z.dot(new THREE.Vector3(0.48, 0.6, 0.64))).toBeCloseTo(1, 6);
+  expect(x.y).toBeCloseTo(0, 6);
+  expect(y.y).toBeGreaterThan(0);
+});
+
+test('item tanpa direction tetap tegak setelah item ber-arah', () => {
+  const m = createInstancedBoxes(
+    [
+      { position: [0, 0, 0], size: [1, 1, 1], direction: [1, 0, 0] },
+      { position: [0, 0, 0], size: [1, 2, 3] },
+    ],
+    getMaterials().wood,
+  );
+  const mat = new THREE.Matrix4();
+  m.getMatrixAt(1, mat);
+  expect(mat.elements).toEqual(new THREE.Matrix4().makeScale(1, 2, 3).elements);
+});
+
+test('placeWallPanel: muka luar di center, menghadap facing', () => {
+  const g = placeWallPanel('right', [3, 0, 0], { width: 2, height: 1, thickness: 0.05, openings: [], material: getMaterials().bamboo, userData: {} });
+  const b = new THREE.Box3().setFromObject(g);
+  expect(b.max.x).toBeCloseTo(3, 6);
+  expect(b.min.x).toBeCloseTo(2.95, 6);
+  expect(b.max.z).toBeCloseTo(1, 6);
+});

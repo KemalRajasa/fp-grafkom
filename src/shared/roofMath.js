@@ -1,5 +1,5 @@
-// Matematika atap Bale Tani (fungsi murni, tanpa three.js).
-// Atap = tumpukan persegi panjang horizontal (cincin) yang diparameterkan oleh ketinggian y.
+// Matematika atap dan limas (fungsi murni, tanpa three.js).
+// Atap Bale Tani = tumpukan persegi panjang horizontal (cincin) yang diparameterkan oleh ketinggian y.
 // Lihat spec §5.5: docs/superpowers/specs/2026-11-30-tahap-1-bale-tani-design.md
 
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -256,4 +256,125 @@ export function buildRoofData(roof, footprint) {
     band: finishPart(band),
     gable: finishPart(gable),
   };
+}
+
+// ---------------------------------------------------------------------------
+// Limas persegi terpancung (pondasi dan atap Bale Bonter), berpusat di sumbu Y.
+// "half" = setengah sisi persegi; di dalam atap, half sebuah titik = max(|x|, |z|).
+
+// Putaran kelipatan 90° mengelilingi Y: sisi depan (+Z) → kanan (+X) → belakang → kiri.
+const QUARTER_TURNS = [
+  (x, z) => [x, z],
+  (x, z) => [z, -x],
+  (x, z) => [-x, -z],
+  (x, z) => [-z, x],
+];
+
+/** Tambah segi empat A (bawah-kiri) → B (bawah-kanan) → C (atas-kanan) → D (atas-kiri), CCW dari luar. */
+function pushQuad(part, corners, uvs) {
+  const base = part.positions.length / 3;
+  corners.forEach((p, i) => {
+    part.positions.push(...p);
+    part.uvs.push(...uvs[i]);
+  });
+  pushTri(part, base, base + 1, base + 2);
+  pushTri(part, base, base + 2, base + 3);
+}
+
+/**
+ * Limas persegi terpancung: empat sisi dengan vertex sendiri (jurai tajam) dan tutup datar opsional.
+ * UV meter: u sepanjang tepi (0 di tengah), v jarak kemiringan dari bawah.
+ * @returns {{ sides, cap }} cap = null bila tidak diminta.
+ */
+export function buildFrustumData({ bottomHalf, topHalf, bottomY, topY, cap = true }) {
+  const b = bottomHalf, t = topHalf;
+  const slant = Math.hypot(b - t, topY - bottomY);
+  const sides = makePart();
+  for (const turn of QUARTER_TURNS) {
+    const at = (x, y, z) => {
+      const [rx, rz] = turn(x, z);
+      return [rx, y, rz];
+    };
+    pushQuad(
+      sides,
+      [at(-b, bottomY, b), at(b, bottomY, b), at(t, topY, t), at(-t, topY, t)],
+      [[-b, 0], [b, 0], [t, slant], [-t, slant]],
+    );
+  }
+  let lid = null;
+  if (cap) {
+    lid = makePart();
+    pushQuad(
+      lid,
+      [[-t, topY, t], [t, topY, t], [t, topY, -t], [-t, topY, -t]],
+      [[-t, -t], [t, -t], [t, t], [-t, t]],
+    );
+  }
+  return { sides: finishPart(sides), cap: lid && finishPart(lid) };
+}
+
+/** Gabungan beberapa bagian, digeser `dy` di sumbu Y, dengan winding dibalik (menghadap sisi sebaliknya). */
+function flippedCopy(parts, dy) {
+  const out = makePart();
+  for (const p of parts) {
+    const base = out.positions.length / 3;
+    for (let i = 0; i < p.positions.length; i += 3) {
+      out.positions.push(p.positions[i], p.positions[i + 1] + dy, p.positions[i + 2]);
+    }
+    out.uvs.push(...p.uvs);
+    for (let i = 0; i < p.indices.length; i += 3) {
+      out.indices.push(base + p.indices[i], base + p.indices[i + 2], base + p.indices[i + 1]);
+    }
+  }
+  return finishPart(out);
+}
+
+/**
+ * Atap limas terpancung bertebal: permukaan atas, tutup datar, bawah (digeser −tebal), dan pita tepi.
+ * @returns {{ top, cap, bottom, band }}
+ */
+export function buildPyramidRoofData({ eaveHalf, topHalf, eaveY, topY, thickness }) {
+  const { sides: top, cap } = buildFrustumData({ bottomHalf: eaveHalf, topHalf, bottomY: eaveY, topY });
+  const band = makePart();
+  const e = eaveHalf, low = eaveY - thickness;
+  for (const turn of QUARTER_TURNS) {
+    const at = (x, y) => {
+      const [rx, rz] = turn(x, e);
+      return [rx, y, rz];
+    };
+    pushQuad(
+      band,
+      [at(-e, low), at(e, low), at(e, eaveY), at(-e, eaveY)],
+      [[-e, 0], [e, 0], [e, thickness], [-e, thickness]],
+    );
+  }
+  return { top, cap, bottom: flippedCopy([top, cap], -thickness), band: finishPart(band) };
+}
+
+/** Tinggi permukaan atas atap limas pada setengah-lebar `half`, atau null bila di luar tepi atap. */
+export function pyramidHeightAt({ eaveHalf, topHalf, eaveY, topY }, half) {
+  if (half > eaveHalf) return null;
+  if (half <= topHalf) return topY;
+  return lerp(eaveY, topY, (eaveHalf - half) / (eaveHalf - topHalf));
+}
+
+/**
+ * Empat balok jurai: sumbunya dari sudut tepi (dijulurkan `extend`) ke sudut atas, diangkat setengah
+ * penampang agar duduk di atas alang-alang.
+ * @returns {Array<{ position: number[], size: number[], direction: number[] }>} sumbu panjang = +Z lokal.
+ */
+export function hipRafterTransforms({ eaveHalf, topHalf, eaveY, topY, size, extend }) {
+  return [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([sx, sz]) => {
+    const low = [sx * eaveHalf, eaveY, sz * eaveHalf];
+    const high = [sx * topHalf, topY, sz * topHalf];
+    const delta = high.map((c, k) => c - low[k]);
+    const run = Math.hypot(...delta);
+    const direction = delta.map((c) => c / run);
+    const length = run + extend;
+    const [dx, dy, dz] = direction;
+    const upRaw = [-dy * dx, 1 - dy * dy, -dy * dz];
+    const upLen = Math.hypot(...upRaw);
+    const position = high.map((c, k) => c - (direction[k] * length) / 2 + (upRaw[k] / upLen) * (size / 2));
+    return { position, size: [size, size, length], direction };
+  });
 }

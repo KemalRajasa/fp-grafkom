@@ -1,0 +1,114 @@
+import { test, expect } from 'vitest';
+import * as THREE from 'three';
+import { build } from '../src/buildings/baleBonter/build.js';
+import { defaultParams } from '../src/buildings/baleBonter/params.js';
+import { wallPostPositions, upperFramePositions, upperEaveHeight } from '../src/buildings/baleBonter/layout.js';
+
+const g = build();
+g.updateMatrixWorld(true);
+const box = (o) => new THREE.Box3().setFromObject(o);
+const meshesIn = (name) => {
+  const out = [];
+  g.getObjectByName(name).traverse((o) => o.isMesh && out.push(o));
+  return out;
+};
+const instancedById = (id) => {
+  const out = [];
+  g.traverse((o) => o.isInstancedMesh && o.userData.id === id && out.push(o));
+  return out;
+};
+
+test('identitas dan lima group', () => {
+  expect(g.name).toBe('baleBonter');
+  expect(g.userData).toEqual({ id: 'baleBonter', namaIndonesia: 'Bale Bonter', namaSasak: null });
+  for (const n of ['Foundation', 'Structure', 'Walls', 'Roof', 'Interior']) {
+    expect(g.children.find((c) => c.name === n)).toBeDefined();
+  }
+});
+
+test('Interior hanya lantai', () => {
+  const i = g.getObjectByName('Interior');
+  expect(i.children.map((c) => c.name)).toEqual(['Lantai']);
+  expect(i.children[0].userData.id).toBeUndefined();
+  expect(box(i).min.y).toBeCloseTo(0.965, 3);
+  expect(box(i).max.x).toBeCloseTo(3.48, 6);
+});
+
+test('id bagian = baris konten.md, tiap mesh punya 4 kunci', () => {
+  const ids = new Set();
+  g.traverse((o) => {
+    if (o.isMesh && o.userData.id) {
+      for (const k of ['id', 'namaIndonesia', 'namaSasak', 'fungsi']) expect(k in o.userData).toBe(true);
+      expect(o.userData.namaIndonesia).not.toBe(o.userData.id);
+      ids.add(o.userData.id);
+    }
+  });
+  expect([...ids].sort()).toEqual(['atap', 'atap-atas', 'dinding', 'jurai', 'pondasi', 'tiang']);
+});
+
+test('44 tiang; dua tiang tengah depan menjadi kusen', () => {
+  const ps = wallPostPositions(defaultParams);
+  expect(ps).toHaveLength(44);
+  expect(new Set(ps.map(([x, z]) => `${x.toFixed(3)},${z.toFixed(3)}`)).size).toBe(44);
+  const front = ps.filter(([, z]) => Math.abs(z - 3.51) < 1e-6).map(([x]) => x);
+  expect(front).toHaveLength(12);
+  for (const x of [-0.39, 0.39]) expect(front.some((v) => Math.abs(v - x) < 1e-6)).toBe(true);
+  expect(front.every((v) => Math.abs(v) > 0.36)).toBe(true);
+  expect(instancedById('tiang').map((m) => m.count)).toEqual([44]);
+});
+
+test('rangka atap atas 8 tiang + 8 balok, 4 jurai', () => {
+  expect(upperFramePositions(defaultParams)).toHaveLength(8);
+  expect(upperEaveHeight(defaultParams)).toBeCloseTo(5.124, 9);
+  expect(instancedById('jurai').map((m) => m.count)).toEqual([4]);
+  const frame = instancedById('atap-atas');
+  expect(frame.map((m) => m.count)).toEqual([16]);
+  expect(box(frame[0]).min.y).toBeCloseTo(4.68, 6); // berdiri di puncak atap utama
+  expect(box(frame[0]).max.y).toBeGreaterThan(5.124 - 0.144); // sampai ke sisi bawah atap atas
+});
+
+test('pintu benar-benar terbuka', () => {
+  const pts = [new THREE.Vector3(0, 1.56, 3.51), new THREE.Vector3(0, 2.22, 3.51)];
+  const solid = [...meshesIn('Walls'), ...meshesIn('Structure')].filter((m) => !m.isInstancedMesh);
+  expect(solid.length).toBeGreaterThan(0);
+  for (const m of solid) for (const p of pts) expect(box(m).containsPoint(p)).toBe(false);
+});
+
+test('panel tidak mengisi pita kusen dan ambang', () => {
+  const pts = [[-0.39, 1.68, 3.51], [0.39, 1.68, 3.51], [0, 2.37, 3.51]].map((p) => new THREE.Vector3(...p));
+  for (const m of meshesIn('Walls')) for (const p of pts) expect(box(m).containsPoint(p)).toBe(false);
+});
+
+test('muka panel mundur dari tiang', () => {
+  expect(box(g.getObjectByName('Walls')).max.z).toBeCloseTo(3.54, 6);
+  expect(box(g.getObjectByName('Structure')).max.z).toBeCloseTo(3.6, 6);
+});
+
+test('bounding box ≈ params', () => {
+  const b = box(g);
+  expect(b.min.y).toBeCloseTo(0, 3);
+  expect(b.max.y).toBeCloseTo(6.0, 1);
+  expect(b.max.x - b.min.x).toBeGreaterThan(9.84);
+  expect(b.max.x - b.min.x).toBeLessThan(10.08);
+});
+
+test('ukuran dari params, bukan hard-code', () => {
+  const p = structuredClone(defaultParams);
+  p.footprint.side = 7.68;
+  p.roof.eaveHalfWidth = 4.92;
+  const wider = build(p);
+  wider.updateMatrixWorld(true);
+  expect(box(wider.getObjectByName('Walls')).max.x).toBeCloseTo(3.78, 6);
+});
+
+test('params tidak valid ditolak', () => {
+  const p = structuredClone(defaultParams);
+  p.door.width = 3.6;
+  expect(() => build(p)).toThrow(/pintu/);
+});
+
+test('material dibagi', () => {
+  const mats = new Set();
+  g.traverse((o) => o.material && mats.add(o.material));
+  expect(mats.size).toBeLessThanOrEqual(8);
+});

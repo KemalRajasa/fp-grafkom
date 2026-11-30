@@ -74,3 +74,16 @@ export function createWallPanel({ width, height, thickness, openings, material, 
   }
   return group;
 }
+
+const FACING_Y = { front: 0, back: Math.PI, right: Math.PI / 2, left: -Math.PI / 2 };
+
+/**
+ * Panel dinding yang diputar agar muka luarnya menghadap `facing` ('front' +Z, 'back' −Z, 'right' +X, 'left' −X).
+ * center = pusat tepi bawah panel di muka luar (koordinat bangunan).
+ */
+export function placeWallPanel(facing, center, options) {
+  const g = createWallPanel(options);
+  g.rotation.y = FACING_Y[facing];
+  g.position.set(...center);
+  return g;
+}
