@@ -83,18 +83,18 @@ Catatan: sumber gambar [isi sumber + URL].
 ### Ukuran (meter, estimasi)
 | Ukuran | Nilai | Sumber |
 |---|---|---|
-| Sisi denah | 6,0 m (muka luar tiang) | estimasi dari render, disetujui tim 2026-11-30 |
-| Tinggi pondasi batu | 0,8 m; bawah lebih lebar 0,2 m tiap sisi (lihat §D) | estimasi dari render, disetujui tim 2026-11-30 |
-| Tinggi dinding | 1,55 m di atas pondasi | estimasi dari render, disetujui tim 2026-11-30 |
-| Jumlah tiang per sisi | 12 termasuk sudut (44 tiang), penampang 0,15 m | estimasi dari render, disetujui tim 2026-11-30 |
-| Tinggi atap utama | tepi 1,9 m, puncak 3,9 m dari tanah; setengah lebar tepi 3,9 m, puncak 1,0 m; tebal 0,2 m | estimasi dari render, disetujui tim 2026-11-30 |
-| Jorokan atap | 0,9 m dari muka tiang | estimasi dari render, disetujui tim 2026-11-30 |
-| Tinggi tiang atap atas | ±0,6 m; 8 tiang 0,12 m pada persegi bersisi 1,8 m | estimasi dari render, disetujui tim 2026-11-30 |
-| Lebar & tinggi atap atas | lebar 3,0 m; tepi 4,27 m, puncak 5,0 m dari tanah; tebal 0,12 m | estimasi dari render, disetujui tim 2026-11-30 |
-| Ukuran pintu (l × t) | 0,5 × 1,1 m (tanpa daun pintu) | estimasi dari render, disetujui tim 2026-11-30 |
-| Kayu jurai | penampang 0,14 m, menjulur 0,25 m melewati sudut tepi | estimasi dari render, disetujui tim 2026-11-30 |
+| Sisi denah | 7,2 m (muka luar tiang) | estimasi dari render, disetujui tim 2026-11-30 |
+| Tinggi pondasi batu | 0,96 m; bawah lebih lebar 0,24 m tiap sisi (lihat §D) | estimasi dari render, disetujui tim 2026-11-30 |
+| Tinggi dinding | 1,86 m di atas pondasi | estimasi dari render, disetujui tim 2026-11-30 |
+| Jumlah tiang per sisi | 12 termasuk sudut (44 tiang), penampang 0,18 m | estimasi dari render, disetujui tim 2026-11-30 |
+| Tinggi atap utama | tepi 2,28 m, puncak 4,68 m dari tanah; setengah lebar tepi 4,68 m, puncak 1,2 m; tebal 0,24 m | estimasi dari render, disetujui tim 2026-11-30 |
+| Jorokan atap | 1,08 m dari muka tiang | estimasi dari render, disetujui tim 2026-11-30 |
+| Tinggi tiang atap atas | ±0,75 m; 8 tiang 0,144 m pada persegi bersisi 2,16 m | estimasi dari render, disetujui tim 2026-11-30 |
+| Lebar & tinggi atap atas | lebar 3,6 m; tepi 5,12 m, puncak 6,0 m dari tanah; tebal 0,144 m | estimasi dari render, disetujui tim 2026-11-30 |
+| Ukuran pintu (l × t) | 0,6 × 1,32 m (tanpa daun pintu) | estimasi dari render, disetujui tim 2026-11-30 |
+| Kayu jurai | penampang 0,168 m, menjulur 0,3 m melewati sudut tepi | estimasi dari render, disetujui tim 2026-11-30 |
 
-Ketelitian sekitar ±15%. Nilai yang dipakai program ada di `src/buildings/baleBonter/params.js`.
+Ukuran di atas sudah diperbesar 1,2× dari estimasi render (permintaan 2026-11-30). Ketelitian sekitar ±15%. Nilai yang dipakai program ada di `src/buildings/baleBonter/params.js`.
 
 ---
 
@@ -110,7 +110,8 @@ Rencana: simpan denah/potongan/foto di `reference/interior/` lalu isi tabel ruan
 - Bale Bonter memiliki pondasi lebih tinggi daripada Bale Tani: IJEET, Universitas Udayana,
   https://ojs.unud.ac.id/index.php/ijeet/article/download/78595/46065/
   (Render Bale Bonter di folder ini menampilkan pondasi batu yang rendah. Keputusan tim 2026-11-30: ikuti catatan
-  jurnal, tinggi pondasi 0,8 m. Angka 0,8 m adalah perkiraan karena jurnalnya belum bisa dibuka.)
+  jurnal, pondasi dibuat tinggi (0,8 m, menjadi 0,96 m setelah bangunan diperbesar 1,2×). Angka ini perkiraan
+  karena jurnalnya belum bisa dibuka.)
 
 ## E. Sumber tekstur (CC0)
 | File di public/textures/ | Sumber | Lisensi |

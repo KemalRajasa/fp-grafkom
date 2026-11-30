@@ -30,8 +30,8 @@ test('Interior hanya lantai', () => {
   const i = g.getObjectByName('Interior');
   expect(i.children.map((c) => c.name)).toEqual(['Lantai']);
   expect(i.children[0].userData.id).toBeUndefined();
-  expect(box(i).min.y).toBeCloseTo(0.805, 3);
-  expect(box(i).max.x).toBeCloseTo(2.9, 6);
+  expect(box(i).min.y).toBeCloseTo(0.965, 3);
+  expect(box(i).max.x).toBeCloseTo(3.48, 6);
 });
 
 test('id bagian = baris konten.md, tiap mesh punya 4 kunci', () => {
@@ -50,60 +50,60 @@ test('44 tiang; dua tiang tengah depan menjadi kusen', () => {
   const ps = wallPostPositions(defaultParams);
   expect(ps).toHaveLength(44);
   expect(new Set(ps.map(([x, z]) => `${x.toFixed(3)},${z.toFixed(3)}`)).size).toBe(44);
-  const front = ps.filter(([, z]) => Math.abs(z - 2.925) < 1e-6).map(([x]) => x);
+  const front = ps.filter(([, z]) => Math.abs(z - 3.51) < 1e-6).map(([x]) => x);
   expect(front).toHaveLength(12);
-  for (const x of [-0.325, 0.325]) expect(front.some((v) => Math.abs(v - x) < 1e-6)).toBe(true);
-  expect(front.every((v) => Math.abs(v) > 0.3)).toBe(true);
+  for (const x of [-0.39, 0.39]) expect(front.some((v) => Math.abs(v - x) < 1e-6)).toBe(true);
+  expect(front.every((v) => Math.abs(v) > 0.36)).toBe(true);
   expect(instancedById('tiang').map((m) => m.count)).toEqual([44]);
 });
 
 test('rangka atap atas 8 tiang + 8 balok, 4 jurai', () => {
   expect(upperFramePositions(defaultParams)).toHaveLength(8);
-  expect(upperEaveHeight(defaultParams)).toBeCloseTo(4.27, 9);
+  expect(upperEaveHeight(defaultParams)).toBeCloseTo(5.124, 9);
   expect(instancedById('jurai').map((m) => m.count)).toEqual([4]);
   const frame = instancedById('atap-atas');
   expect(frame.map((m) => m.count)).toEqual([16]);
-  expect(box(frame[0]).min.y).toBeCloseTo(3.9, 6); // berdiri di puncak atap utama
-  expect(box(frame[0]).max.y).toBeGreaterThan(4.27 - 0.12); // sampai ke sisi bawah atap atas
+  expect(box(frame[0]).min.y).toBeCloseTo(4.68, 6); // berdiri di puncak atap utama
+  expect(box(frame[0]).max.y).toBeGreaterThan(5.124 - 0.144); // sampai ke sisi bawah atap atas
 });
 
 test('pintu benar-benar terbuka', () => {
-  const pts = [new THREE.Vector3(0, 1.3, 2.925), new THREE.Vector3(0, 1.85, 2.925)];
+  const pts = [new THREE.Vector3(0, 1.56, 3.51), new THREE.Vector3(0, 2.22, 3.51)];
   const solid = [...meshesIn('Walls'), ...meshesIn('Structure')].filter((m) => !m.isInstancedMesh);
   expect(solid.length).toBeGreaterThan(0);
   for (const m of solid) for (const p of pts) expect(box(m).containsPoint(p)).toBe(false);
 });
 
 test('panel tidak mengisi pita kusen dan ambang', () => {
-  const pts = [[-0.325, 1.4, 2.925], [0.325, 1.4, 2.925], [0, 1.975, 2.925]].map((p) => new THREE.Vector3(...p));
+  const pts = [[-0.39, 1.68, 3.51], [0.39, 1.68, 3.51], [0, 2.37, 3.51]].map((p) => new THREE.Vector3(...p));
   for (const m of meshesIn('Walls')) for (const p of pts) expect(box(m).containsPoint(p)).toBe(false);
 });
 
 test('muka panel mundur dari tiang', () => {
-  expect(box(g.getObjectByName('Walls')).max.z).toBeCloseTo(2.95, 6);
-  expect(box(g.getObjectByName('Structure')).max.z).toBeCloseTo(3.0, 6);
+  expect(box(g.getObjectByName('Walls')).max.z).toBeCloseTo(3.54, 6);
+  expect(box(g.getObjectByName('Structure')).max.z).toBeCloseTo(3.6, 6);
 });
 
 test('bounding box ≈ params', () => {
   const b = box(g);
   expect(b.min.y).toBeCloseTo(0, 3);
-  expect(b.max.y).toBeCloseTo(5.0, 1);
-  expect(b.max.x - b.min.x).toBeGreaterThan(8.2);
-  expect(b.max.x - b.min.x).toBeLessThan(8.4);
+  expect(b.max.y).toBeCloseTo(6.0, 1);
+  expect(b.max.x - b.min.x).toBeGreaterThan(9.84);
+  expect(b.max.x - b.min.x).toBeLessThan(10.08);
 });
 
 test('ukuran dari params, bukan hard-code', () => {
   const p = structuredClone(defaultParams);
-  p.footprint.side = 6.4;
-  p.roof.eaveHalfWidth = 4.1;
+  p.footprint.side = 7.68;
+  p.roof.eaveHalfWidth = 4.92;
   const wider = build(p);
   wider.updateMatrixWorld(true);
-  expect(box(wider.getObjectByName('Walls')).max.x).toBeCloseTo(3.15, 6);
+  expect(box(wider.getObjectByName('Walls')).max.x).toBeCloseTo(3.78, 6);
 });
 
 test('params tidak valid ditolak', () => {
   const p = structuredClone(defaultParams);
-  p.door.width = 3;
+  p.door.width = 3.6;
   expect(() => build(p)).toThrow(/pintu/);
 });
 
