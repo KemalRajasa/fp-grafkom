@@ -10,11 +10,22 @@ export function getBuildingInfo(namaIndonesia) {
   return konten[namaIndonesia] ?? EMPTY;
 }
 
-/** userData untuk mesh yang bisa dipilih. Id tak dikenal → error (menangkap salah ketik). */
+const warned = new Set();
+
+/**
+ * userData untuk mesh yang bisa dipilih. Baris/bangunan yang belum ada di konten.md → cadangan + peringatan,
+ * bukan error (halaman tidak boleh kosong karena konten.md diedit). Salah ketik id tetap tertangkap oleh tes
+ * kontrak di CI.
+ */
 export function getPartInfo(namaIndonesia, partId) {
   const part = getBuildingInfo(namaIndonesia).parts.find((p) => p.id === partId);
   if (!part) {
-    throw new Error(`Bagian "${partId}" tidak ada di konten.md untuk "${namaIndonesia}". Tambahkan barisnya.`);
+    const key = `${namaIndonesia}/${partId}`;
+    if (!warned.has(key)) {
+      warned.add(key);
+      console.warn(`konten.md: bagian "${partId}" untuk "${namaIndonesia}" belum ada. Tambahkan barisnya.`);
+    }
+    return { id: partId, namaIndonesia: partId, namaSasak: null, fungsi: null };
   }
   return { id: part.id, namaIndonesia: part.namaIndonesia, namaSasak: part.namaSasak, fungsi: part.fungsi };
 }

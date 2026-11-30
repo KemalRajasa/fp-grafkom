@@ -28,6 +28,7 @@ export function createEnvironment(scene, renderer) {
   sun.shadow.camera.updateProjectionMatrix();
   sun.shadow.bias = -0.0005;
   sun.shadow.normalBias = 0.03;
+  sun.shadow.radius = 3; // tepi bayangan lembut (PCFShadowMap r187)
   sun.target.position.set(0, 0, 0);
   scene.add(sun, sun.target);
 

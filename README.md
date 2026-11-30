@@ -17,7 +17,8 @@ npx serve dist                  # lalu buka alamat yang ditampilkan
 npm install && npm run preview  # lalu buka http://localhost:4173
 ```
 
-Butuh Node.js 20 atau lebih baru.
+`npx serve dist` cukup dengan Node.js versi apa pun yang masih didukung. Untuk `npm run preview`, `npm run dev`
+dan `npm test` dibutuhkan **Node.js 22.12 atau lebih baru**.
 
 ## Kontrol
 

@@ -40,6 +40,15 @@ export function updateWalkState(state, input, dt, config, colliders) {
   return { x: p.x, z: p.z, vx, vz };
 }
 
+/**
+ * Ratakan pandangan kamera (pitch & roll 0) dengan arah hadap dipertahankan. Kamera orbit memakai urutan Euler
+ * XYZ; rotation.y baru berarti "yaw" setelah diubah ke urutan YXZ.
+ */
+export function levelCamera(camera) {
+  camera.rotation.reorder('YXZ');
+  camera.rotation.set(0, camera.rotation.y, 0, 'YXZ');
+}
+
 const KEYS = {
   KeyW: 'forward', ArrowUp: 'forward',
   KeyS: 'back', ArrowDown: 'back',
@@ -67,7 +76,7 @@ export function createWalkController(camera, domElement, { getColliders, config 
     const p = resolveMovement(camera.position, { x: 0, z: 0 }, getColliders(), config.radius, config.bounds);
     state = { x: p.x, z: p.z, vx: 0, vz: 0 };
     camera.position.set(p.x, config.eyeHeight, p.z);
-    camera.rotation.set(0, camera.rotation.y, 0, 'YXZ'); // pandangan datar, arah hadap dipertahankan
+    levelCamera(camera);
     clearInput();
     active = true;
     notify();

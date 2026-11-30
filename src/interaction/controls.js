@@ -1,8 +1,9 @@
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createWalkController } from './walk.js';
 import { computeColliders } from './collision.js';
+import { ORBIT_LIMITS, clampOrbitTarget } from './orbitLimits.js';
 
-export const ORBIT_TARGET = [0, 2, 0];
+export const ORBIT_TARGET = ORBIT_LIMITS.center;
 
 /**
  * Kamera orbit (default) + mode jalan (tombol F). Orbit: damping, target di tengah rumah, tidak bisa masuk atap
@@ -14,8 +15,8 @@ export function createCameraControls(camera, renderer, { buildings = [], onModeC
   const orbit = new OrbitControls(camera, renderer.domElement);
   orbit.enableDamping = true;
   orbit.target.set(...ORBIT_TARGET);
-  orbit.minDistance = 7;
-  orbit.maxDistance = 40;
+  orbit.minDistance = ORBIT_LIMITS.minDistance;
+  orbit.maxDistance = ORBIT_LIMITS.maxDistance;
   orbit.maxPolarAngle = Math.PI / 2 - 0.05;
   orbit.update();
 
@@ -44,7 +45,18 @@ export function createCameraControls(camera, renderer, { buildings = [], onModeC
     mode: () => (walk.isActive() ? 'walk' : 'orbit'),
     update(dt) {
       if (walk.isActive()) walk.update(dt);
-      else orbit.update();
+      else {
+        orbit.update();
+        // Geser dibatasi: target dan kamera dipindah bersama agar kamera tetap di luar bangunan.
+        const c = clampOrbitTarget(orbit.target);
+        const dx = c.x - orbit.target.x, dy = c.y - orbit.target.y, dz = c.z - orbit.target.z;
+        if (dx || dy || dz) {
+          orbit.target.set(c.x, c.y, c.z);
+          camera.position.x += dx;
+          camera.position.y += dy;
+          camera.position.z += dz;
+        }
+      }
     },
   };
 }

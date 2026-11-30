@@ -2,20 +2,17 @@ import * as THREE from 'three';
 import { createEnvironment } from './scene/environment.js';
 import { createCameraControls } from './interaction/controls.js';
 import { createVillage } from './scene/village.js';
-import { createInfoPanel, createHints } from './ui/info.js';
+import { createInfoPanel, createHints, uiVisibility } from './ui/info.js';
 import { setupDebug } from './debug.js';
 import './ui/style.css';
 import { getMaterials, loadTextures } from './shared/materials.js';
+import { applyRendererSettings } from './scene/rendererSettings.js';
 
 const app = document.getElementById('app');
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+applyRendererSettings(renderer, window.devicePixelRatio);
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 app.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -43,7 +40,9 @@ setupDebug(scene, village.buildings);
 const controls = createCameraControls(camera, renderer, {
   buildings: village.buildings,
   onModeChange: (mode) => {
-    infoPanel.setVisible(mode === 'orbit');
+    const v = uiVisibility(mode);
+    infoPanel.setVisible(v.info);
+    hints.setVisible(v.hints);
     hints.setMode(mode);
   },
 });

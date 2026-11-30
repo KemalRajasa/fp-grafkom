@@ -12,6 +12,9 @@ import { getPartInfo } from '../../content/konten.js';
 const NAMA = 'Bale Tani';
 const info = (id) => getPartInfo(NAMA, id);
 
+// Geser kecil agar muka yang seharusnya berimpit tidak sebidang persis (mencegah z-fighting). Bukan ukuran desain.
+const COPLANAR_EPS = 0.005;
+
 function namedGroup(name) {
   const g = new THREE.Group();
   g.name = name;
@@ -32,8 +35,8 @@ function buildFoundation(p, mats) {
   g.add(box(fp.width, plinth.height, fp.depth, mats.plaster, [0, plinth.height / 2, 0], info('pondasi')));
   // Undakan: tingkat bawah lebih lebar di sisi depan dan samping.
   g.add(box(
-    fp.width + 2 * plinth.stepOut, plinth.stepHeight, fp.depth + plinth.stepOut, mats.plaster,
-    [0, plinth.stepHeight / 2, plinth.stepOut / 2], info('pondasi'),
+    fp.width + 2 * plinth.stepOut, plinth.stepHeight, fp.depth + plinth.stepOut - COPLANAR_EPS, mats.plaster,
+    [0, plinth.stepHeight / 2, (plinth.stepOut + COPLANAR_EPS) / 2], info('pondasi'),
   ));
   return g;
 }

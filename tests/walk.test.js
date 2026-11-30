@@ -1,5 +1,6 @@
 import { test, expect } from 'vitest';
-import { updateWalkState, WALK_CONFIG } from '../src/interaction/walk.js';
+import * as THREE from 'three';
+import { updateWalkState, WALK_CONFIG, levelCamera } from '../src/interaction/walk.js';
 
 const C = WALK_CONFIG;
 const S0 = { x: 0, z: 10, vx: 0, vz: 0 };
@@ -51,4 +52,21 @@ test('tertahan dinding, kecepatan sumbu itu nol', () => {
   for (let i = 0; i < 30; i++) t = updateWalkState(t, fwd, 0.016, C, [box]);
   expect(t.z).toBeCloseTo(1.3, 6);
   expect(t.vz).toBe(0);
+});
+
+test('levelCamera: arah hadap dipertahankan saat kamera orbit (urutan XYZ) diratakan', () => {
+  for (const pos of [[0, 4, -12], [-8, 4, -11], [8, 4, 11]]) {
+    const cam = new THREE.PerspectiveCamera();
+    cam.position.set(...pos);
+    cam.lookAt(0, 2, 0);
+    const before = new THREE.Vector3();
+    cam.getWorldDirection(before);
+    levelCamera(cam);
+    const after = new THREE.Vector3();
+    cam.getWorldDirection(after);
+    expect(after.y).toBeCloseTo(0, 6);
+    const h = new THREE.Vector2(before.x, before.z).normalize();
+    expect(after.x).toBeCloseTo(h.x, 6);
+    expect(after.z).toBeCloseTo(h.y, 6);
+  }
 });
