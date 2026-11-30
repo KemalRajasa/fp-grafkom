@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { build } from '../src/buildings/baleTani/build.js';
 import { defaultParams } from '../src/buildings/baleTani/params.js';
 import { getMaterials } from '../src/shared/materials.js';
+import { getBuildingInfo } from '../src/content/konten.js';
 
 const g = build();
 g.updateMatrixWorld(true);
@@ -93,4 +94,31 @@ test('material dibagi', () => {
   const mats = new Set();
   g.traverse((o) => o.material && mats.add(o.material));
   expect(mats.size).toBeLessThanOrEqual(8);
+});
+
+test('setiap id bagian punya baris di konten.md (salah ketik tertangkap di CI)', () => {
+  const known = new Set(getBuildingInfo('Bale Tani').parts.map((p) => p.id));
+  g.traverse((o) => { if (o.isMesh && o.userData.id) expect(known.has(o.userData.id)).toBe(true); });
+});
+
+test('rangka kusen mengisi pita di tepi bukaan (tanpa muka dinding sebidang → tanpa kedip)', () => {
+  const { door, window: win, wall, plinth, footprint } = defaultParams;
+  const f = wall.frame, z = footprint.depth / 2 - wall.thickness / 2, y0 = plinth.height;
+  const pts = [
+    [door.width / 2 + f / 2, y0 + 0.6, z], // pita kusen samping pintu
+    [0, y0 + door.height + f / 2, z], // pita kusen atas pintu
+    [win.offsetX + win.width / 2 + f / 2, y0 + win.sill + win.height / 2, z], // samping jendela
+    [win.offsetX, y0 + win.sill - f / 2, z], // ambang jendela
+    [win.offsetX, y0 + win.sill + win.height + f / 2, z], // kepala jendela
+  ].map((p) => new THREE.Vector3(...p));
+  g.getObjectByName('Walls').traverse((o) => {
+    if (o.isMesh && !o.isInstancedMesh && o.userData.id === 'dinding') {
+      for (const p of pts) expect(box(o).containsPoint(p)).toBe(false);
+    }
+  });
+});
+
+test('muka belakang undakan tidak sebidang dengan muka belakang pondasi', () => {
+  const [plinthBox, stepBox] = g.getObjectByName('Foundation').children.map(box);
+  expect(stepBox.min.z).toBeGreaterThan(plinthBox.min.z + 1e-4);
 });

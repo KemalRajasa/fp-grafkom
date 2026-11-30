@@ -28,11 +28,13 @@ export function buildWalls(p, mats) {
     width, height: wall.height, thickness: t, material: mats.bamboo, userData: info('dinding'), openings,
   });
 
-  // Depan: lubang pintu dan dua jendela. Belakang: polos. Keduanya selebar denah penuh.
+  // Depan: lubang pintu dan dua jendela, dilebarkan selebar rangka (f) di setiap sisi berkusen agar kusen kayu
+  // mengisi pita itu (tanpa muka sebidang dengan dinding → tanpa z-fighting). Belakang: polos.
+  const f = wall.frame;
   group.add(placedPanel('front', [0, y0, halfD], panel([
-    { x: 0, y0: 0, w: door.width, h: door.height },
-    { x: -win.offsetX, y0: win.sill, w: win.width, h: win.height },
-    { x: win.offsetX, y0: win.sill, w: win.width, h: win.height },
+    { x: 0, y0: 0, w: door.width + 2 * f, h: door.height + f },
+    { x: -win.offsetX, y0: win.sill - f, w: win.width + 2 * f, h: win.height + 2 * f },
+    { x: win.offsetX, y0: win.sill - f, w: win.width + 2 * f, h: win.height + 2 * f },
   ], fp.width)));
   group.add(placedPanel('back', [0, y0, -halfD], panel([], fp.width)));
 

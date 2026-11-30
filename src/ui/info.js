@@ -72,5 +72,12 @@ export function createHints(container) {
   container.append(box);
   return {
     setMode: (mode) => { box.textContent = HINTS[mode]; },
+    setVisible: (visible) => box.classList.toggle('hidden', !visible),
   };
+}
+
+/** Spec §5.8: saat mode jalan aktif, panel info dan petunjuk disembunyikan (layar bersih untuk rekaman). */
+export function uiVisibility(mode) {
+  const show = mode !== 'walk';
+  return { info: show, hints: show };
 }

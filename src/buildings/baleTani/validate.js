@@ -26,11 +26,13 @@ export function validateParams(p) {
   if (plinth.stepHeight >= plinth.height) fail('undakan pondasi harus lebih rendah dari pondasi');
 
   if (door.width + 2 * wall.frame > fp.width) fail('pintu lebih lebar dari dinding depan');
-  if (door.height > wall.height) fail('pintu lebih tinggi dari dinding');
+  if (door.height + wall.frame > wall.height) fail('pintu (dengan kusen atas) lebih tinggi dari dinding');
 
-  if (win.offsetX - win.width / 2 < door.width / 2 + wall.frame) fail('jendela menumpuk pintu');
+  if (win.offsetX - win.width / 2 - wall.frame < door.width / 2 + wall.frame) fail('jendela menumpuk pintu');
   if (win.offsetX + win.width / 2 > halfW - wall.frame) fail('jendela keluar dari dinding depan');
-  if (win.sill + win.height > wall.height) fail('jendela lebih tinggi dari dinding');
+  if (win.sill - wall.frame < 0 || win.sill + win.height + wall.frame > wall.height) {
+    fail('jendela (dengan kusen) keluar dari tinggi dinding');
+  }
   if (!Number.isInteger(win.bars)) fail('jumlah jeruji jendela harus bilangan bulat');
   if (win.bars * win.barSize >= win.width) fail('jeruji jendela tidak muat');
 

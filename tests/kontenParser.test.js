@@ -1,6 +1,7 @@
 import { describe, test, expect } from 'vitest';
 import { parseKonten, displayText, TODO_TEXT } from '../src/content/kontenParser.js';
 import raw from '../reference/konten.md?raw';
+import { getPartInfo } from '../src/content/konten.js';
 
 const MD = [
   '## Bale Tani',
@@ -49,5 +50,15 @@ describe('displayText', () => {
     expect(displayText(null)).toBe(TODO_TEXT);
     expect(TODO_TEXT).toBe('[TODO: isi dari sumber]');
     expect(displayText('x')).toBe('x');
+  });
+});
+
+describe('getPartInfo', () => {
+  test('bagian ada → info dari konten.md', () => {
+    expect(getPartInfo('Bale Tani', 'pondasi')).toEqual({ id: 'pondasi', namaIndonesia: 'Pondasi', namaSasak: null, fungsi: null });
+  });
+  test('baris/bangunan belum ada → cadangan, tidak melempar (halaman tidak boleh kosong)', () => {
+    expect(getPartInfo('Bale Tani', 'tidak-ada')).toEqual({ id: 'tidak-ada', namaIndonesia: 'tidak-ada', namaSasak: null, fungsi: null });
+    expect(getPartInfo('Bale Lumbung', 'atap').id).toBe('atap');
   });
 });
