@@ -1,0 +1,86 @@
+# Desa Sasak 3D
+
+Aplikasi web 3D interaktif bangunan tradisional Sasak (Lombok, NTB): **Bale Tani**, dan menyusul Bale Bonter
+serta Bale Lumbung. Semua model dibuat prosedural dengan three.js (tanpa file model 3D).
+Proyek akhir mata kuliah Grafika Komputer, ITS.
+
+**Versi online:** https://kemalrajasa.github.io/fp-grafkom/
+
+## Menjalankan dari file zip (untuk penilai)
+
+Folder `dist/` sudah berisi hasil build, tetapi **tidak bisa dibuka dengan klik dua kali** pada `index.html`:
+browser memblokir modul JavaScript dan tekstur WebGL dari `file://`. Jalankan server lokal, salah satu:
+
+```bash
+npx serve dist                  # lalu buka alamat yang ditampilkan
+# atau
+npm install && npm run preview  # lalu buka http://localhost:4173
+```
+
+Butuh Node.js 20 atau lebih baru.
+
+## Kontrol
+
+| Mode | Kontrol |
+|---|---|
+| Orbit (awal) | Seret: putar · Gulir: zoom · Klik kanan: geser · `F`: mode jalan |
+| Jalan | `W` `A` `S` `D` / panah: jalan · `Shift`: lari · Mouse: menoleh · `F` / `Esc`: keluar |
+
+Mode jalan dibuat untuk merekam video demo keliling desa; kamera tidak bisa masuk ke dalam bangunan.
+Tambahkan `?debug` di URL untuk menampilkan sumbu, kotak batas bangunan, kotak tabrakan, dan pohon scene di konsol.
+
+## Pengembangan
+
+```bash
+npm install
+npm run dev       # server pengembangan
+npm test          # tes Vitest (logika murni)
+npm run build     # build ke dist/
+npm run preview   # sajikan dist/
+npm run package   # build + fp-grafkom-sasak.zip (tanpa node_modules/.git)
+```
+
+Teknologi: three.js 0.187.0 (`WebGLRenderer`), Vite 8, Vitest 5, JavaScript ES modules.
+Push ke `main` otomatis di-deploy ke GitHub Pages lewat GitHub Actions
+(sekali saja: *Settings → Pages → Source = GitHub Actions*).
+
+## Struktur
+
+```
+src/main.js                 renderer, kamera, loop (merangkai saja)
+src/buildings/<nama>/       params.js (ukuran, meter) + build.js (model prosedural)
+src/shared/                 material, panel dinding, atap (roofMath), instans balok
+src/scene/                  lingkungan (langit, matahari, tanah, waktu) + tata letak desa
+src/interaction/            kamera orbit, mode jalan, tabrakan
+src/ui/                     panel info + petunjuk kontrol
+src/content/                parser reference/konten.md
+reference/                  gambar acuan, ukuran (README.md), teks info (konten.md)
+public/textures/            tekstur CC0
+tests/                      tes Vitest
+```
+
+## Kontrak modul bangunan (untuk anggota tim, mis. Bale Lumbung)
+
+Setiap bangunan adalah modul dengan antarmuka yang sama:
+
+```js
+// src/buildings/<nama>/build.js
+export function build(params = defaultParams) { /* mengembalikan THREE.Group */ }
+// src/buildings/<nama>/params.js
+export const defaultParams = { /* semua ukuran, dalam meter */ };
+```
+
+- Origin = pusat denah di permukaan tanah (y = 0). Satuan meter, +Y ke atas, **pintu utama menghadap +Z**.
+- `group.name = '<nama>'`, `group.userData = { id, namaIndonesia, namaSasak }`.
+- Child group wajib (boleh kosong): `Foundation`, `Structure`, `Walls`, `Roof`, `Interior`.
+  `Interior` hanya berisi lantai sampai ada referensi interior.
+- Setiap mesh yang bisa dipilih: `userData = { id, namaIndonesia, namaSasak, fungsi }`, teks dari
+  `reference/konten.md` (pakai `getPartInfo(namaIndonesia, id)` dari `src/content/konten.js`).
+- Tidak ada angka ukuran di dalam fungsi builder; semuanya dibaca dari `params`.
+- Dinding = panel tipis, pintu/jendela = lubang sungguhan, atap = group sendiri.
+- Kotak tabrakan mode jalan dihitung otomatis dari `Foundation` + `Walls`.
+
+## Kredit
+
+Tekstur CC0 dari [Poly Haven](https://polyhaven.com) dan [ambientCG](https://ambientcg.com);
+daftar lengkap di `reference/README.md` bagian E. Teks budaya hanya dari `reference/konten.md`.

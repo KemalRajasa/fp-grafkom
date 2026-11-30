@@ -2,6 +2,10 @@ import * as THREE from 'three';
 import { createEnvironment } from './scene/environment.js';
 import { createCameraControls } from './interaction/controls.js';
 import { createVillage } from './scene/village.js';
+import { createInfoPanel, createHints } from './ui/info.js';
+import { setupDebug } from './debug.js';
+import './ui/style.css';
+import { getMaterials, loadTextures } from './shared/materials.js';
 
 const app = document.getElementById('app');
 
@@ -27,9 +31,22 @@ export function onUpdate(fn) {
 }
 
 const environment = createEnvironment(scene, renderer);
+// Tekstur dimuat di latar belakang; sampai selesai (atau bila gagal) material tampil dengan warna polos.
+loadTextures(getMaterials(), { anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
 const village = createVillage();
 scene.add(village.group);
-const controls = createCameraControls(camera, renderer);
+
+const ui = document.getElementById('ui');
+const infoPanel = createInfoPanel(ui, 'Bale Tani');
+const hints = createHints(ui);
+setupDebug(scene, village.buildings);
+const controls = createCameraControls(camera, renderer, {
+  buildings: village.buildings,
+  onModeChange: (mode) => {
+    infoPanel.setVisible(mode === 'orbit');
+    hints.setMode(mode);
+  },
+});
 onUpdate((dt) => environment.update(dt));
 onUpdate((dt) => controls.update(dt));
 

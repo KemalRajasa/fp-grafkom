@@ -111,4 +111,21 @@ Rencana: simpan denah/potongan/foto di `reference/interior/` lalu isi tabel ruan
 ## E. Sumber tekstur (CC0)
 | File di public/textures/ | Sumber | Lisensi |
 |---|---|---|
-| | | CC0 |
+| `textures/thatch/color.jpg` | Thatched Roof 001 A (ambientCG), https://ambientcg.com/view?id=ThatchedRoof001A | CC0 |
+| `textures/thatch/normal.jpg` | Thatched Roof 001 A (ambientCG), https://ambientcg.com/view?id=ThatchedRoof001A | CC0 |
+| `textures/thatch/roughness.jpg` | Thatched Roof 001 A (ambientCG), https://ambientcg.com/view?id=ThatchedRoof001A | CC0 |
+| `textures/bamboo/color.jpg` | Bamboo Wall 02 (Poly Haven), https://polyhaven.com/a/bamboo_wall_02 | CC0 |
+| `textures/bamboo/normal.jpg` | Bamboo Wall 02 (Poly Haven), https://polyhaven.com/a/bamboo_wall_02 | CC0 |
+| `textures/bamboo/roughness.jpg` | Bamboo Wall 02 (Poly Haven), https://polyhaven.com/a/bamboo_wall_02 | CC0 |
+| `textures/plaster/color.jpg` | Beige Wall 001 (Poly Haven), https://polyhaven.com/a/beige_wall_001 | CC0 |
+| `textures/plaster/normal.jpg` | Beige Wall 001 (Poly Haven), https://polyhaven.com/a/beige_wall_001 | CC0 |
+| `textures/plaster/roughness.jpg` | Beige Wall 001 (Poly Haven), https://polyhaven.com/a/beige_wall_001 | CC0 |
+| `textures/wood/color.jpg` | Rough Wood (Poly Haven), https://polyhaven.com/a/rough_wood | CC0 |
+| `textures/wood/normal.jpg` | Rough Wood (Poly Haven), https://polyhaven.com/a/rough_wood | CC0 |
+| `textures/wood/roughness.jpg` | Rough Wood (Poly Haven), https://polyhaven.com/a/rough_wood | CC0 |
+| `textures/ground/color.jpg` | Ground 037 (ambientCG), https://ambientcg.com/view?id=Ground037 | CC0 |
+| `textures/ground/normal.jpg` | Ground 037 (ambientCG), https://ambientcg.com/view?id=Ground037 | CC0 |
+| `textures/ground/roughness.jpg` | Ground 037 (ambientCG), https://ambientcg.com/view?id=Ground037 | CC0 |
+
+Catatan: semua 1K JPG, dikompres ulang (kualitas 80–90). Normal map versi OpenGL (`nor_gl` / `NormalGL`).
+Poly Haven dan ambientCG merilis semua asetnya dengan lisensi CC0.
