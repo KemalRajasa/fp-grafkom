@@ -61,15 +61,25 @@ export function resolveMovement(pos, delta, boxes, radius, bounds) {
   return p;
 }
 
-/** Satu kotak per bangunan: gabungan Box3 dunia dari child Foundation dan Walls (pintu ikut tertutup). */
+/** Box3 dunia gabungan dari child bernama `names`. */
+function unionOf(building, names) {
+  const box = new THREE.Box3();
+  for (const name of names) {
+    const part = building.getObjectByName(name);
+    if (part) box.union(new THREE.Box3().setFromObject(part));
+  }
+  return box;
+}
+
+/**
+ * Satu kotak per bangunan: gabungan Foundation dan Walls (pintu ikut tertutup). Bila keduanya kosong (misalnya
+ * lumbung panggung), dipakai Structure; bangunan tanpa ketiganya dilewati.
+ */
 export function computeColliders(buildings) {
-  return buildings.map((b) => {
+  return buildings.flatMap((b) => {
     b.updateWorldMatrix(true, true);
-    const box = new THREE.Box3();
-    for (const name of ['Foundation', 'Walls']) {
-      const part = b.getObjectByName(name);
-      if (part) box.union(new THREE.Box3().setFromObject(part));
-    }
-    return { minX: box.min.x, maxX: box.max.x, minZ: box.min.z, maxZ: box.max.z };
+    let box = unionOf(b, ['Foundation', 'Walls']);
+    if (box.isEmpty()) box = unionOf(b, ['Structure']);
+    return box.isEmpty() ? [] : [{ minX: box.min.x, maxX: box.max.x, minZ: box.min.z, maxZ: box.max.z }];
   });
 }

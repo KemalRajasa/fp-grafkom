@@ -18,7 +18,7 @@ app.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 
 const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 2000);
-camera.position.set(8, 4, 11);
+camera.position.set(0, 9, 20);
 camera.lookAt(0, 2, 0);
 
 /** Callback per frame: (dt detik) => void. Modul lain mendaftar lewat onUpdate. */
@@ -27,11 +27,11 @@ export function onUpdate(fn) {
   updaters.push(fn);
 }
 
-const environment = createEnvironment(scene, renderer);
-// Tekstur dimuat di latar belakang; sampai selesai (atau bila gagal) material tampil dengan warna polos.
-loadTextures(getMaterials(), { anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
 const village = createVillage();
 scene.add(village.group);
+const environment = createEnvironment(scene, renderer, { bounds: village.bounds });
+// Tekstur dimuat di latar belakang; sampai selesai (atau bila gagal) material tampil dengan warna polos.
+loadTextures(getMaterials(), { anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
 
 const ui = document.getElementById('ui');
 const infoPanel = createInfoPanel(ui, 'Bale Tani');
