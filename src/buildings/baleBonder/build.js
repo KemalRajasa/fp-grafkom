@@ -10,7 +10,7 @@ import { createRoofMesh } from '../../shared/thatch.js';
 import { buildFrustumData, buildPyramidRoofData, pyramidHeightAt, hipRafterTransforms } from '../../shared/roofMath.js';
 import { getPartInfo } from '../../content/konten.js';
 
-const NAMA = 'Bale Bonter';
+const NAMA = 'Bale Bonder';
 const info = (id) => getPartInfo(NAMA, id);
 
 // Jarak lantai di atas muka pondasi agar tidak sebidang (mencegah z-fighting). Bukan ukuran desain.
@@ -116,14 +116,14 @@ function buildInterior({ footprint, plinth, wall }, mats) {
 }
 
 /**
- * Bale Bonter (module contract): origin = pusat denah di tanah, meter, +Y atas, pintu menghadap +Z.
+ * Bale Bonder (module contract): origin = pusat denah di tanah, meter, +Y atas, pintu menghadap +Z.
  * @returns {THREE.Group}
  */
 export function build(params = defaultParams) {
   const p = validateParams(params);
   const mats = getMaterials();
-  const group = namedGroup('baleBonter');
-  group.userData = { id: 'baleBonter', namaIndonesia: NAMA, namaSasak: null };
+  const group = namedGroup('baleBonder');
+  group.userData = { id: 'baleBonder', namaIndonesia: NAMA, namaSasak: null };
   group.add(buildFoundation(p, mats), buildStructure(p, mats), buildWalls(p, mats), buildRoof(p, mats), buildInterior(p, mats));
   return group;
 }

@@ -6,6 +6,7 @@ const FIELD_KEYS = {
   'deskripsi singkat': 'deskripsi',
   fungsi: 'fungsi',
   'lokasi acuan': 'lokasi',
+  lokasi: 'lokasi',
   sumber: 'sumber',
 };
 

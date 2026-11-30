@@ -8,7 +8,7 @@ const v = createVillage();
 const cols = computeColliders(v.buildings);
 
 test('dua bangunan, Lumbung hanya penanda', () => {
-  expect(v.buildings.map((b) => b.name)).toEqual(['baleTani', 'baleBonter']);
+  expect(v.buildings.map((b) => b.name)).toEqual(['baleTani', 'baleBonder']);
   const slot = v.group.getObjectByName('slotBaleLumbung');
   expect(slot).toBeDefined();
   expect(slot.children.length).toBeGreaterThan(0);

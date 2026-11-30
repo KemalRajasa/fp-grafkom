@@ -259,7 +259,7 @@ export function buildRoofData(roof, footprint) {
 }
 
 // ---------------------------------------------------------------------------
-// Limas persegi terpancung (pondasi dan atap Bale Bonter), berpusat di sumbu Y.
+// Limas persegi terpancung (pondasi dan atap Bale Bonder), berpusat di sumbu Y.
 // "half" = setengah sisi persegi; di dalam atap, half sebuah titik = max(|x|, |z|).
 
 // Putaran kelipatan 90° mengelilingi Y: sisi depan (+Z) → kanan (+X) → belakang → kiri.

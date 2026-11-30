@@ -1,6 +1,6 @@
 # Desa Sasak 3D
 
-Aplikasi web 3D interaktif bangunan tradisional Sasak (Lombok, NTB): **Bale Tani**, dan menyusul Bale Bonter
+Aplikasi web 3D interaktif bangunan tradisional Sasak (Lombok, NTB): **Bale Tani**, dan menyusul Bale Bonder
 serta Bale Lumbung. Semua model dibuat prosedural dengan three.js (tanpa file model 3D).
 Proyek akhir mata kuliah Grafika Komputer, ITS.
 
@@ -76,7 +76,8 @@ export const defaultParams = { /* semua ukuran, dalam meter */ };
 - Child group wajib (boleh kosong): `Foundation`, `Structure`, `Walls`, `Roof`, `Interior`.
   `Interior` hanya berisi lantai sampai ada referensi interior.
 - Setiap mesh yang bisa dipilih: `userData = { id, namaIndonesia, namaSasak, fungsi }`, teks dari
-  `reference/konten.md` (pakai `getPartInfo(namaIndonesia, id)` dari `src/content/konten.js`).
+  `reference/konten.md` (pakai `getPartInfo(namaIndonesia, id)` dari `src/content/konten.js`). Tabel bagian di
+  `konten.md` opsional; tanpa tabel, id dipakai sebagai nama.
 - Tidak ada angka ukuran di dalam fungsi builder; semuanya dibaca dari `params`.
 - Dinding = panel tipis, pintu/jendela = lubang sungguhan, atap = group sendiri.
 - Kotak tabrakan mode jalan dihitung otomatis dari `Foundation` + `Walls`.

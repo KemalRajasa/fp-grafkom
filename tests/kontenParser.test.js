@@ -1,4 +1,4 @@
-import { describe, test, expect } from 'vitest';
+import { describe, test, expect, vi } from 'vitest';
 import { parseKonten, displayText, TODO_TEXT } from '../src/content/kontenParser.js';
 import raw from '../reference/konten.md?raw';
 import { getPartInfo } from '../src/content/konten.js';
@@ -17,13 +17,7 @@ const MD = [
 describe('parseKonten', () => {
   test('membaca konten.md asli', () => {
     const k = parseKonten(raw);
-    expect(Object.keys(k)).toEqual(expect.arrayContaining(['Bale Tani', 'Bale Bonter']));
-    expect(k['Bale Tani'].parts.map((p) => p.id)).toEqual(
-      expect.arrayContaining(['pondasi', 'dinding', 'pintu', 'atap', 'jendela', 'rangka', 'gable']),
-    );
-    expect(k['Bale Tani'].parts.map((p) => p.id)).not.toContain('dinding-plester');
-    expect(k['Bale Tani'].deskripsi).toBeNull();
-    expect(k['Bale Bonter'].lokasi).toBeNull();
+    expect(Object.keys(k)).toEqual(expect.arrayContaining(['Bale Tani', 'Bale Bonder']));
   });
 
   test('nilai terisi dipangkas, [TODO] jadi null', () => {
@@ -32,6 +26,10 @@ describe('parseKonten', () => {
     expect(t.fungsi).toBeNull();
     expect(t.parts[0]).toEqual({ id: 'pondasi', namaIndonesia: 'Pondasi', namaSasak: 'Bataran', fungsi: 'Penopang' });
     expect(t.parts[1].namaSasak).toBeNull();
+  });
+
+  test.each(['Lokasi', 'Lokasi acuan'])('baris "%s" dibaca sebagai lokasi', (label) => {
+    expect(parseKonten(`## Bale Tani\n- **${label}:** Desa Contoh`)['Bale Tani'].lokasi).toBe('Desa Contoh');
   });
 
   test('akhir baris CRLF memberi hasil sama', () => {
@@ -54,11 +52,35 @@ describe('displayText', () => {
 });
 
 describe('getPartInfo', () => {
-  test('bagian ada → info dari konten.md', () => {
-    expect(getPartInfo('Bale Tani', 'pondasi')).toEqual({ id: 'pondasi', namaIndonesia: 'Pondasi', namaSasak: null, fungsi: null });
+  const denganTabel = parseKonten(MD);
+  const tanpaTabel = parseKonten('## Bale Tani\n- **Fungsi:** x');
+  const cadangan = (id) => ({ id, namaIndonesia: id, namaSasak: null, fungsi: null });
+
+  test('baris ada → info dari tabel', () => {
+    expect(getPartInfo('Bale Tani', 'pondasi', denganTabel)).toEqual(
+      { id: 'pondasi', namaIndonesia: 'Pondasi', namaSasak: 'Bataran', fungsi: 'Penopang' },
+    );
   });
-  test('baris/bangunan belum ada → cadangan, tidak melempar (halaman tidak boleh kosong)', () => {
-    expect(getPartInfo('Bale Tani', 'tidak-ada')).toEqual({ id: 'tidak-ada', namaIndonesia: 'tidak-ada', namaSasak: null, fungsi: null });
-    expect(getPartInfo('Bale Lumbung', 'atap').id).toBe('atap');
+
+  test('bangunan tanpa tabel bagian (opsional) → cadangan, tanpa peringatan', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    expect(getPartInfo('Bale Tani', 'pintu', tanpaTabel)).toEqual(cadangan('pintu'));
+    expect(getPartInfo('Bale Lumbung', 'atap', tanpaTabel)).toEqual(cadangan('atap'));
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
+  test('tabel ada tetapi barisnya tidak → cadangan + peringatan (salah ketik id terlihat)', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    expect(getPartInfo('Bale Tani', 'tidak-ada', denganTabel)).toEqual(cadangan('tidak-ada'));
+    expect(warn).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
+  });
+
+  test('konten.md asli tidak memunculkan peringatan saat bangunan dibuat', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    expect(getPartInfo('Bale Bonder', 'jurai').id).toBe('jurai');
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
   });
 });

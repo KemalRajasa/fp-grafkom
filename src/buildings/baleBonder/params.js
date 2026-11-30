@@ -1,5 +1,5 @@
-// Semua ukuran Bale Bonter dalam meter. Estimasi dari reference/bale-bonter/bale-bonter_front-view.png (±15%),
-// disetujui tim 2026-11-30 (docs/superpowers/specs/2026-11-30-tahap-2-bale-bonter-desa-design.md §5.1), lalu
+// Semua ukuran Bale Bonder dalam meter. Estimasi dari reference/bale-bonder/bale-bonder_front-view.png (±15%),
+// disetujui tim 2026-11-30 (docs/superpowers/specs/2026-11-30-tahap-2-bale-bonder-desa-design.md §5.1), lalu
 // semua ukuran diperbesar 1,2× atas permintaan pengguna 2026-11-30. Jumlah tiang tidak berubah.
 export const defaultParams = {
   footprint: { side: 7.2 }, // muka luar tiang

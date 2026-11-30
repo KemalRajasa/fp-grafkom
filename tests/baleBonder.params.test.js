@@ -1,6 +1,6 @@
 import { test, expect } from 'vitest';
-import { defaultParams } from '../src/buildings/baleBonter/params.js';
-import { validateParams } from '../src/buildings/baleBonter/validate.js';
+import { defaultParams } from '../src/buildings/baleBonder/params.js';
+import { validateParams } from '../src/buildings/baleBonder/validate.js';
 
 function withPatch(path, value) {
   const p = structuredClone(defaultParams);
@@ -34,5 +34,5 @@ test.each([
 });
 
 test('pesan diawali nama bangunan', () => {
-  expect(() => validateParams(withPatch('footprint.side', -1))).toThrow(/^Params Bale Bonter tidak valid:/);
+  expect(() => validateParams(withPatch('footprint.side', -1))).toThrow(/^Params Bale Bonder tidak valid:/);
 });

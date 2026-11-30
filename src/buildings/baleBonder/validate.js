@@ -1,9 +1,9 @@
-// Validasi params Bale Bonter (fungsi murni). Melempar Error berbahasa Indonesia; mengembalikan params bila valid.
+// Validasi params Bale Bonder (fungsi murni). Melempar Error berbahasa Indonesia; mengembalikan params bila valid.
 import { upperEaveHeight } from './layout.js';
 import { pyramidHeightAt } from '../../shared/roofMath.js';
 
 function fail(msg) {
-  throw new Error(`Params Bale Bonter tidak valid: ${msg}`);
+  throw new Error(`Params Bale Bonder tidak valid: ${msg}`);
 }
 
 function checkPositive(obj, prefix = '') {
