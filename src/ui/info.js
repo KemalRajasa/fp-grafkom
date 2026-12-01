@@ -55,7 +55,7 @@ export function createInfoPanel(container) {
 /** Teks petunjuk kontrol. `viewCount` = banyaknya tombol tampilan. */
 export function hintText(mode, viewCount) {
   if (mode === 'walk') return 'WASD: jalan · Shift: lari · Mouse: menoleh · F/Esc: keluar';
-  return `Seret: putar · Gulir: zoom · Klik kanan: geser · 1–${viewCount}: pilih tampilan · F: mode jalan`;
+  return `Seret: putar · Gulir: zoom · Klik kanan: geser · Klik: info bagian · 1–${viewCount}: pilih tampilan · C: potong atap · F: mode jalan`;
 }
 
 /** Petunjuk kontrol (kiri bawah). @returns {{ setMode(mode: 'orbit'|'walk'), setVisible(visible: boolean) }} */
@@ -69,10 +69,10 @@ export function createHints(container, viewCount) {
 }
 
 /**
- * Yang tampil di layar. Mode jalan: semuanya disembunyikan (layar bersih untuk rekaman). Orbit: panel info hanya
- * bila tampilannya sebuah bangunan.
+ * Yang tampil di layar. Mode jalan: semuanya disembunyikan (layar bersih untuk rekaman). Orbit: panel info dan kartu
+ * bagian hanya bila tampilannya sebuah bangunan; tombol potong atap selalu ada.
  */
 export function uiVisibility(mode, building) {
   const orbit = mode !== 'walk';
-  return { info: orbit && building != null, hints: orbit, selector: orbit };
+  return { info: orbit && building != null, hints: orbit, selector: orbit, part: orbit && building != null, cutaway: orbit };
 }

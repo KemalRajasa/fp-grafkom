@@ -2,7 +2,10 @@ import { test, expect } from 'vitest';
 import * as THREE from 'three';
 import { build } from '../src/buildings/baleTani/build.js';
 import { defaultParams } from '../src/buildings/baleTani/params.js';
+import { computeColliders } from '../src/interaction/collision.js';
 import { getMaterials } from '../src/shared/materials.js';
+import { getBuildingInfo } from '../src/content/konten.js';
+import { makeProfiles, roofHeightAt } from '../src/shared/roofMath.js';
 
 const g = build();
 g.updateMatrixWorld(true);
@@ -17,12 +20,31 @@ test('identitas dan group wajib', () => {
   }
 });
 
-test('Interior hanya lantai di ketinggian pondasi', () => {
+test('Interior: lantai bertingkat, tangga, sekat, dapur, kamar gadis, keluquq', () => {
   const i = g.getObjectByName('Interior');
-  expect(i.children.length).toBe(1);
-  expect(i.children[0].name).toBe('Lantai');
-  expect(i.children[0].userData.id).toBeUndefined();
-  expect(box(i).min.y).toBeCloseTo(0.6, 2);
+  expect(i.children.map((c) => c.name).sort()).toEqual(
+    ['AnakTangga', 'Dapur', 'KamarGadis', 'Keluquq', 'Lantai', 'LantaiBaleDalem', 'LantaiSesangkok', 'SekatBaleDalem', 'SekatKamar'],
+  );
+  // Puncak sekat = atas dinding (dapur punya tali belanjaq yang lebih tinggi, jadi bukan seluruh Interior).
+  expect(box(i.getObjectByName('SekatBaleDalem')).max.y).toBeCloseTo(2.1, 2);
+  expect(box(i.getObjectByName('LantaiBaleDalem')).max.y).toBeCloseTo(1.2, 2);
+});
+
+test('lantai petaran tidak masuk ke bawah slab; ambang pintu sekat bebas dari mesh', () => {
+  const i = g.getObjectByName('Interior');
+  const lantai = box(i.getObjectByName('Lantai'));
+  expect(lantai.min.z).toBeCloseTo(1.85, 3);
+  expect(lantai.max.z).toBeCloseTo(2.2, 3);
+  const pt = new THREE.Vector3(0, 1.25, 0.525); // tengah ambang pintu sekat
+  for (const n of ['SekatBaleDalem', 'SekatKamar']) {
+    i.getObjectByName(n).traverse((o) => { if (o.isMesh) expect(box(o).containsPoint(pt)).toBe(false); });
+  }
+});
+
+test('tabrakan mode jalan tidak berubah oleh interior', () => {
+  const union = new THREE.Box3();
+  for (const n of ['Foundation', 'Walls']) union.union(box(g.getObjectByName(n)));
+  expect(computeColliders([g])).toEqual([{ minX: union.min.x, maxX: union.max.x, minZ: union.min.z, maxZ: union.max.z }]);
 });
 
 test('mesh pickable punya 4 kunci userData', () => {
@@ -92,13 +114,13 @@ test('params tidak valid ditolak', () => {
 test('material dibagi', () => {
   const mats = new Set();
   g.traverse((o) => o.material && mats.add(o.material));
-  expect(mats.size).toBeLessThanOrEqual(8);
+  expect(mats.size).toBeLessThanOrEqual(12);
 });
 
 test('id bagian tetap (salah ketik tertangkap di CI)', () => {
   const ids = new Set();
   g.traverse((o) => { if (o.isMesh && o.userData.id) ids.add(o.userData.id); });
-  expect([...ids].sort()).toEqual(['atap', 'dinding', 'gable', 'jendela', 'pintu', 'pondasi', 'rangka']);
+  expect([...ids].sort()).toEqual(['ampera', 'anak-tangga', 'atap', 'bale-dalem', 'belanjaq', 'dinding', 'gable', 'geguluq', 'jangkih', 'jendela', 'kasur', 'keluquq', 'periuk', 'petaran', 'pintu', 'pondasi', 'rangka', 'sekat', 'selau', 'sempare', 'sesangkok', 'wajan']);
 });
 
 test('rangka kusen mengisi pita di tepi bukaan (tanpa muka dinding sebidang → tanpa kedip)', () => {
@@ -121,4 +143,159 @@ test('rangka kusen mengisi pita di tepi bukaan (tanpa muka dinding sebidang → 
 test('muka belakang undakan tidak sebidang dengan muka belakang pondasi', () => {
   const [plinthBox, stepBox] = g.getObjectByName('Foundation').children.map(box);
   expect(stepBox.min.z).toBeGreaterThan(plinthBox.min.z + 1e-4);
+});
+
+// ---- Dapur (sesi 2) ----
+const dapur = g.getObjectByName('Dapur');
+const roofP = makeProfiles(defaultParams.roof, defaultParams.footprint);
+const undersideAt = (x, z) => roofHeightAt(roofP, defaultParams.roof, x, z) - defaultParams.roof.thickness;
+const topCorners = (b) => [b.min.x, b.max.x].flatMap((x) => [b.min.z, b.max.z].map((z) => [x, b.max.y, z]));
+
+test('Dapur: child dan penamaan', () => {
+  expect(dapur.parent.name).toBe('Interior');
+  expect(dapur.children.map((c) => c.name).sort()).toEqual(
+    ['Ampera', 'ApiTungku', 'Belanjaq', 'Jangkih', 'PeriukTungku', 'Selau', 'Sempare', 'WajanTungku'],
+  );
+  expect(dapur.getObjectByName('Sempare').children.map((c) => c.name).sort()).toEqual(['PapanSempare', 'PeriukRak', 'TiangSempare']);
+  expect(dapur.getObjectByName('Belanjaq').children.map((c) => c.name).sort()).toEqual(['KeranjangBelanjaq', 'TaliBelanjaq']);
+  expect(dapur.getObjectByName('Ampera').children.map((c) => c.name).sort()).toEqual(['KayuBakar', 'PetiAmpera']);
+});
+
+test('Dapur: benda putar memakai material tanah liat dua sisi (bagian dalam terlihat)', () => {
+  const m = getMaterials();
+  expect(dapur.getObjectByName('Selau').material).toBe(m.clay);
+  expect(dapur.getObjectByName('Jangkih').material).toBe(m.clay);
+  for (const n of ['PeriukTungku', 'WajanTungku']) expect(dapur.getObjectByName(n).material).toBe(m.sootClay);
+  dapur.getObjectByName('PeriukRak').children.forEach((c) => expect(c.material).toBe(m.sootClay));
+});
+
+test('Dapur: semua puncak benda di bawah sisi bawah atap', () => {
+  const parts = dapur.children.map((c) => (c.name === 'Belanjaq' ? c.getObjectByName('KeranjangBelanjaq') : c));
+  for (const o of parts) {
+    for (const [x, y, z] of topCorners(box(o))) expect(y, `${o.name} di (${x.toFixed(2)}, ${z.toFixed(2)})`).toBeLessThan(undersideAt(x, z));
+  }
+  const tali = box(dapur.getObjectByName('TaliBelanjaq'));
+  expect(Math.abs(tali.max.y - undersideAt(-1.3, -1.74))).toBeLessThan(1e-3);
+});
+
+test('Dapur: benda tidak saling tumpang tindih dan tetap di bale-dalem kiri', () => {
+  const names = ['Selau', 'Jangkih', 'PeriukTungku', 'WajanTungku', 'Belanjaq', 'Ampera'];
+  const boxes = names.map((n) => box(dapur.getObjectByName(n)).expandByScalar(-0.001));
+  for (let a = 0; a < boxes.length; a++) {
+    for (let b = a + 1; b < boxes.length; b++) expect(boxes[a].intersectsBox(boxes[b]), `${names[a]} × ${names[b]}`).toBe(false);
+  }
+  for (const c of dapur.children) {
+    const b = box(c), e = 1e-6;
+    expect(b.min.x, c.name).toBeGreaterThanOrEqual(-2.7 - e);
+    expect(b.max.x, c.name).toBeLessThanOrEqual(0.81 + e);
+    expect(b.min.z, c.name).toBeGreaterThanOrEqual(-2.2 - e);
+    expect(b.max.z, c.name).toBeLessThanOrEqual(0.5 + e);
+    expect(b.min.y, c.name).toBeGreaterThanOrEqual(1.2 - e);
+  }
+});
+
+test('Dapur: draw call hemat (tiang dan kayu bakar masing-masing satu InstancedMesh)', () => {
+  const tiang = dapur.getObjectByName('TiangSempare');
+  expect(tiang.isInstancedMesh).toBe(true);
+  expect(tiang.count).toBe(6);
+  const kayu = dapur.getObjectByName('KayuBakar');
+  expect(kayu.isInstancedMesh).toBe(true);
+  expect(kayu.count).toBe(8);
+});
+
+// --- Kamar gadis dan keluquq (sesi 3) ---
+const under = (x, z) => roofHeightAt(makeProfiles(defaultParams.roof, defaultParams.footprint), defaultParams.roof, x, z) - defaultParams.roof.thickness;
+const kamar = g.getObjectByName('Interior').getObjectByName('KamarGadis');
+const keluquq = g.getObjectByName('Interior').getObjectByName('Keluquq');
+const E = 1e-6;
+
+test('KamarGadis: nama child dan id bagian', () => {
+  expect(kamar.children.map((c) => c.name).sort()).toEqual(['Bakul', 'Balai', 'Kasur', 'ParaParaGeguluq', 'TiangGeguluq']);
+  const idOf = (n) => kamar.getObjectByName(n).userData.id;
+  expect(['TiangGeguluq', 'ParaParaGeguluq'].map(idOf)).toEqual(['geguluq', 'geguluq']);
+  kamar.getObjectByName('Bakul').children.forEach((c) => expect(c.userData.id).toBe('geguluq'));
+  expect(['Balai', 'Kasur'].map(idOf)).toEqual(['kasur', 'kasur']);
+  expect(kamar.getObjectByName('Kasur').material).toBe(getMaterials().cloth);
+  expect(kamar.getObjectByName('Balai').material).toBe(getMaterials().bamboo);
+});
+
+test('Keluquq: nama child dan id bagian', () => {
+  expect(keluquq.children.map((c) => c.name).sort()).toEqual(['BalokKeluquq', 'BilahKeluquq', 'TaliKeluquq']);
+  keluquq.children.forEach((c) => expect(c.userData.id).toBe('keluquq'));
+});
+
+test('Review Focus 3: kamar tidak menembus sekat kamar, sekat depan, dinding, atau lantai', () => {
+  const sekat = box(g.getObjectByName('Interior').getObjectByName('SekatKamar')).expandByScalar(-0.001);
+  for (const c of kamar.children) {
+    const b = box(c);
+    expect(b.min.x).toBeGreaterThanOrEqual(0.86 - E);
+    expect(b.max.x).toBeLessThanOrEqual(2.7 + E);
+    expect(b.max.z).toBeLessThanOrEqual(0.5 + E);
+    expect(b.min.z).toBeGreaterThanOrEqual(-2.2 - E);
+    expect(b.min.y).toBeGreaterThanOrEqual(1.2 - E);
+    expect(b.intersectsBox(sekat)).toBe(false);
+  }
+});
+
+test('para-para dan bakul di bawah sisi bawah atap', () => {
+  for (const name of ['ParaParaGeguluq', 'Bakul']) {
+    const b = box(kamar.getObjectByName(name));
+    for (const x of [b.min.x, b.max.x]) for (const z of [b.min.z, b.max.z]) expect(b.max.y).toBeLessThan(under(x, z));
+  }
+  expect(kamar.getObjectByName('ParaParaGeguluq').count).toBe(10);
+  expect(kamar.getObjectByName('Bakul').children).toHaveLength(2);
+});
+
+test('Review Focus 2: keluquq di bawah atap, di atas kusen pintu, di dalam balok keliling', () => {
+  const bilah = box(keluquq.getObjectByName('BilahKeluquq'));
+  expect(bilah.max.y).toBeLessThan(under(0, bilah.max.z));
+  const balok = box(keluquq.getObjectByName('BalokKeluquq'));
+  expect(balok.min.y).toBeGreaterThan(1.9);
+  for (const b of [bilah, balok]) {
+    expect(b.min.x).toBeGreaterThanOrEqual(-2.7 - E);
+    expect(b.max.x).toBeLessThanOrEqual(2.7 + E);
+  }
+  expect(box(keluquq.getObjectByName('TaliKeluquq')).max.y).toBeCloseTo(under(0, 1.475), 2);
+  expect(keluquq.getObjectByName('BilahKeluquq').count).toBe(8);
+});
+
+// --- Konten bagian (sesi 3, Review Focus 4) ---
+test('setiap id mesh model punya baris di tabel bagian konten.md', () => {
+  const parts = getBuildingInfo('Bale Tani').parts;
+  const ids = new Set();
+  g.traverse((o) => { if (o.isMesh && o.userData.id) ids.add(o.userData.id); });
+  expect(ids.size).toBeGreaterThan(0);
+  for (const id of ids) {
+    const row = parts.find((r) => r.id === id);
+    expect(row, `baris "${id}"`).toBeDefined();
+    expect(row.namaIndonesia, `namaIndonesia "${id}"`).not.toBeNull();
+  }
+});
+
+test('id interior punya fungsi, dan mesh Selau membawa nama Sasak', () => {
+  const parts = getBuildingInfo('Bale Tani').parts;
+  for (const id of ['petaran', 'sesangkok', 'anak-tangga', 'bale-dalem', 'sekat', 'sempare', 'selau', 'jangkih', 'periuk', 'wajan', 'belanjaq', 'ampera', 'geguluq', 'kasur', 'keluquq']) {
+    expect(parts.find((r) => r.id === id)?.fungsi, `fungsi "${id}"`).toBeTruthy();
+  }
+  expect(g.getObjectByName('Selau').userData.namaSasak).toBe('Selau');
+});
+
+test('Api tungku: bara emissive dan tepat 1 lampu tanpa bayangan di seluruh bangunan', () => {
+  const api = g.getObjectByName('Dapur').getObjectByName('ApiTungku');
+  expect(api.getObjectByName('Bara').material).toBe(getMaterials().ember);
+  expect(api.getObjectByName('Bara').isInstancedMesh).toBe(true);
+  const own = [];
+  api.traverse((o) => { if (o.isLight) own.push(o); });
+  expect(own).toHaveLength(1);
+  expect(own[0].isPointLight).toBe(true);
+  expect(own[0].castShadow).toBe(false);
+  const all = [];
+  g.traverse((o) => { if (o.isLight) all.push(o); });
+  expect(all).toHaveLength(1);
+});
+
+test('jumlah mesh Bale Tani tetap hemat', () => {
+  let n = 0;
+  g.traverse((o) => { if (o.isMesh) n++; });
+  expect(n).toBeLessThanOrEqual(60);
 });

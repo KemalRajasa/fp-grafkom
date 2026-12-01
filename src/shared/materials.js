@@ -9,17 +9,31 @@ const COLORS = {
   wood: 0x7a5230,
   woodDark: 0x3e2a18,
   ground: 0x6f7d45,
+  earth: 0x8a6a4a, // tanah liat (lantai interior)
   stone: 0x77736c,
+  clay: 0x9c5a3c, // tanah liat terakota (tempayan, tungku)
+  sootClay: 0x2e2724, // tanah liat hitam berjelaga (periuk, wajan)
+  cloth: 0x7a2e2a, // kain tenun Sasak (kasur)
+  ember: 0x3a1a0a, // bara tungku (menyala sendiri lewat EMISSIVE)
 };
+
+// Bahan yang menyala sendiri: [warna, intensitas]. Tanpa tekstur; tetap terlihat di siang hari.
+const EMISSIVE = { ember: [0xff5a14, 2] };
+
+// Benda putar terbuka: bagian dalamnya harus terlihat.
+const DOUBLE_SIDED = new Set(['clay', 'sootClay']);
 
 let materials = null;
 
-/** @returns {{ thatch, thatchUnder, bamboo, plaster, wood, woodDark, ground, stone }} MeshStandardMaterial bersama */
+/** @returns {{ thatch, thatchUnder, bamboo, plaster, wood, woodDark, ground, earth, stone, clay, sootClay, cloth, ember }} MeshStandardMaterial bersama */
 export function getMaterials() {
   if (!materials) {
     materials = {};
     for (const [name, color] of Object.entries(COLORS)) {
-      materials[name] = new THREE.MeshStandardMaterial({ name, color, roughness: 0.9, metalness: 0 });
+      materials[name] = new THREE.MeshStandardMaterial({ name, color, roughness: 0.9, metalness: 0,
+        side: DOUBLE_SIDED.has(name) ? THREE.DoubleSide : THREE.FrontSide });
+      const glow = EMISSIVE[name];
+      if (glow) { materials[name].emissive.setHex(glow[0]); materials[name].emissiveIntensity = glow[1]; }
     }
   }
   return materials;
@@ -44,7 +58,7 @@ const SLOT_MATERIALS = {
   bamboo: [['bamboo', 0xffffff]],
   plaster: [['plaster', 0xffffff]],
   wood: [['wood', 0xffffff], ['woodDark', 0x5a4838]],
-  ground: [['ground', 0xffffff]],
+  ground: [['ground', 0xffffff], ['earth', 0xb08a66]],
   stone: [['stone', 0xffffff]],
 };
 

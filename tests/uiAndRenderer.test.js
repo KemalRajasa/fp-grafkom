@@ -4,16 +4,16 @@ import { uiVisibility, hintText } from '../src/ui/info.js';
 import { applyRendererSettings } from '../src/scene/rendererSettings.js';
 
 test('mode jalan: panel info, petunjuk, dan tombol disembunyikan (layar bersih untuk rekaman)', () => {
-  expect(uiVisibility('walk', 'Bale Tani')).toEqual({ info: false, hints: false, selector: false });
+  expect(uiVisibility('walk', 'Bale Tani')).toEqual({ info: false, hints: false, selector: false, part: false, cutaway: false });
 });
 
 test('orbit: panel info hanya tampil di tampilan bangunan', () => {
-  expect(uiVisibility('orbit', null)).toEqual({ info: false, hints: true, selector: true });
-  expect(uiVisibility('orbit', 'Bale Tani')).toEqual({ info: true, hints: true, selector: true });
+  expect(uiVisibility('orbit', null)).toEqual({ info: false, hints: true, selector: true, part: false, cutaway: true });
+  expect(uiVisibility('orbit', 'Bale Tani')).toEqual({ info: true, hints: true, selector: true, part: true, cutaway: true });
 });
 
 test('petunjuk orbit menyebut jumlah tombol tampilan', () => {
-  expect(hintText('orbit', 3)).toBe('Seret: putar · Gulir: zoom · Klik kanan: geser · 1–3: pilih tampilan · F: mode jalan');
+  expect(hintText('orbit', 3)).toBe('Seret: putar · Gulir: zoom · Klik kanan: geser · Klik: info bagian · 1–3: pilih tampilan · C: potong atap · F: mode jalan');
   expect(hintText('orbit', 4)).toContain('1–4: pilih tampilan');
   expect(hintText('walk', 3)).toContain('WASD');
 });

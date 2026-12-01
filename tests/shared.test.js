@@ -1,4 +1,5 @@
 import { test, expect } from 'vitest';
+import * as THREE from 'three';
 import { wallSegments, boxWithWorldUV, createWallPanel } from '../src/shared/wallPanel.js';
 import { createInstancedBoxes } from '../src/shared/post.js';
 import { createRoofMesh } from '../src/shared/thatch.js';
@@ -67,7 +68,13 @@ test('createInstancedBoxes', () => {
 test('getMaterials singleton dengan semua slot', () => {
   const m = getMaterials();
   expect(getMaterials()).toBe(m);
-  expect(Object.keys(m).sort()).toEqual(['bamboo', 'ground', 'plaster', 'stone', 'thatch', 'thatchUnder', 'wood', 'woodDark']);
+  expect(Object.keys(m).sort()).toEqual(['bamboo', 'clay', 'cloth', 'earth', 'ember', 'ground', 'plaster', 'sootClay', 'stone', 'thatch', 'thatchUnder', 'wood', 'woodDark']);
+  // benda putar terbuka (periuk, tempayan) harus terlihat dari dalam
+  expect(m.clay.side).toBe(THREE.DoubleSide);
+  expect(m.sootClay.side).toBe(THREE.DoubleSide);
+  expect(m.wood.side).toBe(THREE.FrontSide);
+  expect(m.cloth.side).toBe(THREE.FrontSide);
+  expect(m.ember.emissive.getHex()).toBe(0xff5a14); // bara menyala sendiri, terlihat siang hari
 });
 
 test('createRoofMesh', () => {
