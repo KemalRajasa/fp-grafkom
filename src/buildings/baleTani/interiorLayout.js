@@ -1,10 +1,14 @@
 // Tata letak interior Bale Tani (fungsi murni, tanpa three.js). Sumber ukuran: params.interior (reference/README.md §C).
 // Denah bersih: dinding tebal wall.thickness di dalam denah; z+ = depan (pintu).
+import { makeProfiles, roofHeightAt } from '../../shared/roofMath.js';
+
+const UP = [0, 1, 0];
 
 /**
  * @returns {{
  *   petaran: Slab, sesangkok: Slab, dalem: Slab, stairs: Array<{position:number[], size:number[]}>,
- *   partition: Panel, divider: Panel }}
+ *   partition: Panel, divider: Panel, keluquq: { slats: Cyl[], bearers: Cyl[], ropes: Cyl[] } }}
+ *   Cyl = { position, radius, length, direction } (pusat)
  *   Slab = { z0, z1, y, box: {position, size} | null }  (y = tinggi muka atas lantai dari tanah)
  *   Panel = { facing, center, width, height, openings }  (siap untuk placeWallPanel)
  */
@@ -61,5 +65,36 @@ export function interiorLayout(p) {
     openings: [{ x: 0, y0: 0, w: iv.divider.gap, h: dividerH }],
   };
 
-  return { petaran, sesangkok, dalem, stairs, partition, divider };
+  return { petaran, sesangkok, dalem, stairs, partition, divider, keluquq: keluquqLayout(p, innerW, sesangkok) };
+}
+
+// Keluquq: rak gantung selebar denah di sesangkok, menempel garis petaran. Bilah melintang (x), balok sejajar z,
+// tali tegak di kedua ujung tiap balok sampai sisi bawah atap.
+function keluquqLayout(p, innerW, sesangkok) {
+  const { footprint: fp, roof, interior: iv } = p;
+  const q = iv.keluquq;
+  const zFrontEdge = sesangkok.z1, zBackEdge = sesangkok.z1 - q.depth;
+  const yTop = sesangkok.y + q.top;
+
+  const span = q.depth - 2 * q.slatRadius;
+  const slats = Array.from({ length: q.slatCount }, (_, i) => ({
+    position: [0, yTop - q.slatRadius, zBackEdge + q.slatRadius + (i * span) / (q.slatCount - 1)],
+    radius: q.slatRadius, length: innerW, direction: [1, 0, 0],
+  }));
+
+  const yBearer = yTop - 2 * q.slatRadius - q.bearerRadius;
+  const bearers = q.bearerX.map((x) => ({
+    position: [x, yBearer, (zBackEdge + zFrontEdge) / 2],
+    radius: q.bearerRadius, length: q.depth, direction: [0, 0, 1],
+  }));
+
+  const profiles = makeProfiles(roof, fp);
+  const ropes = [];
+  for (const x of q.bearerX) {
+    for (const z of [zBackEdge + q.bearerRadius, zFrontEdge - q.bearerRadius]) {
+      const top = roofHeightAt(profiles, roof, x, z) - roof.thickness; // sisi bawah atap
+      ropes.push({ position: [x, (yBearer + top) / 2, z], radius: q.ropeRadius, length: top - yBearer, direction: UP });
+    }
+  }
+  return { slats, bearers, ropes };
 }

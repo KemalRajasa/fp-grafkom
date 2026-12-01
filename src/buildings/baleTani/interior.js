@@ -1,10 +1,11 @@
 import * as THREE from 'three';
 import { namedGroup, box } from '../../shared/parts.js';
-import { createInstancedBoxes } from '../../shared/post.js';
+import { createInstancedBoxes, createInstancedCylinders } from '../../shared/post.js';
 import { placeWallPanel } from '../../shared/wallPanel.js';
 import { getPartInfo } from '../../content/konten.js';
 import { interiorLayout } from './interiorLayout.js';
 import { buildKitchen } from './kitchen.js';
+import { buildBedroom } from './bedroom.js';
 
 const NAMA = 'Bale Tani';
 const info = (id) => getPartInfo(NAMA, id);
@@ -12,7 +13,7 @@ const info = (id) => getPartInfo(NAMA, id);
 // Bidang lantai petaran dinaikkan sedikit di atas puncak pondasi. Bukan ukuran desain.
 const FLOOR_LIFT = 0.001;
 
-/** Lantai tiga tingkat (tanah liat), anak tangga, sekat depan bale-dalem, sekat dapur/kamar gadis, dan dapur. */
+/** Lantai tiga tingkat (tanah liat), anak tangga, sekat, dapur, kamar gadis, dan keluquq (rak gantung di sesangkok). */
 export function buildInterior(p, mats) {
   const g = namedGroup('Interior');
   const { footprint: fp, wall } = p;
@@ -53,5 +54,19 @@ export function buildInterior(p, mats) {
     g.add(s);
   }
   g.add(buildKitchen(p, mats));
+  g.add(buildBedroom(p, mats));
+  g.add(buildKeluquq(L.keluquq, mats));
   return g;
+}
+
+function buildKeluquq(K, mats) {
+  const q = namedGroup('Keluquq');
+  for (const [name, items, material] of [
+    ['BilahKeluquq', K.slats, mats.bamboo], ['BalokKeluquq', K.bearers, mats.bamboo], ['TaliKeluquq', K.ropes, mats.woodDark],
+  ]) {
+    const m = createInstancedCylinders(items, material, info('keluquq'));
+    m.name = name;
+    q.add(m);
+  }
+  return q;
 }

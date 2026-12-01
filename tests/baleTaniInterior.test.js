@@ -55,3 +55,44 @@ test('ukuran mengikuti params (denah dilebarkan)', () => {
   close(W.sesangkok.box.size[0], 5.9);
   close(W.partition.width, 5.9);
 });
+
+test('keluquq: 8 bilah melintang di sesangkok, menempel garis petaran', () => {
+  const K = L.keluquq;
+  expect(K.slats).toHaveLength(8);
+  K.slats.forEach((c) => {
+    closeAll(c.direction, [1, 0, 0]);
+    close(c.length, 5.4); close(c.position[0], 0); close(c.position[1], 2.13);
+  });
+  close(K.slats[0].position[2], 1.47);
+  close(K.slats.at(-1).position[2], 1.83);
+});
+
+test('keluquq: 3 balok sejajar z di bawah bilah', () => {
+  const K = L.keluquq;
+  expect(K.bearers).toHaveLength(3);
+  K.bearers.forEach((c, i) => {
+    closeAll(c.direction, [0, 0, 1]);
+    close(c.length, 0.4); close(c.position[2], 1.65); close(c.position[1], 2.085);
+    close(c.position[0], defaultParams.interior.keluquq.bearerX[i]);
+  });
+});
+
+test('keluquq: 6 tali tegak dari balok sampai sisi bawah atap', () => {
+  const K = L.keluquq;
+  expect(K.ropes).toHaveLength(6);
+  K.ropes.forEach((c) => {
+    closeAll(c.direction, [0, 1, 0]);
+    expect(c.position[1] - c.length / 2).toBeCloseTo(2.085, 3);
+  });
+  const topAt = (z) => K.ropes.filter((c) => Math.abs(c.position[2] - z) < 1e-6).map((c) => c.position[1] + c.length / 2);
+  topAt(1.475).forEach((t) => expect(t).toBeCloseTo(2.505, 2));
+  topAt(1.825).forEach((t) => expect(t).toBeCloseTo(2.308, 2));
+  expect(topAt(1.475)).toHaveLength(3);
+  expect(topAt(1.825)).toHaveLength(3);
+});
+
+test('keluquq ikut lantai sesangkok bila sesangkokRise diubah', () => {
+  const p = structuredClone(defaultParams);
+  p.interior.sesangkokRise = 0.1;
+  expect(interiorLayout(p).keluquq.slats[0].position[1]).toBeCloseTo(2.08, 3);
+});

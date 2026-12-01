@@ -139,10 +139,12 @@ Koordinat: x dari −2,7 (kiri) ke +2,7; z bale-dalem dari −2,2 (dinding belak
 | 4 | **Belanjaq** | Wadah makanan yang digantung (anti serangga, jauh dari anak) | Keranjang anyaman Ø 0,4, tinggi 0,3, dasar 1,1 m di atas lantai, tali sampai sisi bawah atap (atap belakang rendah: ±2,80 m dari tanah di titik ini) | x ≈ −1,3; z ≈ −1,74 |
 | 1 | **Ampera** | Tempat menyimpan kayu bakar | Peti kayu terbuka 0,75 × 0,35 × 0,5 (papan 0,03) berisi 8 batang kayu bakar Ø 0,08 sepanjang peti | Menempel dinding belakang, x ≈ +0,33 |
 | 2 | **Ampiq** | Area masak (pusat kegiatan ibu-ibu) | Lantai tanah kosong | Tengah bagian dapur |
-| 7 | **Geguluq** | Tempat simpan barang di atas kasur perempuan | Para-para bambu 0,95 × 1,8 di ketinggian 1,3 m di atas lantai, + kasur/balai 0,95 × 1,8 × 0,25 di bawahnya | Kamar kanan, sejajar dinding kanan |
+| 7 | **Geguluq** | Tempat simpan barang di atas kasur perempuan | Para-para bilah bambu 0,95 × 1,8, dasar 1,3 m di atas lantai, di atas 4 tiang bambu sudut; 2 bakul anyaman di atasnya; di bawahnya balai bambu setinggi 0,25 m dengan kasur kain tenun | Kamar kanan, menempel dinding kanan, z ≈ −1,35 sampai +0,45 (sudut kanan belakang dibiarkan kosong: atap belakang terlalu rendah, ±2,39 m) |
 
 Elemen sesangkok (Saputra gbr 7): **keluquq**, rak serbaguna di langit-langit atap di atas garis
-sesangkok/petaran: (usul) rak bambu 0,4 m lebar selebar ruangan, 1,9 m di atas lantai sesangkok.
+sesangkok/petaran: (usul) rak bilah bambu 0,4 m lebar (z ≈ 1,45 sampai 1,85) selebar ruangan, puncaknya 1,4 m di
+atas lantai sesangkok (2,15 m dari tanah), digantung tali ke atap. Lebih rendah dari usul awal 1,9 m karena sisi
+bawah atap depan di garis itu hanya ±2,30 m dari tanah; tetap di atas kusen atas pintu (1,80 m).
 **Undaq-undaq**: undakan dari petaran ke sesangkok di depan pintu masuk.
 
 ### Ukuran zona di model (denah bersih 5,4 × 4,4 m) — (usul)
