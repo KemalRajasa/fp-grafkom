@@ -54,8 +54,8 @@ export function createInfoPanel(container) {
 
 /** Teks petunjuk kontrol. `viewCount` = banyaknya tombol tampilan. */
 export function hintText(mode, viewCount) {
-  if (mode === 'walk') return 'WASD: jalan · Shift: lari · Mouse: menoleh · F/Esc: keluar';
-  return `Seret: putar · Gulir: zoom · Klik kanan: geser · Klik: info bagian · 1–${viewCount}: pilih tampilan · C: potong atap · F: mode jalan`;
+  if (mode === 'walk') return 'WASD: jalan · Shift: lari · Mouse: menoleh · C: potong atap · F/Esc: keluar';
+  return `Seret: putar · Gulir: zoom · WASD/klik kanan: geser · Klik: info bagian · 1–${viewCount}: tampilan · C: potong atap · F: jalan`;
 }
 
 /** Petunjuk kontrol (kiri bawah). @returns {{ setMode(mode: 'orbit'|'walk'), setVisible(visible: boolean) }} */

@@ -299,3 +299,30 @@ test('jumlah mesh Bale Tani tetap hemat', () => {
   g.traverse((o) => { if (o.isMesh) n++; });
   expect(n).toBeLessThanOrEqual(60);
 });
+
+// --- Mode jalan: permukaan yang boleh diinjak ---
+test('walkable: pondasi, lantai, anak tangga, dan ambang pintu sekat saja; id bagian tidak berubah', () => {
+  const found = [];
+  g.traverse((o) => { if (o.userData.walkable === true) found.push(o); });
+  expect(found.every((o) => o.isMesh)).toBe(true);
+  const label = (o) => (o.parent.name === 'Foundation' ? 'Foundation' : o.parent.name === 'SekatBaleDalem' ? 'AmbangSekat' : o.name);
+  expect(found.map(label).sort()).toEqual(
+    ['AmbangSekat', 'AnakTangga', 'Foundation', 'Foundation', 'Lantai', 'LantaiBaleDalem', 'LantaiSesangkok'],
+  );
+  const idOf = Object.fromEntries(found.map((o) => [label(o), o.userData.id]));
+  expect(idOf).toMatchObject({
+    Foundation: 'pondasi', Lantai: 'petaran', LantaiSesangkok: 'sesangkok', LantaiBaleDalem: 'bale-dalem',
+    AnakTangga: 'anak-tangga', AmbangSekat: 'sekat',
+  });
+  // Ambang = puncak segmen bawah panel di bawah pintu: setinggi lantai bale-dalem, selebar pintu.
+  const sill = found.find((o) => label(o) === 'AmbangSekat');
+  const sb = box(sill);
+  expect(sb.max.y).toBeCloseTo(1.2, 3);
+  expect(sb.max.x - sb.min.x).toBeCloseTo(0.7, 3);
+});
+
+test('daun pintu depan bisa dilewati di mode jalan (passable), tetap bisa diklik sebagai pintu', () => {
+  const passable = [];
+  g.traverse((o) => { if (o.isMesh && o.userData.passable) passable.push(o.userData.id); });
+  expect(passable).toEqual(['pintu']);
+});

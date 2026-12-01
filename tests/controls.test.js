@@ -5,6 +5,8 @@ import { createCameraControls } from '../src/interaction/controls.js';
 import { createViews } from '../src/interaction/views.js';
 import { buildingBoxes, minCameraHeight, GUARD_CONFIG } from '../src/interaction/cameraGuard.js';
 import { createVillage } from '../src/scene/village.js';
+import { setCutaway } from '../src/interaction/cutaway.js';
+import { computeColliders } from '../src/interaction/collision.js';
 
 const village = createVillage();
 const views = createViews(village.buildings);
@@ -171,4 +173,128 @@ test('sisa gerak damping tidak menggeser tujuan luncuran', () => {
   near(camera.position, view('baleBonder').position);
   run(1);
   near(camera.position, view('baleBonder').position);
+});
+
+// --- Masuk mode jalan dari atas rumah (Review Focus 4) ---
+const tani = village.buildings.find((b) => b.userData.id === 'baleTani');
+const overPetaran = () => tani.localToWorld(new THREE.Vector3(0.1, 3, 1.95)); // di atas petaran, di dalam denah
+
+test('F di atas petaran saat atap dipotong: berdiri di lantai itu, posisi xz tetap', () => {
+  const { camera, controls, pressF, run } = setup();
+  controls.selectView('baleTani');
+  run(1.5);
+  setCutaway(village.buildings, true);
+  try {
+    const p = overPetaran();
+    camera.position.copy(p);
+    pressF();
+    expect(controls.mode()).toBe('walk');
+    expect(camera.position.y).toBeCloseTo(0.6 + 1.6, 1);
+    expect(camera.position.x).toBeCloseTo(p.x, 2);
+    expect(camera.position.z).toBeCloseTo(p.z, 2);
+  } finally {
+    setCutaway(village.buildings, false);
+  }
+});
+
+test('F di atas atap yang masih terlihat: didorong ke luar bangunan, mata setinggi tanah + 1,6', () => {
+  const { camera, controls, pressF, run } = setup();
+  controls.selectView('baleTani');
+  run(1.5);
+  camera.position.copy(overPetaran());
+  pressF();
+  expect(camera.position.y).toBeCloseTo(1.6, 6);
+  const box = computeColliders([tani])[0];
+  const { x, z } = camera.position;
+  const inside = x > box.minX && x < box.maxX && z > box.minZ && z < box.maxZ;
+  expect(inside).toBe(false);
+});
+
+// --- WASD menggeser kamera di mode orbit; free roam saat atap dipotong ---
+const key = (type, code, extra = {}) => window.dispatchEvent(Object.assign(new Event(type), { code, repeat: false, ...extra }));
+const horizontal = (v) => new THREE.Vector3(v.x, 0, v.z);
+
+function taniReady() {
+  const s = setup();
+  s.controls.selectView('baleTani');
+  s.run(1.5);
+  return s;
+}
+
+test('WASD: tahan W menggeser target searah hadap kamera sampai batas maxOffset; jarak ke kamera tetap', () => {
+  const { controls, camera, run } = taniReady();
+  const w = view('baleTani');
+  const dist = controls.orbit.object.position.distanceTo(controls.orbit.target);
+  const facing = horizontal(controls.orbit.target.clone().sub(controls.orbit.object.position)).normalize();
+  key('keydown', 'KeyW');
+  run(2);
+  key('keyup', 'KeyW');
+  const moved = horizontal(controls.orbit.target).sub(new THREE.Vector3(w.limits.center[0], 0, w.limits.center[2]));
+  expect(moved.length()).toBeCloseTo(w.limits.maxOffset, 6);
+  expect(moved.normalize().dot(facing)).toBeGreaterThan(0.99);
+  expect(controls.orbit.object.position.distanceTo(controls.orbit.target)).toBeCloseTo(dist, 6);
+  expect(camera.position.distanceTo(controls.orbit.target)).toBeGreaterThan(0);
+});
+
+test('WASD: A/D menggeser ke kiri/kanan layar, Shift lebih cepat', () => {
+  const { controls, run } = taniReady();
+  const right = horizontal(controls.orbit.target.clone().sub(controls.orbit.object.position)).normalize().cross(new THREE.Vector3(0, 1, 0));
+  const start = controls.orbit.target.clone();
+  key('keydown', 'KeyD');
+  run(0.1);
+  key('keyup', 'KeyD');
+  const normal = controls.orbit.target.clone().sub(start);
+  expect(normal.normalize().dot(right)).toBeGreaterThan(0.99);
+  const slow = controls.orbit.target.distanceTo(start);
+  const mid = controls.orbit.target.clone();
+  key('keydown', 'ShiftLeft');
+  key('keydown', 'KeyA');
+  run(0.1);
+  key('keyup', 'KeyA');
+  key('keyup', 'ShiftLeft');
+  expect(controls.orbit.target.distanceTo(mid)).toBeGreaterThan(slow * 1.5);
+});
+
+test('setRoam(true): geser sampai roamOffset; setRoam(false): kamera meluncur kembali ke tampilan', () => {
+  const { controls, camera, run } = taniReady();
+  const w = view('baleTani');
+  controls.setRoam(true);
+  key('keydown', 'KeyW');
+  run(2);
+  key('keyup', 'KeyW');
+  const center = new THREE.Vector3(w.limits.center[0], controls.orbit.target.y, w.limits.center[2]);
+  expect(controls.orbit.target.distanceTo(center)).toBeCloseTo(w.limits.roamOffset, 5);
+  controls.setRoam(false);
+  expect(controls.orbit.enabled).toBe(false);
+  run(3);
+  near(controls.orbit.target, w.target, 3);
+  near(camera.position, w.position, 3);
+  expect(controls.orbit.enabled).toBe(true);
+});
+
+test('WASD tidak menggeser kamera orbit di mode jalan, dan tombol tertahan dibersihkan saat masuk mode jalan', () => {
+  const { controls, pressF, run } = taniReady();
+  key('keydown', 'KeyW'); // tertahan saat F ditekan
+  pressF();
+  expect(controls.mode()).toBe('walk');
+  const target = controls.orbit.target.clone();
+  run(0.5);
+  expect(controls.orbit.target.distanceTo(target)).toBe(0);
+  key('keyup', 'KeyW');
+  pressF(); // keluar
+  run(2);
+  const settled = controls.orbit.target.clone();
+  run(1);
+  expect(controls.orbit.target.distanceTo(settled)).toBeLessThan(1e-9); // W lama tidak terbawa keluar
+});
+
+test('setRoam(false) saat berjalan tidak meluncurkan kamera', () => {
+  const { camera, controls, pressF, run } = taniReady();
+  controls.setRoam(true);
+  pressF();
+  const at = camera.position.clone();
+  controls.setRoam(false);
+  run(0.5);
+  expect(camera.position.distanceTo(at)).toBeLessThan(1e-6);
+  expect(controls.mode()).toBe('walk');
 });

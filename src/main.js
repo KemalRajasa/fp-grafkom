@@ -75,6 +75,7 @@ function setCutawayState(on) {
   cutaway = on;
   setCutaway(village.buildings, cutaway);
   cutawayButton.setActive(cutaway);
+  controls.setRoam(on); // atap terpotong: kamera orbit boleh menjelajah (WASD) di atas rumah
   if (picked && !isShown(picked)) clearPick(); // mis. atap terpilih lalu dipotong
 }
 
@@ -83,7 +84,7 @@ const controls = createCameraControls(camera, renderer, {
   views,
   onModeChange: (next) => {
     mode = next;
-    if (next === 'walk') { clearPick(); setCutawayState(false); } // jalan: atap selalu terlihat, layar bersih
+    if (next === 'walk') clearPick(); // jalan: layar bersih; potong atap tetap sesuai keadaan terakhir
     hints.setMode(mode);
     refreshUi();
   },
@@ -98,7 +99,7 @@ const controls = createCameraControls(camera, renderer, {
 window.addEventListener('keydown', (e) => {
   const id = keyToView(e, views, controls.mode());
   if (id) controls.selectView(id);
-  if (isCutawayKey(e, controls.mode())) setCutawayState(!cutaway);
+  if (isCutawayKey(e)) setCutawayState(!cutaway);
 });
 
 // Klik (bukan seret) pada bangunan aktif di mode orbit: kartu info bagian + kotak sorot.

@@ -68,3 +68,8 @@ test('bangunan tanpa Foundation/Walls: angka tetap hingga', () => {
   const numbers = [...w.position, ...w.target, ...Object.values(w.limits).flat()];
   expect(numbers.every(Number.isFinite)).toBe(true);
 });
+
+test('jangkauan geser bebas (roamOffset): bangunan 4 m, Desa 15 m', () => {
+  buildingViews.forEach((w) => expect(w.limits.roamOffset).toBe(4));
+  expect(views[0].limits.roamOffset).toBe(15);
+});

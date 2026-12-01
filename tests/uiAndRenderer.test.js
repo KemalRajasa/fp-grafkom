@@ -13,9 +13,9 @@ test('orbit: panel info hanya tampil di tampilan bangunan', () => {
 });
 
 test('petunjuk orbit menyebut jumlah tombol tampilan', () => {
-  expect(hintText('orbit', 3)).toBe('Seret: putar · Gulir: zoom · Klik kanan: geser · Klik: info bagian · 1–3: pilih tampilan · C: potong atap · F: mode jalan');
-  expect(hintText('orbit', 4)).toContain('1–4: pilih tampilan');
-  expect(hintText('walk', 3)).toContain('WASD');
+  expect(hintText('orbit', 3)).toBe('Seret: putar · Gulir: zoom · WASD/klik kanan: geser · Klik: info bagian · 1–3: tampilan · C: potong atap · F: jalan');
+  expect(hintText('orbit', 4)).toContain('1–4: tampilan');
+  expect(hintText('walk', 3)).toBe('WASD: jalan · Shift: lari · Mouse: menoleh · C: potong atap · F/Esc: keluar');
 });
 
 test('renderer: tidak memakai PCFSoftShadowMap (dihapus di r187 → peringatan konsol)', () => {

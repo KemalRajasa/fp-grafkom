@@ -3,12 +3,14 @@ import { isCutawayKey, setCutaway } from '../src/interaction/cutaway.js';
 import { build } from '../src/buildings/baleTani/build.js';
 import * as THREE from 'three';
 
-test('isCutawayKey: hanya C tanpa modifier, bukan repeat, bukan mode jalan', () => {
+test('isCutawayKey: hanya C tanpa modifier dan bukan repeat; di mode jalan juga bekerja', () => {
   expect(isCutawayKey({ code: 'KeyC' }, 'orbit')).toBe(true);
   expect(isCutawayKey({ code: 'KeyF' }, 'orbit')).toBe(false);
   expect(isCutawayKey({ code: 'KeyC', repeat: true }, 'orbit')).toBe(false);
   for (const m of ['ctrlKey', 'altKey', 'metaKey']) expect(isCutawayKey({ code: 'KeyC', [m]: true }, 'orbit')).toBe(false);
-  expect(isCutawayKey({ code: 'KeyC' }, 'walk')).toBe(false);
+  expect(isCutawayKey({ code: 'KeyC' }, 'walk')).toBe(true);
+  expect(isCutawayKey({ code: 'KeyC', repeat: true }, 'walk')).toBe(false);
+  expect(isCutawayKey({ code: 'KeyC', ctrlKey: true }, 'walk')).toBe(false);
 });
 
 test('setCutaway menyembunyikan dan memunculkan atap saja', () => {

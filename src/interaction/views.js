@@ -4,24 +4,25 @@ import * as THREE from 'three';
 export const VIEW_CONFIG = {
   targetHeight: 2, // m: tinggi target di tampilan bangunan
   maxOffset: 1, // m: jarak horizontal maksimal target digeser
+  roamOffset: 4, // m: jangkauan geser saat jelajah bebas (potong atap aktif)
   minY: 1, // m
   maxY: 3, // m
   margin: 0.5, // m: cadangan di luar kotak bangunan pada zoom terdekat
   maxDistance: 40, // m
   distanceFactor: 1.5, // jarak awal = minDistance × faktor ini
   cameraHeight: 4.5, // m: tinggi kamera awal di tampilan bangunan
-  overview: { position: [0, 9, 20], target: [0, 1.5, -3], maxOffset: 3, minDistance: 12, maxDistance: 50 },
+  overview: { position: [0, 9, 20], target: [0, 1.5, -3], maxOffset: 3, roamOffset: 15, minDistance: 12, maxDistance: 50 },
 };
 
 function overviewView({ overview, minY, maxY }) {
-  const { position, target, maxOffset, minDistance, maxDistance } = overview;
+  const { position, target, maxOffset, roamOffset, minDistance, maxDistance } = overview;
   return {
     id: 'desa',
     label: 'Desa',
     building: null,
     position: [...position],
     target: [...target],
-    limits: { center: [...target], maxOffset, minY, maxY, minDistance, maxDistance },
+    limits: { center: [...target], maxOffset, roamOffset, minY, maxY, minDistance, maxDistance },
   };
 }
 
@@ -31,7 +32,7 @@ function buildingView(building, config) {
   const box = new THREE.Box3().setFromObject(building);
   const center = box.getCenter(new THREE.Vector3());
   const half = box.getSize(new THREE.Vector3()).multiplyScalar(0.5);
-  const { targetHeight, maxOffset, minY, maxY, margin, maxDistance, distanceFactor, cameraHeight } = config;
+  const { targetHeight, maxOffset, roamOffset, minY, maxY, margin, maxDistance, distanceFactor, cameraHeight } = config;
 
   // Titik kotak terjauh dari target mana pun yang diizinkan (target digeser maxOffset, tinggi minY..maxY).
   const horizontal = Math.hypot(half.x, half.z) + maxOffset;
@@ -49,7 +50,7 @@ function buildingView(building, config) {
     building: namaIndonesia,
     position: [center.x + facing.x * reach, cameraHeight, center.z + facing.z * reach],
     target,
-    limits: { center: [...target], maxOffset, minY, maxY, minDistance, maxDistance },
+    limits: { center: [...target], maxOffset, roamOffset, minY, maxY, minDistance, maxDistance },
   };
 }
 

@@ -19,11 +19,11 @@ const COPLANAR_EPS = 0.005;
 function buildFoundation(p, mats) {
   const g = namedGroup('Foundation');
   const { footprint: fp, plinth } = p;
-  g.add(box(fp.width, plinth.height, fp.depth, mats.plaster, [0, plinth.height / 2, 0], info('pondasi')));
+  g.add(box(fp.width, plinth.height, fp.depth, mats.plaster, [0, plinth.height / 2, 0], { ...info('pondasi'), walkable: true }));
   // Undakan: tingkat bawah lebih lebar di sisi depan dan samping.
   g.add(box(
     fp.width + 2 * plinth.stepOut, plinth.stepHeight, fp.depth + plinth.stepOut - COPLANAR_EPS, mats.plaster,
-    [0, plinth.stepHeight / 2, (plinth.stepOut + COPLANAR_EPS) / 2], info('pondasi'),
+    [0, plinth.stepHeight / 2, (plinth.stepOut + COPLANAR_EPS) / 2], { ...info('pondasi'), walkable: true },
   ));
   return g;
 }
