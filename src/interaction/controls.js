@@ -1,10 +1,20 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createWalkController } from './walk.js';
-import { computeColliders } from './collision.js';
+import { createWalkController, WALK_CONFIG } from './walk.js';
+import { computeColliders, resolveMovement } from './collision.js';
+import { createWalkWorld } from './walkWorld.js';
 import { clampOrbitTarget } from './orbitLimits.js';
 import { buildingBoxes, guardCameraY } from './cameraGuard.js';
 import { createFlight } from './transition.js';
+
+/** Geser kamera orbit dengan WASD/panah (m/s); Shift = cepat. */
+export const ORBIT_PAN = { speed: 4, fastSpeed: 8 };
+
+const PAN_KEYS = {
+  KeyW: 'forward', ArrowUp: 'forward', KeyS: 'back', ArrowDown: 'back',
+  KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right',
+  ShiftLeft: 'fast', ShiftRight: 'fast',
+};
 
 const WALK_EXIT_LOOK = 5; // m: titik pandang awal di depan kamera saat meluncur keluar dari mode jalan
 
@@ -30,10 +40,31 @@ export function createCameraControls(
 
   const boxes = buildingBoxes(buildings); // bangunan statis
   const colliders = computeColliders(buildings);
-  const walk = createWalkController(camera, renderer.domElement, { getColliders: () => colliders });
+  const world = createWalkWorld(buildings);
+  /**
+   * Tempat mulai berjalan. Tepat di atas lantai yang boleh diinjak di dalam bangunan (mis. habis menjelajah di atas
+   * rumah yang atapnya dipotong) dan langit-langitnya cukup: berdiri di lantai itu. Selain itu didorong keluar dari
+   * kotak bangunan dan berdiri di tanah.
+   */
+  const walkStart = (pos) => {
+    const { radius, bounds, eyeHeight, minEye, headClear } = WALK_CONFIG;
+    const floor = world.floorAt(pos.x, pos.z, pos.y);
+    if (floor.walkable && floor.y > 1e-3) {
+      const ceiling = world.ceilingAt(pos.x, pos.z, floor.y + 0.05);
+      if (ceiling - floor.y >= minEye + headClear) {
+        return { x: pos.x, z: pos.z, y: floor.y, eye: Math.min(floor.y + eyeHeight, ceiling - headClear) };
+      }
+    }
+    const p = resolveMovement(pos, { x: 0, z: 0 }, colliders, radius, bounds);
+    return { x: p.x, z: p.z, y: 0, eye: eyeHeight };
+  };
+  const walk = createWalkController(camera, renderer.domElement, { getWorld: () => world, getStart: walkStart });
 
   let view = views[0];
   let flight = null;
+  let roam = false; // jelajah bebas: batas geser memakai roamOffset (potong atap aktif)
+  const pan = { forward: false, back: false, left: false, right: false, fast: false };
+  const clearPan = () => { for (const k of Object.keys(pan)) pan[k] = false; };
 
   /** Taruh kamera orbit di posisi awal tampilan aktif, dengan batas tampilan itu. */
   function settle() {
@@ -68,6 +99,7 @@ export function createCameraControls(
     if (active) {
       flight = null;
       orbit.enabled = false;
+      clearPan();
     } else {
       const ahead = camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(WALK_EXIT_LOOK);
       flyToView(ahead.add(camera.position));
@@ -81,6 +113,29 @@ export function createCameraControls(
     else walk.enter();
   });
 
+  window.addEventListener('keydown', (e) => {
+    const action = PAN_KEYS[e.code];
+    if (!action || e.ctrlKey || e.altKey || e.metaKey || walk.isActive()) return;
+    pan[action] = true;
+  });
+  window.addEventListener('keyup', (e) => { if (PAN_KEYS[e.code]) pan[PAN_KEYS[e.code]] = false; });
+  window.addEventListener('blur', clearPan);
+
+  /** Geser target dan kamera orbit bersama (jarak tetap) sejauh `dt` detik menurut tombol yang ditahan. */
+  function applyPan(dt) {
+    const f = (pan.forward ? 1 : 0) - (pan.back ? 1 : 0);
+    const s = (pan.right ? 1 : 0) - (pan.left ? 1 : 0);
+    if (!f && !s) return;
+    const ahead = new THREE.Vector3().subVectors(orbit.target, rig.position).setY(0);
+    if (ahead.lengthSq() < 1e-12) return;
+    ahead.normalize();
+    const right = new THREE.Vector3().crossVectors(ahead, new THREE.Vector3(0, 1, 0));
+    const move = ahead.multiplyScalar(f).addScaledVector(right, s).normalize()
+      .multiplyScalar((pan.fast ? ORBIT_PAN.fastSpeed : ORBIT_PAN.speed) * Math.min(dt, 0.1));
+    orbit.target.add(move);
+    rig.position.add(move);
+  }
+
   settle();
   renderOrbit();
   onViewChange(view);
@@ -89,6 +144,12 @@ export function createCameraControls(
     orbit,
     walk,
     mode: () => (walk.isActive() ? 'walk' : 'orbit'),
+    /** Jelajah bebas: geser WASD sampai roamOffset. Dimatikan di orbit → kamera meluncur kembali ke tampilan. */
+    setRoam(on) {
+      const was = roam;
+      roam = on;
+      if (was && !on && !walk.isActive()) flyToView(orbit.target.clone());
+    },
     activeView: () => view,
     /** Diabaikan saat mode jalan atau bila id tidak dikenal. */
     selectView(id) {
@@ -112,9 +173,10 @@ export function createCameraControls(
           orbit.enabled = true;
         }
       } else {
+        applyPan(dt);
         orbit.update();
         // Geser dibatasi: target dan kamera orbit dipindah bersama agar jaraknya tetap.
-        const c = clampOrbitTarget(orbit.target, view.limits);
+        const c = clampOrbitTarget(orbit.target, { ...view.limits, maxOffset: roam ? view.limits.roamOffset : view.limits.maxOffset });
         const delta = new THREE.Vector3(c.x, c.y, c.z).sub(orbit.target);
         orbit.target.add(delta);
         rig.position.add(delta);

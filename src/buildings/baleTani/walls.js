@@ -39,7 +39,7 @@ export function buildWalls(p, mats) {
   const leaf = new THREE.Mesh(boxWithWorldUV(door.width, door.height, door.thickness), mats.wood);
   leaf.position.set(door.width / 2, door.height / 2, -door.thickness / 2);
   leaf.castShadow = leaf.receiveShadow = true;
-  leaf.userData = info('pintu');
+  leaf.userData = { ...info('pintu'), passable: true }; // mode jalan: didorong saat lewat, bukan penghalang
   hinge.add(leaf);
   group.add(hinge);
 

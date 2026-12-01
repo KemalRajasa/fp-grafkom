@@ -24,10 +24,10 @@ dan `npm test` dibutuhkan **Node.js 22.12 atau lebih baru**.
 
 | Mode | Kontrol |
 |---|---|
-| Orbit (awal) | Seret: putar · Gulir: zoom · Klik kanan: geser · Klik: info bagian · `C` / tombol *Potong atap*: lihat interior · `F`: mode jalan |
-| Jalan | `W` `A` `S` `D` / panah: jalan · `Shift`: lari · Mouse: menoleh · `F` / `Esc`: keluar |
+| Orbit (awal) | Seret: putar · Gulir: zoom · `WASD` / klik kanan: geser · Klik: info bagian · `1`–`n`: tampilan · `C` / tombol *Potong atap*: lihat interior · `F`: jalan |
+| Jalan | `W` `A` `S` `D` / panah: jalan · `Shift`: lari · Mouse: menoleh · `C`: potong atap · `F` / `Esc`: keluar |
 
-Mode jalan dibuat untuk merekam video demo keliling desa; kamera tidak bisa masuk ke dalam bangunan.
+Mode jalan dibuat untuk merekam video demo keliling desa. Bale Tani bisa dimasuki lewat pintu depan: undakan, lantai bertingkat, dan anak tangga dinaiki otomatis, dan kamera menunduk di bawah pintu rendah dan atap. Potong atap tetap aktif di mode jalan. Saat atap dipotong, `WASD` di mode orbit menjelajah bebas di atas rumah; mematikan potong atap meluncurkan kamera kembali ke tampilan.
 Tambahkan `?debug` di URL untuk menampilkan sumbu, kotak batas bangunan, kotak tabrakan, dan pohon scene di konsol.
 
 ## Pengembangan
@@ -81,7 +81,8 @@ export const defaultParams = { /* semua ukuran, dalam meter */ };
   `konten.md` opsional; tanpa tabel, id dipakai sebagai nama.
 - Tidak ada angka ukuran di dalam fungsi builder; semuanya dibaca dari `params`.
 - Dinding = panel tipis, pintu/jendela = lubang sungguhan, atap = group sendiri.
-- Kotak tabrakan mode jalan dihitung otomatis dari `Foundation` + `Walls`.
+- Mesh lantai yang boleh diinjak di mode jalan: `userData.walkable = true`. Bangunan tanpa mesh itu tidak bisa dimasuki (Bale Bonder). Benda yang didorong saat lewat (daun pintu terbuka): `userData.passable = true`, diabaikan tabrakan mode jalan.
+- Tabrakan mode jalan memakai raycast ke mesh terlihat (`src/interaction/walkWorld.js`); kotak `Foundation` + `Walls` hanya dipakai untuk mendorong kamera keluar saat mode jalan dimasuki dan untuk `?debug`.
 
 ## Kredit
 

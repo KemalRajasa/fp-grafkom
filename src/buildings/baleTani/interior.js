@@ -29,16 +29,16 @@ export function buildInterior(p, mats) {
   petaran.rotation.x = -Math.PI / 2;
   petaran.position.set(0, L.petaran.y + FLOOR_LIFT, (L.petaran.z0 + L.petaran.z1) / 2);
   petaran.receiveShadow = true;
-  petaran.userData = info('petaran');
+  petaran.userData = { ...info('petaran'), walkable: true };
   g.add(petaran);
 
   for (const [name, id, slab] of [['LantaiSesangkok', 'sesangkok', L.sesangkok], ['LantaiBaleDalem', 'bale-dalem', L.dalem]]) {
-    const m = box(...slab.box.size, mats.earth, slab.box.position, info(id));
+    const m = box(...slab.box.size, mats.earth, slab.box.position, { ...info(id), walkable: true });
     m.name = name;
     g.add(m);
   }
 
-  const stairs = createInstancedBoxes(L.stairs, mats.earth, info('anak-tangga'));
+  const stairs = createInstancedBoxes(L.stairs, mats.earth, { ...info('anak-tangga'), walkable: true });
   stairs.name = 'AnakTangga';
   g.add(stairs);
 
@@ -51,12 +51,27 @@ export function buildInterior(p, mats) {
       material: mats.bamboo, userData: info('sekat'),
     });
     s.name = name;
+    if (name === 'SekatBaleDalem') markDoorSill(s, panel.openings[0]);
     g.add(s);
   }
   g.add(buildKitchen(p, mats));
   g.add(buildBedroom(p, mats));
   g.add(buildKeluquq(L.keluquq, mats));
   return g;
+}
+
+/**
+ * Ambang pintu sekat = puncak segmen bawah panel tepat di bawah bukaan; jalan masuk ke bale-dalem melewatinya, jadi
+ * mode jalan harus boleh menginjaknya (bagian sekat lain tetap dinding).
+ */
+function markDoorSill(panel, opening) {
+  for (const m of panel.children) {
+    const { width, height } = m.geometry.parameters;
+    const top = m.position.y + height / 2;
+    if (Math.abs(top - opening.y0) < 1e-6 && Math.abs(m.position.x - opening.x) < 1e-6 && Math.abs(width - opening.w) < 1e-6) {
+      m.userData.walkable = true;
+    }
+  }
 }
 
 function buildKeluquq(K, mats) {
