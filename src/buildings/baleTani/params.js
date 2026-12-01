@@ -6,6 +6,16 @@ export const defaultParams = {
   wall: { height: 1.5, thickness: 0.05, frame: 0.1 }, // tebal & rangka (usul)
   door: { width: 0.9, height: 1.2, thickness: 0.04, openAngleDeg: 70 }, // daun pintu (usul)
   window: { width: 1.1, height: 0.4, sill: 0.7, offsetX: 1.6, bars: 5, barSize: 0.04 },
+  // Interior: lantai tiga tingkat, tangga, sekat. Sumber: reference/README.md §C; nilai (usul).
+  interior: {
+    petaranDepth: 0.35, // kedalaman zona petaran (z, dari dinding depan)
+    sesangkokDepth: 1.35,
+    sesangkokRise: 0.15, // lantai sesangkok di atas lantai petaran
+    dalemRise: 0.45, // lantai bale-dalem di atas lantai sesangkok
+    stairs: { count: 3, tread: 0.25, width: 0.7 },
+    partition: { thickness: 0.05, doorWidth: 0.7, doorHeight: 0.8 }, // sekat depan bale-dalem
+    divider: { x: 0.86, thickness: 0.05, gap: 0.75 }, // sekat dapur/kamar gadis
+  },
   roof: {
     ridgeHeight: 5.2,
     ridgeLength: 3.5,

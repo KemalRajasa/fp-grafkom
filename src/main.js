@@ -4,6 +4,7 @@ import { createCameraControls } from './interaction/controls.js';
 import { createVillage } from './scene/village.js';
 import { createViews } from './interaction/views.js';
 import { createInfoPanel, createHints, uiVisibility } from './ui/info.js';
+import { isCutawayKey, setCutaway } from './interaction/cutaway.js';
 import { createSelector, keyToView } from './ui/selector.js';
 import { setupDebug } from './debug.js';
 import './ui/style.css';
@@ -41,6 +42,7 @@ const selector = createSelector(ui, views, (id) => controls.selectView(id));
 setupDebug(scene, village.buildings);
 
 let mode = 'orbit';
+let cutaway = false; // atap disembunyikan (tombol C)
 let activeView = views[0];
 function refreshUi() {
   const visible = uiVisibility(mode, activeView.building);
@@ -54,6 +56,7 @@ const controls = createCameraControls(camera, renderer, {
   views,
   onModeChange: (next) => {
     mode = next;
+    if (next === 'walk') { cutaway = false; setCutaway(village.buildings, false); } // jalan: atap selalu terlihat
     hints.setMode(mode);
     refreshUi();
   },
@@ -67,6 +70,10 @@ const controls = createCameraControls(camera, renderer, {
 window.addEventListener('keydown', (e) => {
   const id = keyToView(e, views, controls.mode());
   if (id) controls.selectView(id);
+  if (isCutawayKey(e, controls.mode())) {
+    cutaway = !cutaway;
+    setCutaway(village.buildings, cutaway);
+  }
 });
 onUpdate((dt) => environment.update(dt));
 onUpdate((dt) => controls.update(dt));

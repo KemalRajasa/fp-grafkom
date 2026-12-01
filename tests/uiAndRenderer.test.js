@@ -13,7 +13,7 @@ test('orbit: panel info hanya tampil di tampilan bangunan', () => {
 });
 
 test('petunjuk orbit menyebut jumlah tombol tampilan', () => {
-  expect(hintText('orbit', 3)).toBe('Seret: putar · Gulir: zoom · Klik kanan: geser · 1–3: pilih tampilan · F: mode jalan');
+  expect(hintText('orbit', 3)).toBe('Seret: putar · Gulir: zoom · Klik kanan: geser · 1–3: pilih tampilan · C: potong atap · F: mode jalan');
   expect(hintText('orbit', 4)).toContain('1–4: pilih tampilan');
   expect(hintText('walk', 3)).toContain('WASD');
 });

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { defaultParams } from './params.js';
 import { validateParams } from './validate.js';
+import { buildInterior } from './interior.js';
 import { buildWalls } from './walls.js';
 import { getMaterials } from '../../shared/materials.js';
 import { namedGroup, box } from '../../shared/parts.js';
@@ -77,22 +78,6 @@ function buildStructure(p, mats) {
 function buildRoof(p, mats) {
   const g = namedGroup('Roof');
   g.add(createRoofMesh(buildRoofData(p.roof, p.footprint), mats, info('atap'), info('gable')));
-  return g;
-}
-
-/** Interior Tahap 1–3: hanya lantai (aturan interior di CLAUDE.md). */
-function buildInterior(p, mats) {
-  const g = namedGroup('Interior');
-  const { footprint: fp, wall, plinth } = p;
-  const floor = new THREE.Mesh(
-    new THREE.PlaneGeometry(fp.width - 2 * wall.thickness, fp.depth - 2 * wall.thickness),
-    mats.wood,
-  );
-  floor.name = 'Lantai';
-  floor.rotation.x = -Math.PI / 2;
-  floor.position.y = plinth.height + 0.001;
-  floor.receiveShadow = true;
-  g.add(floor);
   return g;
 }
 

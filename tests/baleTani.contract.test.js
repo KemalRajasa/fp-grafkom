@@ -2,6 +2,7 @@ import { test, expect } from 'vitest';
 import * as THREE from 'three';
 import { build } from '../src/buildings/baleTani/build.js';
 import { defaultParams } from '../src/buildings/baleTani/params.js';
+import { computeColliders } from '../src/interaction/collision.js';
 import { getMaterials } from '../src/shared/materials.js';
 
 const g = build();
@@ -17,12 +18,30 @@ test('identitas dan group wajib', () => {
   }
 });
 
-test('Interior hanya lantai di ketinggian pondasi', () => {
+test('Interior: lantai bertingkat, tangga, sekat', () => {
   const i = g.getObjectByName('Interior');
-  expect(i.children.length).toBe(1);
-  expect(i.children[0].name).toBe('Lantai');
-  expect(i.children[0].userData.id).toBeUndefined();
-  expect(box(i).min.y).toBeCloseTo(0.6, 2);
+  expect(i.children.map((c) => c.name).sort()).toEqual(
+    ['AnakTangga', 'Lantai', 'LantaiBaleDalem', 'LantaiSesangkok', 'SekatBaleDalem', 'SekatKamar'],
+  );
+  expect(box(i).max.y).toBeCloseTo(2.1, 2);
+  expect(box(i.getObjectByName('LantaiBaleDalem')).max.y).toBeCloseTo(1.2, 2);
+});
+
+test('lantai petaran tidak masuk ke bawah slab; ambang pintu sekat bebas dari mesh', () => {
+  const i = g.getObjectByName('Interior');
+  const lantai = box(i.getObjectByName('Lantai'));
+  expect(lantai.min.z).toBeCloseTo(1.85, 3);
+  expect(lantai.max.z).toBeCloseTo(2.2, 3);
+  const pt = new THREE.Vector3(0, 1.25, 0.525); // tengah ambang pintu sekat
+  for (const n of ['SekatBaleDalem', 'SekatKamar']) {
+    i.getObjectByName(n).traverse((o) => { if (o.isMesh) expect(box(o).containsPoint(pt)).toBe(false); });
+  }
+});
+
+test('tabrakan mode jalan tidak berubah oleh interior', () => {
+  const union = new THREE.Box3();
+  for (const n of ['Foundation', 'Walls']) union.union(box(g.getObjectByName(n)));
+  expect(computeColliders([g])).toEqual([{ minX: union.min.x, maxX: union.max.x, minZ: union.min.z, maxZ: union.max.z }]);
 });
 
 test('mesh pickable punya 4 kunci userData', () => {
@@ -98,7 +117,7 @@ test('material dibagi', () => {
 test('id bagian tetap (salah ketik tertangkap di CI)', () => {
   const ids = new Set();
   g.traverse((o) => { if (o.isMesh && o.userData.id) ids.add(o.userData.id); });
-  expect([...ids].sort()).toEqual(['atap', 'dinding', 'gable', 'jendela', 'pintu', 'pondasi', 'rangka']);
+  expect([...ids].sort()).toEqual(['anak-tangga', 'atap', 'bale-dalem', 'dinding', 'gable', 'jendela', 'petaran', 'pintu', 'pondasi', 'rangka', 'sekat', 'sesangkok']);
 });
 
 test('rangka kusen mengisi pita di tepi bukaan (tanpa muka dinding sebidang → tanpa kedip)', () => {

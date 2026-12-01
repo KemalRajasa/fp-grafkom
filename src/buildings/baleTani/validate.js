@@ -50,6 +50,21 @@ export function validateParams(p) {
     fail('atap: jumlah segmen harus bilangan bulat (kemiringan ≥ 3)');
   }
 
+  const iv = p.interior;
+  const bad = (msg) => fail(`interior: ${msg}`);
+  const innerD = fp.depth - 2 * wall.thickness, innerW = fp.width - 2 * wall.thickness;
+  const dalemDepth = innerD - iv.petaranDepth - iv.sesangkokDepth;
+  const sekatH = wall.height - iv.sesangkokRise;
+  if (dalemDepth <= 0) bad('zona petaran + sesangkok melebihi kedalaman denah');
+  if (!Number.isInteger(iv.stairs.count)) bad('jumlah anak tangga harus bilangan bulat');
+  if (iv.stairs.count * iv.stairs.tread + iv.partition.thickness > iv.sesangkokDepth) bad('tangga tidak muat di sesangkok');
+  if (iv.stairs.width > innerW) bad('tangga lebih lebar dari denah');
+  if (iv.dalemRise + iv.partition.doorHeight >= sekatH) bad('pintu sekat menembus puncak sekat');
+  if (iv.partition.doorWidth >= innerW) bad('pintu sekat lebih lebar dari denah');
+  if (Math.abs(iv.divider.x) >= innerW / 2 - iv.divider.thickness) bad('sekat kamar di luar denah');
+  if (iv.divider.gap >= dalemDepth) bad('celah sekat kamar melebihi bale-dalem');
+  if (iv.sesangkokRise + iv.dalemRise >= wall.height) bad('lantai bale-dalem melebihi tinggi dinding');
+
   const prof = roof.frontProfile;
   const ok =
     Array.isArray(prof) && prof.length >= 2 &&

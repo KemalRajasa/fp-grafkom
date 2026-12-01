@@ -24,7 +24,7 @@ dan `npm test` dibutuhkan **Node.js 22.12 atau lebih baru**.
 
 | Mode | Kontrol |
 |---|---|
-| Orbit (awal) | Seret: putar · Gulir: zoom · Klik kanan: geser · `F`: mode jalan |
+| Orbit (awal) | Seret: putar · Gulir: zoom · Klik kanan: geser · `C`: potong atap (lihat interior) · `F`: mode jalan |
 | Jalan | `W` `A` `S` `D` / panah: jalan · `Shift`: lari · Mouse: menoleh · `F` / `Esc`: keluar |
 
 Mode jalan dibuat untuk merekam video demo keliling desa; kamera tidak bisa masuk ke dalam bangunan.
@@ -52,7 +52,7 @@ src/main.js                 renderer, kamera, loop (merangkai saja)
 src/buildings/<nama>/       params.js (ukuran, meter) + build.js (model prosedural)
 src/shared/                 material, panel dinding, atap (roofMath), instans balok
 src/scene/                  lingkungan (langit, matahari, tanah, waktu) + tata letak desa
-src/interaction/            kamera orbit, mode jalan, tabrakan
+src/interaction/            kamera orbit, mode jalan, tabrakan, potong atap
 src/ui/                     panel info + petunjuk kontrol
 src/content/                parser reference/konten.md
 reference/                  gambar acuan, ukuran (README.md), teks info (konten.md)
@@ -74,7 +74,8 @@ export const defaultParams = { /* semua ukuran, dalam meter */ };
 - Origin = pusat denah di permukaan tanah (y = 0). Satuan meter, +Y ke atas, **pintu utama menghadap +Z**.
 - `group.name = '<nama>'`, `group.userData = { id, namaIndonesia, namaSasak }`.
 - Child group wajib (boleh kosong): `Foundation`, `Structure`, `Walls`, `Roof`, `Interior`.
-  `Interior` hanya berisi lantai sampai ada referensi interior.
+  `Interior` Bale Tani mengikuti `reference/README.md` §C (lantai bertingkat, anak tangga, sekat); bangunan lain
+  hanya berisi lantai sampai ada referensi interiornya.
 - Setiap mesh yang bisa dipilih: `userData = { id, namaIndonesia, namaSasak, fungsi }`, teks dari
   `reference/konten.md` (pakai `getPartInfo(namaIndonesia, id)` dari `src/content/konten.js`). Tabel bagian di
   `konten.md` opsional; tanpa tabel, id dipakai sebagai nama.

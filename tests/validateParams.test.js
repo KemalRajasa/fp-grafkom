@@ -28,6 +28,13 @@ test.each([
   ['roof.ridgeLength', 6.0, /atap/],
   ['roof.gableHeight', 1.9, /atap/],
   ['roof.ridgeOffsetZ', -2.4, /bubungan/],
+  ['interior.sesangkokDepth', 4.2, /interior/], // zona melebihi kedalaman denah
+  ['interior.stairs.count', 2.5, /interior/], // bukan bilangan bulat
+  ['interior.stairs.tread', 0.5, /interior/], // tangga (3 × 0,5 + sekat) tidak muat di sesangkok 1,35
+  ['interior.partition.doorHeight', 1.0, /interior/], // 0,45 + 1,0 > 2,10 − 0,75 → pintu menembus sekat
+  ['interior.divider.x', 2.8, /interior/], // sekat di luar denah
+  ['interior.divider.gap', 3.0, /interior/], // celah ≥ kedalaman bale-dalem
+  ['interior.partition.doorWidth', 6, /interior/], // pintu lebih lebar dari denah
 ])('%s = %s ditolak', (path, value, msg) => {
   expect(() => validateParams(withPatch(path, value))).toThrow(msg);
 });

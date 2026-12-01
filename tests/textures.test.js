@@ -46,6 +46,8 @@ test('loader berhasil → peta terpasang dengan benar', async () => {
   expect(mats.thatchUnder.map).toBe(mats.thatch.map);
   expect(mats.thatchUnder.color.getHex()).not.toBe(0xffffff);
   expect(mats.woodDark.map).toBe(mats.wood.map);
+  expect(mats.earth.map).toBe(mats.ground.map);
+  expect(mats.earth.color.getHex()).toBe(0xb08a66);
 });
 
 test('satu peta gagal tidak menggagalkan peta lain', async () => {

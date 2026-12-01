@@ -9,12 +9,13 @@ const COLORS = {
   wood: 0x7a5230,
   woodDark: 0x3e2a18,
   ground: 0x6f7d45,
+  earth: 0x8a6a4a, // tanah liat (lantai interior)
   stone: 0x77736c,
 };
 
 let materials = null;
 
-/** @returns {{ thatch, thatchUnder, bamboo, plaster, wood, woodDark, ground, stone }} MeshStandardMaterial bersama */
+/** @returns {{ thatch, thatchUnder, bamboo, plaster, wood, woodDark, ground, earth, stone }} MeshStandardMaterial bersama */
 export function getMaterials() {
   if (!materials) {
     materials = {};
@@ -44,7 +45,7 @@ const SLOT_MATERIALS = {
   bamboo: [['bamboo', 0xffffff]],
   plaster: [['plaster', 0xffffff]],
   wood: [['wood', 0xffffff], ['woodDark', 0x5a4838]],
-  ground: [['ground', 0xffffff]],
+  ground: [['ground', 0xffffff], ['earth', 0xb08a66]],
   stone: [['stone', 0xffffff]],
 };
 
