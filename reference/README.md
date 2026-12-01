@@ -133,11 +133,11 @@ Koordinat: x dari −2,7 (kiri) ke +2,7; z bale-dalem dari −2,2 (dinding belak
 
 | No | Nama | Fungsi (sumber) | Bentuk & ukuran (usul) | Letak (usul) |
 |---|---|---|---|---|
-| 3 | **Sempare** | Rak di sekitar dapur untuk peralatan masak besar | Rak bambu 2 tingkat, 0,45 (dalam) × 2,0 (panjang) × 1,1 (tinggi) | Menempel dinding kiri, dari dinding belakang |
+| 3 | **Sempare** | Rak di sekitar dapur untuk peralatan masak besar | Rak bambu 2 tingkat, 0,45 (dalam) × 2,0 (panjang) × 1,0 (tinggi); papan rak di 0,55 dan 0,90 di atas lantai; selau dan jangkih berada di bawah rak (para-para di atas tungku); 2 periuk di rak atas | Menempel dinding kiri, dari dinding belakang |
 | 5 | **Selau** | Tempayan air bersih dari tanah liat | Tempayan Ø 0,45, tinggi 0,5 | Dekat dinding belakang di lajur sempare |
-| 6 | **Jangkih** ×2 | Tungku/dapur tradisional (Dewi: tungku tanah liat seperti tungku Jawa) | Tungku tanah liat 0,35 × 0,30 × 0,25, lubang api di depan, + periuk/wajan tanah hitam di atasnya | Lajur kiri, ±50% dan ±65% kedalaman dari belakang |
-| 4 | **Belanjaq** | Wadah makanan yang digantung (anti serangga, jauh dari anak) | Keranjang anyaman Ø 0,4, tinggi 0,3, digantung tali, dasar 1,6 m di atas lantai | x ≈ −1,3; dekat belakang |
-| 1 | **Ampera** | Tempat menyimpan kayu bakar | Kotak/rak kayu 0,75 × 0,35 × 0,5 berisi tumpukan kayu | Menempel dinding belakang, x ≈ +0,3 |
+| 6 | **Jangkih** ×2 | Tungku/dapur tradisional (Dewi: tungku tanah liat seperti tungku Jawa) | Tungku tanah liat 0,30 (x) × 0,35 (z) × 0,25, lubang api 0,14 × 0,12 menghadap ruang (+X); di atas tungku 1: periuk tanah hitam (Ø 0,26, tinggi 0,18, mulut Ø 0,18); tungku 2: wajan tanah hitam (Ø 0,34, dalam 0,06) | Lajur kiri, z ≈ −0,85 dan −0,45 |
+| 4 | **Belanjaq** | Wadah makanan yang digantung (anti serangga, jauh dari anak) | Keranjang anyaman Ø 0,4, tinggi 0,3, dasar 1,1 m di atas lantai, tali sampai sisi bawah atap (atap belakang rendah: ±2,80 m dari tanah di titik ini) | x ≈ −1,3; z ≈ −1,74 |
+| 1 | **Ampera** | Tempat menyimpan kayu bakar | Peti kayu terbuka 0,75 × 0,35 × 0,5 (papan 0,03) berisi 8 batang kayu bakar Ø 0,08 sepanjang peti | Menempel dinding belakang, x ≈ +0,33 |
 | 2 | **Ampiq** | Area masak (pusat kegiatan ibu-ibu) | Lantai tanah kosong | Tengah bagian dapur |
 | 7 | **Geguluq** | Tempat simpan barang di atas kasur perempuan | Para-para bambu 0,95 × 1,8 di ketinggian 1,3 m di atas lantai, + kasur/balai 0,95 × 1,8 × 0,25 di bawahnya | Kamar kanan, sejajar dinding kanan |
 

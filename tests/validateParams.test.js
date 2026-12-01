@@ -35,6 +35,12 @@ test.each([
   ['interior.divider.x', 2.8, /interior/], // sekat di luar denah
   ['interior.divider.gap', 3.0, /interior/], // celah ≥ kedalaman bale-dalem
   ['interior.partition.doorWidth', 6, /interior/], // pintu lebih lebar dari denah
+  ['interior.kitchen.sempare.shelfHeights', [0.4, 0.9], /dapur/], // rak bawah 0,40 < jangkih+periuk 0,43 dan selau 0,50
+  ['interior.kitchen.sempare.length', 3.0, /dapur/], // lebih panjang dari bale-dalem 2,70
+  ['interior.kitchen.jangkih.z', [-0.85, 0.1], /dapur/], // tungku keluar dari lajur sempare (z ≤ −0,20)
+  ['interior.kitchen.belanjaq.bottom', 1.5, /dapur/], // puncak 3,0 > atap 2,80 di titik itu
+  ['interior.kitchen.ampera.x', 0.6, /dapur/], // peti menembus sekat kamar (0,6+0,375 > 0,81)
+  ['interior.kitchen.sempare.height', 1.3, /dapur/], // puncak 2,50 > atap ±2,39 di sudut kiri belakang
 ])('%s = %s ditolak', (path, value, msg) => {
   expect(() => validateParams(withPatch(path, value))).toThrow(msg);
 });

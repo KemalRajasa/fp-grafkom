@@ -1,4 +1,5 @@
 import { test, expect } from 'vitest';
+import * as THREE from 'three';
 import { wallSegments, boxWithWorldUV, createWallPanel } from '../src/shared/wallPanel.js';
 import { createInstancedBoxes } from '../src/shared/post.js';
 import { createRoofMesh } from '../src/shared/thatch.js';
@@ -67,7 +68,11 @@ test('createInstancedBoxes', () => {
 test('getMaterials singleton dengan semua slot', () => {
   const m = getMaterials();
   expect(getMaterials()).toBe(m);
-  expect(Object.keys(m).sort()).toEqual(['bamboo', 'earth', 'ground', 'plaster', 'stone', 'thatch', 'thatchUnder', 'wood', 'woodDark']);
+  expect(Object.keys(m).sort()).toEqual(['bamboo', 'clay', 'earth', 'ground', 'plaster', 'sootClay', 'stone', 'thatch', 'thatchUnder', 'wood', 'woodDark']);
+  // benda putar terbuka (periuk, tempayan) harus terlihat dari dalam
+  expect(m.clay.side).toBe(THREE.DoubleSide);
+  expect(m.sootClay.side).toBe(THREE.DoubleSide);
+  expect(m.wood.side).toBe(THREE.FrontSide);
 });
 
 test('createRoofMesh', () => {

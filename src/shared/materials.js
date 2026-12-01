@@ -11,16 +11,22 @@ const COLORS = {
   ground: 0x6f7d45,
   earth: 0x8a6a4a, // tanah liat (lantai interior)
   stone: 0x77736c,
+  clay: 0x9c5a3c, // tanah liat terakota (tempayan, tungku)
+  sootClay: 0x2e2724, // tanah liat hitam berjelaga (periuk, wajan)
 };
+
+// Benda putar terbuka: bagian dalamnya harus terlihat.
+const DOUBLE_SIDED = new Set(['clay', 'sootClay']);
 
 let materials = null;
 
-/** @returns {{ thatch, thatchUnder, bamboo, plaster, wood, woodDark, ground, earth, stone }} MeshStandardMaterial bersama */
+/** @returns {{ thatch, thatchUnder, bamboo, plaster, wood, woodDark, ground, earth, stone, clay, sootClay }} MeshStandardMaterial bersama */
 export function getMaterials() {
   if (!materials) {
     materials = {};
     for (const [name, color] of Object.entries(COLORS)) {
-      materials[name] = new THREE.MeshStandardMaterial({ name, color, roughness: 0.9, metalness: 0 });
+      materials[name] = new THREE.MeshStandardMaterial({ name, color, roughness: 0.9, metalness: 0,
+        side: DOUBLE_SIDED.has(name) ? THREE.DoubleSide : THREE.FrontSide });
     }
   }
   return materials;

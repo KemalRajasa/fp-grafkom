@@ -1,7 +1,8 @@
 import { test, expect } from 'vitest';
 import * as THREE from 'three';
 import { createRoofMesh } from '../src/shared/thatch.js';
-import { createInstancedBoxes } from '../src/shared/post.js';
+import { createInstancedBoxes, createInstancedCylinders } from '../src/shared/post.js';
+import { createVessel } from '../src/shared/vessel.js';
 import { placeWallPanel } from '../src/shared/wallPanel.js';
 import { namedGroup, box, meshFromPart } from '../src/shared/parts.js';
 import { getMaterials } from '../src/shared/materials.js';
@@ -69,4 +70,31 @@ test('placeWallPanel: muka luar di center, menghadap facing', () => {
   expect(b.max.x).toBeCloseTo(3, 6);
   expect(b.min.x).toBeCloseTo(2.95, 6);
   expect(b.max.z).toBeCloseTo(1, 6);
+});
+
+test('createInstancedCylinders: sumbu mengikuti direction, default tegak', () => {
+  const m = createInstancedCylinders(
+    [{ position: [1, 2, 3], radius: 0.1, length: 2, direction: [1, 0, 0] }], getMaterials().wood, { id: 'x' },
+  );
+  expect(m.isInstancedMesh).toBe(true);
+  expect(m.count).toBe(1);
+  expect(m.userData.id).toBe('x');
+  expect(m.castShadow).toBe(true);
+  const b = new THREE.Box3().setFromObject(m);
+  [0, 1.9, 2.9].forEach((v, i) => expect(b.min.getComponent(i)).toBeCloseTo(v, 3));
+  [2, 2.1, 3.1].forEach((v, i) => expect(b.max.getComponent(i)).toBeCloseTo(v, 3));
+  const up = createInstancedCylinders([{ position: [0, 1, 0], radius: 0.1, length: 2 }], getMaterials().wood);
+  const bu = new THREE.Box3().setFromObject(up);
+  expect(bu.max.y - bu.min.y).toBeCloseTo(2, 3);
+});
+
+test('createVessel: benda putar dari dasar y = 0 ke bibir', () => {
+  const v = createVessel([[0, 0], [0.2, 0.1], [0.15, 0.3]], getMaterials().clay, { id: 'periuk' });
+  expect(v.isMesh).toBe(true);
+  expect(v.castShadow).toBe(true);
+  expect(v.userData.id).toBe('periuk');
+  const b = new THREE.Box3().setFromObject(v);
+  expect(b.min.y).toBeCloseTo(0, 2);
+  expect(b.max.y).toBeCloseTo(0.3, 2);
+  expect(b.max.x).toBeCloseTo(0.2, 2);
 });

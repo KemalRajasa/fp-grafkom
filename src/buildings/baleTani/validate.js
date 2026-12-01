@@ -1,7 +1,14 @@
 // Validasi params Bale Tani (fungsi murni). Melempar Error berbahasa Indonesia; mengembalikan params bila valid.
+import { makeProfiles, roofHeightAt } from '../../shared/roofMath.js';
 
-const MAY_BE_NON_POSITIVE = new Set(['roof.ridgeOffsetZ']);
-const SKIP = new Set(['roof.frontProfile']);
+const MAY_BE_NON_POSITIVE = new Set([
+  'roof.ridgeOffsetZ', 'interior.kitchen.selau.z', 'interior.kitchen.belanjaq.x', 'interior.kitchen.belanjaq.z',
+]);
+// Profil benda putar berisi 0 (sumbu); jangkih.z berupa array koordinat negatif, divalidasi di validateKitchen.
+const SKIP = new Set([
+  'roof.frontProfile', 'interior.kitchen.jangkih.z', 'interior.kitchen.selau.profile', 'interior.kitchen.periuk.profile',
+  'interior.kitchen.wajan.profile', 'interior.kitchen.belanjaq.profile',
+]);
 
 function fail(msg) {
   throw new Error(`Params Bale Tani tidak valid: ${msg}`);
@@ -14,6 +21,65 @@ function checkPositive(obj, prefix = '') {
     if (v && typeof v === 'object') checkPositive(v, path);
     else if (typeof v !== 'number' || !Number.isFinite(v)) fail(`"${path}" harus berupa angka`);
     else if (!MAY_BE_NON_POSITIVE.has(path) && v <= 0) fail(`"${path}" harus positif (sekarang ${v})`);
+  }
+}
+
+// Dapur: semua benda harus muat di lajur sempare / bale-dalem dan di bawah sisi bawah atap.
+function validateKitchen(p) {
+  const { footprint: fp, wall, plinth, roof, interior: iv } = p;
+  const k = iv.kitchen;
+  const bad = (msg) => fail(`dapur: ${msg}`);
+  const innerW = fp.width - 2 * wall.thickness, innerD = fp.depth - 2 * wall.thickness;
+  const dalemDepth = innerD - iv.petaranDepth - iv.sesangkokDepth;
+  const yD = plinth.height + iv.sesangkokRise + iv.dalemRise;
+  const zBack = -innerD / 2, xLeft = -innerW / 2;
+  const zEnd = zBack + k.sempare.length;
+  const topOf = (profile) => profile.at(-1)[1];
+  const maxR = (profile) => Math.max(...profile.map(([r]) => r));
+  const profiles = makeProfiles(roof, fp);
+  const under = (x, z) => {
+    const h = roofHeightAt(profiles, roof, x, z);
+    return h === null ? -Infinity : h - roof.thickness; // sisi bawah atap
+  };
+  const profileOk = (name, pr) => {
+    if (!Array.isArray(pr) || pr.length < 2 || !pr.every((pt) => Array.isArray(pt) && pt.length === 2 && pt.every(Number.isFinite))) {
+      bad(`profil ${name} tidak valid`);
+    }
+  };
+  for (const [name, pr] of [['selau', k.selau.profile], ['periuk', k.periuk.profile], ['wajan', k.wajan.profile], ['belanjaq', k.belanjaq.profile]]) {
+    profileOk(name, pr);
+  }
+  const jz = k.jangkih.z;
+  if (!Array.isArray(jz) || jz.length !== 2 || !jz.every(Number.isFinite)) bad('jangkih.z harus berisi dua koordinat z');
+  if (!Number.isInteger(k.sempare.postsPerSide) || k.sempare.postsPerSide < 2) bad('tiang sempare per sisi harus bilangan bulat ≥ 2');
+  if (!Number.isInteger(k.shelfPots) || !Number.isInteger(k.ampera.logCount)) bad('jumlah periuk rak dan kayu bakar harus bilangan bulat');
+
+  const sh = k.sempare.shelfHeights;
+  if (!Array.isArray(sh) || sh.length !== 2 || !(sh[0] < sh[1] && sh[1] < k.sempare.height)) {
+    bad('tinggi dua rak harus naik dan di bawah tinggi sempare');
+  }
+  const lowest = Math.max(k.jangkih.height + topOf(k.periuk.profile), k.jangkih.height + topOf(k.wajan.profile), topOf(k.selau.profile));
+  if (sh[0] <= lowest) bad('rak bawah menabrak tungku, periuk, atau tempayan di bawahnya');
+  if (k.sempare.length > dalemDepth) bad('sempare lebih panjang dari bale-dalem');
+  for (const z of jz) {
+    if (z - k.jangkih.sizeZ / 2 < zBack || z + k.jangkih.sizeZ / 2 > zEnd) bad('tungku keluar dari lajur sempare');
+  }
+  if (k.selau.z - maxR(k.selau.profile) < zBack || k.selau.z + maxR(k.selau.profile) > zEnd) bad('tempayan keluar dari lajur sempare');
+
+  const b = k.belanjaq;
+  if (yD + b.bottom + topOf(b.profile) >= under(b.x, b.z)) bad('belanjaq menembus atap');
+
+  const a = k.ampera;
+  if (a.x + a.width / 2 >= iv.divider.x - iv.divider.thickness) bad('peti ampera menembus sekat kamar');
+  if (a.x - a.width / 2 <= xLeft + k.sempare.depth) bad('peti ampera menabrak sempare');
+
+  const potTop = yD + sh[1] + topOf(k.periuk.profile);
+  for (const x of [xLeft, xLeft + k.sempare.depth]) {
+    for (const z of [zBack, zEnd]) {
+      const u = under(x, z);
+      if (yD + k.sempare.height >= u) bad('sempare menembus atap');
+      if (potTop >= u) bad('periuk di rak atas menembus atap');
+    }
   }
 }
 
@@ -73,6 +139,8 @@ export function validateParams(p) {
   if (!ok) fail('atap: profil depan harus dari [0,1] ke [1,0] dengan d naik dan y turun');
 
   if (Math.abs(roof.ridgeOffsetZ) >= fp.depth / 2) fail('bubungan berada di luar denah');
+
+  validateKitchen(p);
 
   return p;
 }

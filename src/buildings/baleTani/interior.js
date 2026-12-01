@@ -4,6 +4,7 @@ import { createInstancedBoxes } from '../../shared/post.js';
 import { placeWallPanel } from '../../shared/wallPanel.js';
 import { getPartInfo } from '../../content/konten.js';
 import { interiorLayout } from './interiorLayout.js';
+import { buildKitchen } from './kitchen.js';
 
 const NAMA = 'Bale Tani';
 const info = (id) => getPartInfo(NAMA, id);
@@ -11,7 +12,7 @@ const info = (id) => getPartInfo(NAMA, id);
 // Bidang lantai petaran dinaikkan sedikit di atas puncak pondasi. Bukan ukuran desain.
 const FLOOR_LIFT = 0.001;
 
-/** Lantai tiga tingkat (tanah liat), anak tangga, sekat depan bale-dalem, dan sekat dapur/kamar gadis. */
+/** Lantai tiga tingkat (tanah liat), anak tangga, sekat depan bale-dalem, sekat dapur/kamar gadis, dan dapur. */
 export function buildInterior(p, mats) {
   const g = namedGroup('Interior');
   const { footprint: fp, wall } = p;
@@ -51,5 +52,6 @@ export function buildInterior(p, mats) {
     s.name = name;
     g.add(s);
   }
+  g.add(buildKitchen(p, mats));
   return g;
 }
