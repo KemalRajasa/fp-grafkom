@@ -20,6 +20,8 @@ export const defaultParams = {
       sempare: { depth: 0.45, length: 2.0, height: 1.0, shelfHeights: [0.55, 0.9], shelfThickness: 0.03, postRadius: 0.025, postsPerSide: 3 }, // rak bambu
       selau: { z: -1.74, profile: [[0, 0], [0.14, 0.01], [0.225, 0.2], [0.2, 0.4], [0.14, 0.47], [0.15, 0.5]] }, // tempayan [radius, y]
       jangkih: { z: [-0.85, -0.45], sizeX: 0.3, sizeZ: 0.35, height: 0.25, mouthWidth: 0.14, mouthHeight: 0.12 }, // 2 tungku tanah liat
+      // Api tungku: bara (ember = ukuran x, y, z di dasar lubang api) + 1 PointLight; lightOffset = jarak lampu di depan muka tungku (+X).
+      fire: { ember: [0.2, 0.03, 0.1], color: 0xff8a3c, intensity: 3, distance: 2.5, decay: 2, lightOffset: 0.15 },
       periuk: { profile: [[0, 0], [0.08, 0.005], [0.13, 0.07], [0.12, 0.14], [0.09, 0.17], [0.095, 0.18]] },
       wajan: { profile: [[0, 0], [0.08, 0.01], [0.14, 0.035], [0.17, 0.06]] },
       shelfPots: 2, // periuk di atas rak sempare

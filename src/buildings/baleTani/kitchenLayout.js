@@ -12,6 +12,7 @@ const UP = [0, 1, 0];
  *   selau: Vec3,
  *   jangkih: { boxes: Box[], potBase: Vec3, wajanBase: Vec3 },
  *   belanjaq: { base: Vec3, rope: Cyl },
+ *   fire: { embers: Box[], light: Vec3 },
  *   ampera: { boards: Box[], logs: Cyl[] } }}
  *   Box = { position, size } (pusat); Cyl = { position, radius, length, direction } (pusat);
  *   Vec3 = titik dasar benda putar.
@@ -63,6 +64,11 @@ export function kitchenLayout(p) {
   }
   const yJangkihTop = floorY + j.height;
 
+  // Api: satu bara di dasar tiap lubang api; satu lampu di depan muka tungku (+X), setinggi tengah lubang api.
+  const f = k.fire;
+  const embers = j.z.map((z) => ({ position: [xMid, floorY + f.ember[1] / 2, z], size: [...f.ember] }));
+  const light = [xMid + j.sizeX / 2 + f.lightOffset, floorY + j.mouthHeight / 2, (j.z[0] + j.z[1]) / 2];
+
   // Belanjaq: keranjang tergantung tali dari sisi bawah atap.
   const b = k.belanjaq;
   const baseY = floorY + b.bottom;
@@ -107,6 +113,7 @@ export function kitchenLayout(p) {
       wajanBase: [xMid, yJangkihTop, j.z[1]],
     },
     belanjaq: { base: [b.x, baseY, b.z], rope },
+    fire: { embers, light },
     ampera: { boards, logs },
   };
 }

@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import { namedGroup } from '../../shared/parts.js';
 import { createInstancedBoxes, createInstancedCylinders } from '../../shared/post.js';
 import { createVessel } from '../../shared/vessel.js';
@@ -37,6 +38,16 @@ export function buildKitchen(p, mats) {
   g.add(named(createInstancedBoxes(L.jangkih.boxes, mats.clay, info('jangkih')), 'Jangkih'));
   g.add(vessel('PeriukTungku', 'periuk', k.periuk.profile, mats.sootClay, L.jangkih.potBase));
   g.add(vessel('WajanTungku', 'wajan', k.wajan.profile, mats.sootClay, L.jangkih.wajanBase));
+
+  // Api tungku: bara menyala sendiri + satu lampu hangat tanpa bayangan (ringan).
+  const api = namedGroup('ApiTungku');
+  api.add(named(createInstancedBoxes(L.fire.embers, mats.ember, info('jangkih')), 'Bara'));
+  const cahaya = new THREE.PointLight(k.fire.color, k.fire.intensity, k.fire.distance, k.fire.decay);
+  cahaya.name = 'CahayaTungku';
+  cahaya.position.set(...L.fire.light);
+  cahaya.castShadow = false;
+  api.add(cahaya);
+  g.add(api);
 
   const belanjaq = namedGroup('Belanjaq');
   belanjaq.add(vessel('KeranjangBelanjaq', 'belanjaq', k.belanjaq.profile, mats.bamboo, L.belanjaq.base));

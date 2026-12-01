@@ -58,6 +58,9 @@ function validateKitchen(p) {
   }
   const jz = k.jangkih.z;
   if (!Array.isArray(jz) || jz.length !== 2 || !jz.every(Number.isFinite)) bad('jangkih.z harus berisi dua koordinat z');
+  const fe = k.fire.ember;
+  if (!Array.isArray(fe) || fe.length !== 3 || !fe.every(Number.isFinite)) bad('fire.ember harus berisi tiga ukuran [x, y, z]');
+  else if (fe[0] > k.jangkih.sizeX || fe[1] >= k.jangkih.mouthHeight || fe[2] >= k.jangkih.mouthWidth) bad('bara tidak muat di lubang api tungku');
   if (!Number.isInteger(k.sempare.postsPerSide) || k.sempare.postsPerSide < 2) bad('tiang sempare per sisi harus bilangan bulat ≥ 2');
   if (!Number.isInteger(k.shelfPots) || !Number.isInteger(k.ampera.logCount)) bad('jumlah periuk rak dan kayu bakar harus bilangan bulat');
 

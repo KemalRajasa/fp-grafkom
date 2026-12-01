@@ -40,6 +40,7 @@ test.each([
   ['interior.kitchen.jangkih.z', [-0.85, 0.1], /dapur/], // tungku keluar dari lajur sempare (z ≤ −0,20)
   ['interior.kitchen.belanjaq.bottom', 1.5, /dapur/], // puncak 3,0 > atap 2,80 di titik itu
   ['interior.kitchen.ampera.x', 0.6, /dapur/], // peti menembus sekat kamar (0,6+0,375 > 0,81)
+  ['interior.kitchen.fire.ember', [0.2, 0.15, 0.1], /dapur/], // bara lebih tinggi dari lubang api 0,12
   ['interior.kitchen.sempare.height', 1.3, /dapur/], // puncak 2,50 > atap ±2,39 di sudut kiri belakang
   ['interior.bedroom.geguluq.zFront', -0.4, /kamar/], // ujung belakang −2,20: para-para 2,52 > atap 2,389
   ['interior.bedroom.geguluq.width', 2.0, /kamar/], // x mulai 0,70 < sekat kamar 0,86

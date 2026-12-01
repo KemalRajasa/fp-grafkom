@@ -1,4 +1,5 @@
-// Potong atap (versi cek): sembunyikan atap agar interior terlihat dari atas.
+// Potong atap: sembunyikan atap agar interior terlihat dari atas. Dipicu tombol C atau tombol "Potong atap" di layar;
+// keduanya lewat satu keadaan di main.js (setCutawayState).
 
 /** Tombol C di mode orbit saja (di mode jalan diabaikan). */
 export function isCutawayKey(event, mode) {

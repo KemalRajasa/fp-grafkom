@@ -24,7 +24,7 @@ dan `npm test` dibutuhkan **Node.js 22.12 atau lebih baru**.
 
 | Mode | Kontrol |
 |---|---|
-| Orbit (awal) | Seret: putar · Gulir: zoom · Klik kanan: geser · `C`: potong atap (lihat interior) · `F`: mode jalan |
+| Orbit (awal) | Seret: putar · Gulir: zoom · Klik kanan: geser · Klik: info bagian · `C` / tombol *Potong atap*: lihat interior · `F`: mode jalan |
 | Jalan | `W` `A` `S` `D` / panah: jalan · `Shift`: lari · Mouse: menoleh · `F` / `Esc`: keluar |
 
 Mode jalan dibuat untuk merekam video demo keliling desa; kamera tidak bisa masuk ke dalam bangunan.
@@ -52,7 +52,7 @@ src/main.js                 renderer, kamera, loop (merangkai saja)
 src/buildings/<nama>/       params.js (ukuran, meter) + build.js (model prosedural)
 src/shared/                 material, panel dinding, atap (roofMath), instans balok
 src/scene/                  lingkungan (langit, matahari, tanah, waktu) + tata letak desa
-src/interaction/            kamera orbit, mode jalan, tabrakan, potong atap
+src/interaction/            kamera orbit, mode jalan, tabrakan, potong atap, pilih bagian (klik)
 src/ui/                     panel info + petunjuk kontrol
 src/content/                parser reference/konten.md
 reference/                  gambar acuan, ukuran (README.md), teks info (konten.md)

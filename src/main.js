@@ -5,7 +5,10 @@ import { createVillage } from './scene/village.js';
 import { createViews } from './interaction/views.js';
 import { createInfoPanel, createHints, uiVisibility } from './ui/info.js';
 import { isCutawayKey, setCutaway } from './interaction/cutaway.js';
+import { isClick, isShown, pickPart } from './interaction/pick.js';
 import { createSelector, keyToView } from './ui/selector.js';
+import { createPartCard } from './ui/partCard.js';
+import { createCutawayButton } from './ui/cutawayButton.js';
 import { setupDebug } from './debug.js';
 import './ui/style.css';
 import { getMaterials, loadTextures } from './shared/materials.js';
@@ -39,6 +42,13 @@ const views = createViews(village.buildings);
 const infoPanel = createInfoPanel(ui);
 const hints = createHints(ui, views.length);
 const selector = createSelector(ui, views, (id) => controls.selectView(id));
+const partCard = createPartCard(ui, { onClose: () => clearPick() });
+const cutawayButton = createCutawayButton(ui, () => setCutawayState(!cutaway));
+// Kotak sorot bagian yang diklik: satu helper dipakai ulang.
+const highlight = new THREE.Box3Helper(new THREE.Box3(), 0xffd27a);
+highlight.visible = false;
+scene.add(highlight);
+let picked = null; // mesh bagian yang sedang terpilih
 setupDebug(scene, village.buildings);
 
 let mode = 'orbit';
@@ -49,6 +59,23 @@ function refreshUi() {
   infoPanel.setVisible(visible.info);
   hints.setVisible(visible.hints);
   selector.setVisible(visible.selector);
+  partCard.setVisible(visible.part);
+  cutawayButton.setVisible(visible.cutaway);
+}
+
+/** Tutup kartu bagian dan sorotannya. */
+function clearPick() {
+  picked = null;
+  partCard.hide();
+  highlight.visible = false;
+}
+
+/** Satu-satunya jalan mengubah potong atap (tombol C, tombol layar, mode jalan), agar tombol selalu sinkron. */
+function setCutawayState(on) {
+  cutaway = on;
+  setCutaway(village.buildings, cutaway);
+  cutawayButton.setActive(cutaway);
+  if (picked && !isShown(picked)) clearPick(); // mis. atap terpilih lalu dipotong
 }
 
 const controls = createCameraControls(camera, renderer, {
@@ -56,12 +83,13 @@ const controls = createCameraControls(camera, renderer, {
   views,
   onModeChange: (next) => {
     mode = next;
-    if (next === 'walk') { cutaway = false; setCutaway(village.buildings, false); } // jalan: atap selalu terlihat
+    if (next === 'walk') { clearPick(); setCutawayState(false); } // jalan: atap selalu terlihat, layar bersih
     hints.setMode(mode);
     refreshUi();
   },
   onViewChange: (view) => {
     activeView = view;
+    clearPick();
     infoPanel.setBuilding(view.building);
     selector.setActive(view.id);
     refreshUi();
@@ -70,10 +98,29 @@ const controls = createCameraControls(camera, renderer, {
 window.addEventListener('keydown', (e) => {
   const id = keyToView(e, views, controls.mode());
   if (id) controls.selectView(id);
-  if (isCutawayKey(e, controls.mode())) {
-    cutaway = !cutaway;
-    setCutaway(village.buildings, cutaway);
-  }
+  if (isCutawayKey(e, controls.mode())) setCutawayState(!cutaway);
+});
+
+// Klik (bukan seret) pada bangunan aktif di mode orbit: kartu info bagian + kotak sorot.
+const raycaster = new THREE.Raycaster();
+let pointerDown = null;
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  if (e.button === 0) pointerDown = { x: e.clientX, y: e.clientY };
+});
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (e.button !== 0 || !pointerDown) return;
+  const down = pointerDown;
+  pointerDown = null;
+  if (!isClick(down, { x: e.clientX, y: e.clientY }) || controls.mode() === 'walk' || activeView.building == null) return;
+  const rect = renderer.domElement.getBoundingClientRect();
+  raycaster.setFromCamera(new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1), camera);
+  const building = village.buildings.find((b) => b.userData.namaIndonesia === activeView.building);
+  const hit = building ? pickPart(raycaster.intersectObject(building, true)) : null;
+  if (!hit) { clearPick(); return; }
+  picked = hit.object;
+  partCard.show(hit.part);
+  highlight.box.setFromObject(hit.object);
+  highlight.visible = true;
 });
 onUpdate((dt) => environment.update(dt));
 onUpdate((dt) => controls.update(dt));

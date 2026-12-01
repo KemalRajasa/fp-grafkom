@@ -114,7 +114,7 @@ test('params tidak valid ditolak', () => {
 test('material dibagi', () => {
   const mats = new Set();
   g.traverse((o) => o.material && mats.add(o.material));
-  expect(mats.size).toBeLessThanOrEqual(11);
+  expect(mats.size).toBeLessThanOrEqual(12);
 });
 
 test('id bagian tetap (salah ketik tertangkap di CI)', () => {
@@ -154,7 +154,7 @@ const topCorners = (b) => [b.min.x, b.max.x].flatMap((x) => [b.min.z, b.max.z].m
 test('Dapur: child dan penamaan', () => {
   expect(dapur.parent.name).toBe('Interior');
   expect(dapur.children.map((c) => c.name).sort()).toEqual(
-    ['Ampera', 'Belanjaq', 'Jangkih', 'PeriukTungku', 'Selau', 'Sempare', 'WajanTungku'],
+    ['Ampera', 'ApiTungku', 'Belanjaq', 'Jangkih', 'PeriukTungku', 'Selau', 'Sempare', 'WajanTungku'],
   );
   expect(dapur.getObjectByName('Sempare').children.map((c) => c.name).sort()).toEqual(['PapanSempare', 'PeriukRak', 'TiangSempare']);
   expect(dapur.getObjectByName('Belanjaq').children.map((c) => c.name).sort()).toEqual(['KeranjangBelanjaq', 'TaliBelanjaq']);
@@ -278,4 +278,24 @@ test('id interior punya fungsi, dan mesh Selau membawa nama Sasak', () => {
     expect(parts.find((r) => r.id === id)?.fungsi, `fungsi "${id}"`).toBeTruthy();
   }
   expect(g.getObjectByName('Selau').userData.namaSasak).toBe('Selau');
+});
+
+test('Api tungku: bara emissive dan tepat 1 lampu tanpa bayangan di seluruh bangunan', () => {
+  const api = g.getObjectByName('Dapur').getObjectByName('ApiTungku');
+  expect(api.getObjectByName('Bara').material).toBe(getMaterials().ember);
+  expect(api.getObjectByName('Bara').isInstancedMesh).toBe(true);
+  const own = [];
+  api.traverse((o) => { if (o.isLight) own.push(o); });
+  expect(own).toHaveLength(1);
+  expect(own[0].isPointLight).toBe(true);
+  expect(own[0].castShadow).toBe(false);
+  const all = [];
+  g.traverse((o) => { if (o.isLight) all.push(o); });
+  expect(all).toHaveLength(1);
+});
+
+test('jumlah mesh Bale Tani tetap hemat', () => {
+  let n = 0;
+  g.traverse((o) => { if (o.isMesh) n++; });
+  expect(n).toBeLessThanOrEqual(60);
 });

@@ -87,3 +87,11 @@ test('semua benda ikut lantai bila dalemRise diubah', () => {
   expect(L.belanjaq.base[1]).toBeCloseTo(1.05 + 1.1, 3);
   expect(Math.min(...L.ampera.boards.map((b) => b.position[1] - b.size[1] / 2))).toBeCloseTo(1.05, 3);
 });
+
+test('api tungku: satu bara per tungku di dasar lubang api; lampu di depan muka tungku', () => {
+  expect(K.fire.embers).toHaveLength(2);
+  near(K.fire.embers[0].position, [-2.475, 1.215, -0.85]);
+  near(K.fire.embers[1].position, [-2.475, 1.215, -0.45]);
+  near(K.fire.embers[0].size, [0.2, 0.03, 0.1]);
+  near(K.fire.light, [-2.175, 1.26, -0.65]);
+});

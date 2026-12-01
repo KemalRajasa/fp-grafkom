@@ -93,3 +93,66 @@
 }
 
 .hidden { display: none !important; }
+
+/* Kartu info bagian (klik bagian bangunan) */
+.part-card {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: min(300px, calc(100vw - 32px));
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+  pointer-events: auto;
+  background: rgba(250, 244, 232, 0.92);
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(6px);
+}
+
+.part-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(90, 64, 32, 0.2);
+}
+
+.part-card h3 { margin: 0; font-size: 1.05rem; }
+
+.part-card button {
+  font: inherit;
+  border: 1px solid rgba(90, 64, 32, 0.35);
+  background: transparent;
+  border-radius: 6px;
+  padding: 0 8px;
+  cursor: pointer;
+}
+
+.part-card .body { padding: 6px 14px 12px; font-size: 0.9rem; line-height: 1.45; margin: 0; }
+.part-card dt { font-weight: 600; margin-top: 8px; }
+.part-card dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.part-card .todo { color: #8a6d3b; font-style: italic; }
+
+/* Tombol potong atap (kanan bawah), gaya seperti tombol tampilan */
+.cutaway-toggle {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  pointer-events: auto;
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 8px 14px;
+  border: 1px solid rgba(245, 239, 226, 0.35);
+  border-radius: 10px;
+  background: rgba(20, 16, 10, 0.55);
+  color: #f5efe2;
+  cursor: pointer;
+}
+
+.cutaway-toggle:hover { background: rgba(20, 16, 10, 0.75); }
+.cutaway-toggle[aria-pressed='true'] { background: #f5efe2; color: #2b2116; font-weight: 600; }
+
+@media (max-width: 899px) {
+  .cutaway-toggle { bottom: 150px; }
+  .part-card { top: auto; bottom: 150px; max-height: calc(100vh - 260px); }
+}

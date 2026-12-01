@@ -14,20 +14,26 @@ const COLORS = {
   clay: 0x9c5a3c, // tanah liat terakota (tempayan, tungku)
   sootClay: 0x2e2724, // tanah liat hitam berjelaga (periuk, wajan)
   cloth: 0x7a2e2a, // kain tenun Sasak (kasur)
+  ember: 0x3a1a0a, // bara tungku (menyala sendiri lewat EMISSIVE)
 };
+
+// Bahan yang menyala sendiri: [warna, intensitas]. Tanpa tekstur; tetap terlihat di siang hari.
+const EMISSIVE = { ember: [0xff5a14, 2] };
 
 // Benda putar terbuka: bagian dalamnya harus terlihat.
 const DOUBLE_SIDED = new Set(['clay', 'sootClay']);
 
 let materials = null;
 
-/** @returns {{ thatch, thatchUnder, bamboo, plaster, wood, woodDark, ground, earth, stone, clay, sootClay, cloth }} MeshStandardMaterial bersama */
+/** @returns {{ thatch, thatchUnder, bamboo, plaster, wood, woodDark, ground, earth, stone, clay, sootClay, cloth, ember }} MeshStandardMaterial bersama */
 export function getMaterials() {
   if (!materials) {
     materials = {};
     for (const [name, color] of Object.entries(COLORS)) {
       materials[name] = new THREE.MeshStandardMaterial({ name, color, roughness: 0.9, metalness: 0,
         side: DOUBLE_SIDED.has(name) ? THREE.DoubleSide : THREE.FrontSide });
+      const glow = EMISSIVE[name];
+      if (glow) { materials[name].emissive.setHex(glow[0]); materials[name].emissiveIntensity = glow[1]; }
     }
   }
   return materials;
