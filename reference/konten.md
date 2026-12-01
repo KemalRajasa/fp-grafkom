@@ -38,3 +38,23 @@
 - **Fungsi:** Bale Bonder ini biasanya dihuni olehpra pejabat desa atau dusun dan terletak di tengah pemukiman. Fungsinya yaitu sebagai tempatpersidangan-persidangan adat, seperti tempat diselesaikannya kasus pelanggaran hukum adat. Selain itu Bale Bonder juga digunakan sebagai tempat menaruh benda-benda bersejarah atau pusaka warisan keluarga.
 - **Sumber:** https://www.baratayuda.eu.org/2021/12/rumah-adat-nusa-tenggara-barat-dan.html
 
+
+## Bale Lumbung
+- **Deskripsi singkat:** Bale Lumbung (disebut juga Alang) adalah bangunan panggung tradisional Suku Sasak dengan atap alang-alang melengkung lancip menyerupai topi dan tepi bawah yang mengembang. Bangunan ini ditopang empat tiang kayu bulat yang dilengkapi piringan kayu anti-tikus (*jelepeng*), dengan kolong terbuka di bagian bawah dan ruang penyimpanan padi tertutup di bagian atas yang hanya memiliki satu bukaan pintu kecil tinggi.
+- **Fungsi:** Ruang atas digunakan untuk menyimpan hasil panen (terutama padi) agar aman dari kelembapan, banjir, dan hama tikus, sedangkan kolong terbuka (*berugaq*/*bale-bale*) di bagian bawah dimanfaatkan sebagai tempat beristirahat, bersantai, menenun, dan menerima tamu.
+- **Lokasi:** Desa Sade, Lombok Tengah
+- **Sumber:** Susilo, G. A. (2019), *Tipe dan Tata Masa Arsitektur Sasak di Pulau Lombok* (https://eprints.itn.ac.id/5464/); https://www.indonesia.travel/
+
+| id bagian | Nama Indonesia | Nama Sasak | Fungsi |
+|---|---|---|---|
+| pondasi | Pondasi dan umpak | Batur & umpak | Alas batu/bata untuk meninggikan bangunan dari tanah dan menopang pangkal empat tiang utama |
+| tiang | Tiang utama | Saka | Empat tiang kayu silindris yang mengangkat ruang penyimpanan padi agar terhindar dari lembap dan banjir |
+| jelepeng | Piringan anti-tikus | Jelepeng alang | Piringan kayu bundar di puncak tiap tiang untuk menghalangi tikus memanjat ke ruang simpan padi |
+| rangka | Rangka penyangga | Blandar & gelagar | Balok atas keliling dan gelagar kayu yang menopang lantai ruang penyimpanan padi |
+| berugaq | Balai duduk kolong | Berugaq / bale-bale | Geladak bambu terbuka di kolong di antara empat tiang untuk duduk, beristirahat, dan menerima tamu |
+| dinding | Dinding ruang simpan | Bedek & penjepit bambu | Dinding depan dan belakang berlapis alang-alang dengan jepitan bambu horizontal serta anyaman bambu di bagian dalam |
+| pintu | Pintu ruang padi | Lawang alang | Bukaan kecil tinggi berpintu anyaman bambu berpalang silang untuk memasukkan dan mengambil hasil panen padi |
+| atap | Atap alang-alang lengkung | Atap alang | Atap ikonik melengkung lancip dengan rok bawah mengembang yang melindungi badan lumbung dan kolong dari hujan serta panas |
+| lantai-lumbung | Lantai ruang simpan | Lantai alang | Lantai papan kayu di atas panggung tempat menumpuk hasil panen padi |
+
+

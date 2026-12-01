@@ -7,16 +7,10 @@ import { computeColliders } from '../src/interaction/collision.js';
 const v = createVillage();
 const cols = computeColliders(v.buildings);
 
-test('dua bangunan, Lumbung hanya penanda', () => {
-  expect(v.buildings.map((b) => b.name)).toEqual(['baleTani', 'baleBonder']);
-  const slot = v.group.getObjectByName('slotBaleLumbung');
-  expect(slot).toBeDefined();
-  expect(slot.children.length).toBeGreaterThan(0);
-  slot.traverse((o) => expect(o.userData.id).toBeUndefined());
+test('tiga bangunan terpasang: Bale Tani, Bale Bonder, Bale Lumbung', () => {
+  expect(v.buildings.map((b) => b.name)).toEqual(['baleTani', 'baleBonder', 'baleLumbung']);
+  expect(v.group.getObjectByName('slotBaleLumbung')).toBeUndefined();
   expect(v.bounds.containsPoint(new THREE.Vector3(9, 0, 0))).toBe(true);
-  const b = new THREE.Box3().setFromObject(slot);
-  expect(b.getSize(new THREE.Vector3()).x).toBeCloseTo(4, 6);
-  expect(b.getSize(new THREE.Vector3()).z).toBeCloseTo(4, 6);
 });
 
 test('bounds memuat semua bangunan', () => {

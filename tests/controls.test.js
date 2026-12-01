@@ -87,7 +87,7 @@ test('pilih ulang di tengah luncuran: tanpa lompatan', () => {
 
 test('id tampilan tak dikenal diabaikan', () => {
   const { controls, onViewChange } = setup();
-  controls.selectView('baleLumbung');
+  controls.selectView('tidakAda');
   expect(controls.activeView().id).toBe('desa');
   expect(onViewChange).toHaveBeenCalledTimes(1);
 });

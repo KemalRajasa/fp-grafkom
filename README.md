@@ -1,7 +1,7 @@
 # Desa Sasak 3D
 
-Aplikasi web 3D interaktif bangunan tradisional Sasak (Lombok, NTB): **Bale Tani**, dan menyusul Bale Bonder
-serta Bale Lumbung. Semua model dibuat prosedural dengan three.js (tanpa file model 3D).
+Aplikasi web 3D interaktif bangunan tradisional Sasak (Lombok, NTB): **Bale Tani**, **Bale Bonder**,
+dan **Bale Lumbung**. Semua model dibuat prosedural dengan three.js (tanpa file model 3D).
 Proyek akhir mata kuliah Grafika Komputer, ITS.
 
 **Versi online:** https://kemalrajasa.github.io/fp-grafkom/

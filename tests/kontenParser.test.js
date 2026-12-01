@@ -17,7 +17,7 @@ const MD = [
 describe('parseKonten', () => {
   test('membaca konten.md asli', () => {
     const k = parseKonten(raw);
-    expect(Object.keys(k)).toEqual(expect.arrayContaining(['Bale Tani', 'Bale Bonder']));
+    expect(Object.keys(k)).toEqual(expect.arrayContaining(['Bale Tani', 'Bale Bonder', 'Bale Lumbung']));
   });
 
   test('nilai terisi dipangkas, [TODO] jadi null', () => {
@@ -80,6 +80,7 @@ describe('getPartInfo', () => {
   test('konten.md asli tidak memunculkan peringatan saat bangunan dibuat', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     expect(getPartInfo('Bale Bonder', 'jurai').id).toBe('jurai');
+    expect(getPartInfo('Bale Lumbung', 'jelepeng').namaSasak).toBe('Jelepeng alang');
     expect(warn).not.toHaveBeenCalled();
     warn.mockRestore();
   });

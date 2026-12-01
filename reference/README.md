@@ -221,3 +221,31 @@ eksterior tidak diubah.
 
 Catatan: semua 1K JPG, dikompres ulang (kualitas 80–90). Normal map versi OpenGL (`nor_gl` / `NormalGL`).
 Poly Haven dan ambientCG merilis semua asetnya dengan lisensi CC0.
+
+---
+
+## F. Bale Lumbung (Alang)
+
+### Gambar
+| File | Sudut pandang | Yang perlu diperhatikan |
+|---|---|---|
+| `bale-lumbung/bale-lumbung-ref-1.jfif` | Depan | Siluet atap lengkung lancip, tudung depan menjorok dengan rangka bambu lengkung, pintu terbuka ke dalam, rok bawah mengembang |
+| `bale-lumbung/bale-lumbung-ref-2.jpg` | 3/4 depan (+ lumbung samping/belakang) | Skala tinggi terhadap orang (~1,6 m) di depan batur, berugaq di kolong, bentuk bubungan & dinding belakang pada lumbung sebelah kanan |
+| `bale-lumbung/bale-lumbung-ref-3.jpg` | Depan | Daun pintu anyaman bambu berpalang silang (X), 3 bambu penjepit horizontal, undakan kecil di batur, geladak berugaq |
+| `bale-lumbung/bale-lumbung-ref-4.jpg` | Depan (bersebelahan dengan Bale Tani) | Proporsi tinggi lebih tinggi dari Bale Tani (5,2 m), 4 umpak batu di pangkal tiang, bambu pengapit berugaq |
+| `bale-lumbung/bale-lumbung-ref-5.webp` | 3/4 depan (+ tampak belakang lumbung sebelah) | Siluet 3D keseluruhan, pertemuan rok samping dengan rok depan/belakang, proporsi 3 bambu penjepit di dinding belakang |
+
+### Ukuran (meter, estimasi dari foto acuan & literatur Sasak)
+| Ukuran | Nilai | Sumber |
+|---|---|---|
+| Pondasi batur (l × d × t) | 3,4 × 3,8 × 0,30 m (+ undakan depan 0,8 × 0,3 × 0,15 m) | Estimasi foto acuan (`ref-2`, `ref-3`, `ref-4`) |
+| Umpak tiang (×4) | limas terpancung, bawah 0,42 m, atas 0,28 m, tinggi 0,22 m | Estimasi foto acuan (`ref-4`) |
+| 4 tiang utama (saka) | bentang 1,9 × 2,2 m, silinder Ø 0,21 m, sampai balok atas di ~2,0 m | Literatur arsitektur Sasak (4 tiang Ø 15–25 cm, kolong 1,5–2 m) |
+| Piringan anti-tikus (jelepeng, ×4) | Ø 0,46 m, tebal 0,06 m di puncak tiang | Literatur arsitektur Sasak (jelepeng Ø 30–45 cm) |
+| Berugaq / bale-bale kolong | 2,24 × 2,54 m, tinggi geladak 0,92 m dari tanah | Estimasi skala orang (`ref-2`, `ref-3`) |
+| Lantai ruang simpan padi | y = 2,12 m, kedalaman ruang 2,9 m | Estimasi foto acuan & literatur |
+| Pintu ruang simpan (l × t) | 0,62 × 0,96 m, ambang bawah 0,54 m di atas lantai ruang simpan | Estimasi foto acuan (`ref-1`, `ref-3`, `ref-4`) |
+| Atap lengkung alang-alang | tepi rok 1,88 m (lebar 4,48 m), pinggang 2,36 m (lebar 3,12 m), puncak 5,55 m | Estimasi proporsi (`ref-2`, `ref-4`) relatif Bale Tani (5,2 m) & Bale Bonder (6,0 m) |
+
+Nilai yang dipakai program ada di `src/buildings/baleLumbung/params.js`.
+
