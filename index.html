@@ -3,17 +3,216 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Desa Sasak 3D</title>
-    <style>
-      html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
-      #app { position: fixed; inset: 0; }
-      #app canvas { display: block; width: 100%; height: 100%; }
-      #ui { position: fixed; inset: 0; pointer-events: none; }
-    </style>
+    <meta name="theme-color" content="#f3f5f1" />
+    <meta name="description" content="Rekonstruksi 3D interaktif arsitektur tradisional Suku Sasak (Bale Tani, Bale Bonder, dan Bale Lumbung) dengan penjelasan dwibahasa Indonesia dan Basa Sasak." />
+    <title>Desa Sasak 3D · Kajian Arsitektur Tradisional Lombok</title>
   </head>
   <body>
-    <div id="app"></div>
-    <div id="ui"></div>
+    <div class="sasak-ribbon" aria-hidden="true">
+      <span class="ribbon-indigo"></span>
+      <span class="ribbon-bambu"></span>
+      <span class="ribbon-gold"></span>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Desa Sasak 3D beranda">
+        <svg class="brand-mark" viewBox="0 0 48 36" aria-hidden="true">
+          <path d="M24 3 C14 9 11 17 11 21 L6 25 H42 L37 21 C37 17 34 9 24 3 Z" />
+          <rect x="21" y="13" width="6" height="7" rx="0.5" />
+          <path d="M16 25 v8 M32 25 v8 M14 29 H34 M10 33 H38" />
+        </svg>
+        <span class="brand-text">
+          <strong>DESA SASAK 3D</strong>
+          <small id="brand-sub">ARSITEKTUR TRADISIONAL LOMBOK · NTB</small>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Utilitas dan bahasa">
+        <button id="lang-toggle" class="lang-toggle" type="button" aria-pressed="false" title="Alihkan Bahasa Indonesia / Basa Sasak (L)">
+          <span class="lang-code active" id="lang-pill-id">ID</span>
+          <span class="lang-divider" aria-hidden="true">/</span>
+          <span class="lang-code" id="lang-pill-sas">SAS</span>
+          <span id="lang-label" class="lang-caption">Basa Sasak</span>
+        </button>
+        <button id="references-button" class="nav-btn" type="button">
+          <span id="references-label">Sumber &amp; Foto</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" /></svg>
+        </button>
+        <button id="help-button" class="nav-btn" type="button">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /><path d="M6.5 6.3a1.6 1.6 0 1 1 2.3 1.5c-.6.3-.8.7-.8 1.3m0 2.1v.3" /></svg>
+          <span id="help-label">Panduan</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar">
+        <div class="tenun-border" aria-hidden="true"></div>
+        <div class="intro">
+          <p id="intro-kicker" class="arch-lineage">ARSITEKTUR VERNAKULAR · SUKU SASAK</p>
+          <h1 id="intro-title">Desa Sasak <span>3D</span></h1>
+          <p id="location-label" class="location">Desa Sade · Lombok Tengah, NTB</p>
+          <p id="intro-copy" class="intro-copy">
+            Jelajahi rekonstruksi prosedural tiga bangunan adat Suku Sasak: Bale Tani (hunian), Bale Bonder (balai adat), dan Bale Lumbung (lumbung padi panggung).
+          </p>
+        </div>
+
+        <section class="parts-section" aria-labelledby="parts-heading">
+          <div class="parts-header">
+            <h2 id="parts-heading">Bangunan Adat</h2>
+            <span id="parts-count" class="parts-badge">3 Bangunan</span>
+          </div>
+          <div id="parts-list" class="parts-list"></div>
+        </section>
+
+        <section class="detail-card" aria-live="polite">
+          <span id="detail-index" class="detail-category">KAJIAN STRUKTUR &amp; RUANG</span>
+          <h2 id="detail-title">Pilih bangunan di atas atau klik bagian pada model 3D.</h2>
+          <p id="detail-description">Setiap bangunan dan elemen konstruksi menampilkan nama Indonesia, istilah Sasak, fungsi ruang adat, serta rujukan literatur.</p>
+          <p id="detail-evidence" class="evidence-note">Seluruh geometri dibangun prosedural dengan three.js dan tekstur CC0.</p>
+          <button id="clear-selection" class="clear-btn" type="button" hidden>
+            <span id="clear-label">Lepas sorotan komponen</span>
+            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 3.5l7 7m0-7l-7 7" /></svg>
+          </button>
+        </section>
+
+        <footer class="sidebar-footer">
+          <div class="proverb-box">
+            <strong id="proverb-title">“Patut, Patuh, Pacu”</strong>
+            <span id="proverb-sub">Falsafah harmoni &amp; ruang hidup Suku Sasak</span>
+          </div>
+          <p class="colophon-meta">GRAFIKA KOMPUTER · ITS <span>SASAK · 3D</span></p>
+        </footer>
+      </aside>
+
+      <section class="stage" aria-label="Penampil model 3D">
+        <div class="stage-heading">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span id="scene-status">MODEL 3D AKTIF</span>
+          </div>
+          <span id="view-label" class="view-badge">Tampilan Desa</span>
+        </div>
+
+        <div id="app"></div>
+        <div id="walk-hud" class="walk-hud" role="status" aria-live="polite" hidden>
+          MODE JALAN · WASD / Panah: jalan · Shift: lari · Mouse: menoleh · C: potong atap · F / Esc: keluar
+        </div>
+
+        <div id="view-switch" class="view-switch" role="group" aria-label="Pilih tampilan bangunan"></div>
+
+        <div class="scene-caption">
+          <span>REKONSTRUKSI PROSEDURAL THREE.JS</span>
+          <span id="assumption-label">Proporsi &amp; tata ruang mengacu pada literatur dan foto Desa Sade</span>
+        </div>
+
+        <details class="environment-panel">
+          <summary><span id="env-title">Cahaya &amp; skala</span> <output id="solar-time">16:20</output></summary>
+          <div class="environment-options">
+            <label for="solar-hour">Waktu matahari (05:30–18:30)</label>
+            <input id="solar-hour" type="range" min="5.5" max="18.5" step="0.05" value="16.32" />
+            <div class="solar-ticks" aria-hidden="true"><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span></div>
+            <button id="solar-cycle" type="button" aria-pressed="false">Siklus matahari otomatis</button>
+            <button id="debug-helpers" type="button" aria-pressed="false">Tampilkan kotak batas &amp; sumbu</button>
+            <small>Mata pengunjung mode jalan 160 cm; menunduk otomatis melewati pintu rendah Bale Tani.</small>
+          </div>
+        </details>
+
+        <div class="toolbar">
+          <div class="tool-group">
+            <button id="day-night" aria-pressed="false" type="button" title="Sore / Senja (N)">
+              <span class="tool-icon" aria-hidden="true">
+                <svg class="icon-sun" viewBox="0 0 18 18"><circle cx="9" cy="9" r="3.4" /><path d="M9 2v2.1M9 13.9V16M2 9h2.1M13.9 9H16M4.1 4.1l1.5 1.5M12.4 12.4l1.5 1.5M13.9 4.1l-1.5 1.5M5.6 12.4l-1.5 1.5" /></svg>
+                <svg class="icon-moon" viewBox="0 0 18 18"><path d="M14.2 11.4A5.8 5.8 0 0 1 6.6 3.8a5.8 5.8 0 1 0 7.6 7.6Z" /></svg>
+              </span>
+              <span id="light-label">Sore</span>
+            </button>
+            <button id="cutaway-button" aria-pressed="false" type="button" title="Potong atap (C)">
+              <span class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 18 18"><path d="M9 2.8 2.5 8.5h13L9 2.8Z" /><path d="M4.2 11v4.2h9.6V11" /></svg>
+              </span>
+              <span id="cutaway-label">Potong atap</span>
+            </button>
+            <button id="tour-button" aria-pressed="false" type="button" title="Putar kamera otomatis (T)">
+              <span class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 18 18"><path d="M14.8 9A5.8 5.8 0 1 1 13 4.8" /><path d="M13.2 2.4v2.8h-2.8" /></svg>
+              </span>
+              <span id="tour-label">Tur kamera</span>
+            </button>
+            <button id="walk-button" aria-pressed="false" type="button" title="Mode jalan (F)">
+              <span class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 18 18"><circle cx="10.2" cy="3.1" r="1.5" /><path d="M9.6 6.2 8 10.4l2.6 1.7.5 3.9M9.6 6.2l2.2 2.9 2.4.7M8 10.4l-1.7 5.2M9.2 7.1 6.6 8.3 5.7 10.8" /></svg>
+              </span>
+              <span id="walk-label">Jalan</span>
+            </button>
+          </div>
+          <div class="tool-group">
+            <button id="zoom-in" aria-label="Perbesar" title="Perbesar" type="button">
+              <svg class="tool-icon-sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" /></svg>
+            </button>
+            <button id="zoom-out" aria-label="Perkecil" title="Perkecil" type="button">
+              <svg class="tool-icon-sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9" /></svg>
+            </button>
+            <button id="reset-camera" title="Reset kamera (R)" type="button">
+              <span class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 18 18"><path d="M3.5 9a5.5 5.5 0 1 0 1.6-3.9L3.2 7" /><path d="M3.2 3.6V7h3.4" /></svg>
+              </span>
+              <span id="reset-label">Reset</span>
+            </button>
+          </div>
+          <label class="exposure-control" for="exposure">
+            <span id="exposure-label">Eksposur</span>
+            <input id="exposure" type="range" min="0.25" max="1.2" step="0.05" value="0.55" />
+            <output id="exposure-value">0.55</output>
+          </label>
+        </div>
+
+        <p id="gesture-hint" class="gesture-hint">
+          Seret: putar · Gulir: zoom · WASD/klik kanan: geser · Klik komponen: detail · 1–4: bangunan · C: potong atap · F: jalan · L: Basa Sasak
+        </p>
+      </section>
+    </main>
+
+    <dialog id="help-dialog">
+      <button class="dialog-close" aria-label="Tutup panduan" type="button">×</button>
+      <p class="dialog-category">NAVIGASI &amp; KONTROL INTERAKTIF</p>
+      <h2>Panduan Pengamatan Desa Sasak 3D</h2>
+      <dl>
+        <dt>Putar, Zoom, &amp; Geser (Mode Orbit)</dt>
+        <dd>Seret tombol kiri mouse untuk memutar 360°, gulir untuk zoom, serta tekan WASD atau seret tombol kanan mouse untuk menggeser pandang. Saat atap dipotong, WASD bebas menjelajah di atas bangunan.</dd>
+        <dt>Pilih Bangunan &amp; Komponen Arsitektur</dt>
+        <dd>Gunakan pemilih tampilan di kanan atas (atau tombol 1–4) untuk berpindah antara Desa, Bale Tani, Bale Bonder, dan Bale Lumbung. Klik komponen langsung pada model 3D atau dari panel kiri untuk menyorot dan membaca fungsinya.</dd>
+        <dt>Mode Jalan Orang Pertama (F)</dt>
+        <dd>Tekan F atau tombol Jalan untuk berkeliling desa dengan WASD + Shift (lari). Bale Tani dapat dimasuki lewat pintu depan: undakan dan anak tangga dinaiki otomatis dan kamera menunduk melewati pintu rendah.</dd>
+        <dt>Pintasan Papan Ketik</dt>
+        <dd>1–4: pindah bangunan · C: potong atap · F: masuk/keluar mode jalan · T: tur kamera · N: sore/senja · R: reset kamera · L: alihkan bahasa ID/SAS · Esc: tutup dialog.</dd>
+      </dl>
+    </dialog>
+
+    <dialog id="references-dialog">
+      <button class="dialog-close" aria-label="Tutup sumber referensi" type="button">×</button>
+      <p class="dialog-category">DOKUMENTASI ARSITEKTUR · SUMBER TERBUKA</p>
+      <h2>Rujukan Visual &amp; Literatur Desa Sasak</h2>
+      <p>Seluruh model 3D dibangun prosedural dengan three.js tanpa aset model eksternal, menggunakan tekstur CC0 dari Poly Haven dan ambientCG serta mengacu pada literatur arsitektur Sasak (Lombok, NTB).</p>
+      <div class="ref-grid">
+        <div class="ref-card">
+          <strong>Bale Tani (Eksterior &amp; Interior)</strong>
+          <p>Denah 4,5 × 5,5 m (Jurnal Vitruvian UMB); interior tiga tingkat (petaran, sesangkok, bale dalem), dapur, dan kamar anak gadis mengacu pada Saputra dkk. (2024), Susilo (2019), Lukita dkk. (2016), Dewi (2005), dan Labib (2023).</p>
+        </div>
+        <div class="ref-card">
+          <strong>Bale Bonder (Gedeng Pengukuhan)</strong>
+          <p>Denah persegi dengan pondasi batu tinggi (IJEET Universitas Udayana), 44 tiang keliling, dinding anyaman bambu, dan atap limas bertingkat berjurai.</p>
+        </div>
+        <div class="ref-card">
+          <strong>Bale Lumbung (Alang)</strong>
+          <p>Struktur panggung 4 tiang silinder dengan <em>jelepeng</em> anti-tikus, <em>berugaq</em> di kolong, ruang simpan berpintu kecil berpalang silang, dan atap alang-alang melengkung mengembang (Susilo 2019 &amp; 5 foto dokumentasi Desa Sade).</p>
+        </div>
+        <div class="ref-card">
+          <strong>Tekstur CC0 (Poly Haven &amp; ambientCG)</strong>
+          <p>Thatched Roof 001 A, Bamboo Wall 02, Beige Wall 001, Rough Wood, Ground 037, dan Rock Wall 12 (1K JPG: color, normalGL, roughness).</p>
+        </div>
+      </div>
+    </dialog>
+
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>
