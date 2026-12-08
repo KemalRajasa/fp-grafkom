@@ -31,9 +31,15 @@ test('collectBuildingParts memakai tabel konten.md jika ada, dan membaca mesh ji
   expect(taniParts.some((p) => p.id === 'selau' && p.namaSasak === 'Selau')).toBe(true);
 
   const bonder = buildBaleBonder();
+  const bonderIds = ['atap', 'atap-atas', 'dinding', 'gendang-mame', 'gendang-nine', 'jurai', 'pemantok', 'penyangga-gendang', 'pondasi', 'tiang'];
   const bonderParts = collectBuildingParts(bonder, getBuildingInfo('Bale Bonder'));
-  expect(bonderParts.map((p) => p.id).sort()).toEqual(['atap', 'atap-atas', 'dinding', 'jurai', 'pondasi', 'tiang']);
-  expect(bonderParts.find((p) => p.id === 'atap-atas').namaIndonesia).toBe('Atap atas');
+  expect(bonderParts.map((p) => p.id).sort()).toEqual(bonderIds);
+  expect(bonderParts.find((p) => p.id === 'gendang-mame').namaSasak).toBe('Gendang mame (lanang)');
+
+  // Tanpa tabel: daftar dibaca dari mesh.
+  const fromMesh = collectBuildingParts(bonder, { parts: [] });
+  expect(fromMesh.map((p) => p.id).sort()).toEqual(bonderIds);
+  expect(fromMesh.find((p) => p.id === 'atap-atas').namaIndonesia).toBe('Atap atas');
 });
 
 test('partDetailContent mendukung bahasa ID dan Sasak', () => {

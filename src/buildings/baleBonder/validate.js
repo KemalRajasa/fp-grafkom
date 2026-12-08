@@ -15,6 +15,23 @@ function checkPositive(obj, prefix = '') {
   }
 }
 
+/** Interior: sepasang gendang beleq di penyangga, dengan pemantok. */
+function validateInterior(p) {
+  const { footprint: { side }, wall, interior: { gendang: g, penyangga: s, pemantok: m } } = p;
+  const innerHalf = side / 2 - wall.recess - wall.thickness;
+  const maxDiameter = Math.max(g.diameter.mame, g.diameter.nine);
+  const minDiameter = Math.min(g.diameter.mame, g.diameter.nine);
+
+  if (!Number.isInteger(g.jangatCount) || g.jangatCount < 4) fail('jumlah tali jangat harus bilangan bulat, minimal 4');
+  if (2 * g.length + g.gap >= 2 * innerHalf) fail('gendang: pasangan gendang lebih panjang dari ruangan');
+  if (s.wallGap + 2 * (maxDiameter / 2 + g.ring) >= innerHalf) fail('gendang: gendang melewati tengah ruangan');
+  if (s.inset - s.width / 2 <= g.ring || s.inset + s.width / 2 >= g.length / 2) {
+    fail('penyangga: bantalan harus di bawah badan gendang, di antara kedua cincin');
+  }
+  if (s.depth >= minDiameter) fail('penyangga: bantalan harus lebih sempit dari diameter gendang terkecil');
+  if (m.ballRadius <= m.radius) fail('pemantok: bulatan harus lebih besar dari gagang');
+}
+
 export function validateParams(p) {
   checkPositive(p);
   const { footprint: { side }, plinth, wall, posts, door, roof, upperRoof, upperFrame } = p;
@@ -41,5 +58,6 @@ export function validateParams(p) {
   if (upperFrame.halfWidth > roof.topHalfWidth) fail('rangka atap atas: harus berdiri di dalam puncak atap utama');
   if (upperFrame.halfWidth >= upperRoof.eaveHalfWidth) fail('rangka atap atas: harus berada di dalam tepi atap atas');
 
+  validateInterior(p);
   return p;
 }

@@ -68,7 +68,7 @@ test('createInstancedBoxes', () => {
 test('getMaterials singleton dengan semua slot', () => {
   const m = getMaterials();
   expect(getMaterials()).toBe(m);
-  expect(Object.keys(m).sort()).toEqual(['bamboo', 'clay', 'cloth', 'earth', 'ember', 'ground', 'plaster', 'sootClay', 'stone', 'thatch', 'thatchUnder', 'wood', 'woodDark']);
+  expect(Object.keys(m).sort()).toEqual(['bamboo', 'clay', 'cloth', 'earth', 'ember', 'ground', 'leather', 'plaster', 'skin', 'sootClay', 'stone', 'thatch', 'thatchUnder', 'wood', 'woodDark']);
   // benda putar terbuka (periuk, tempayan) harus terlihat dari dalam
   expect(m.clay.side).toBe(THREE.DoubleSide);
   expect(m.sootClay.side).toBe(THREE.DoubleSide);

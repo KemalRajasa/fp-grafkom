@@ -14,6 +14,8 @@ const COLORS = {
   clay: 0x9c5a3c, // tanah liat terakota (tempayan, tungku)
   sootClay: 0x2e2724, // tanah liat hitam berjelaga (periuk, wajan)
   cloth: 0x7a2e2a, // kain tenun Sasak (kasur)
+  skin: 0xe3d3b0, // membran kulit kambing (rampeng gendang)
+  leather: 0x6b4a2e, // tali kulit (jangat, wangkis)
   ember: 0x3a1a0a, // bara tungku (menyala sendiri lewat EMISSIVE)
 };
 
@@ -25,7 +27,7 @@ const DOUBLE_SIDED = new Set(['clay', 'sootClay']);
 
 let materials = null;
 
-/** @returns {{ thatch, thatchUnder, bamboo, plaster, wood, woodDark, ground, earth, stone, clay, sootClay, cloth, ember }} MeshStandardMaterial bersama */
+/** @returns {{ thatch, thatchUnder, bamboo, plaster, wood, woodDark, ground, earth, stone, clay, sootClay, cloth, skin, leather, ember }} MeshStandardMaterial bersama */
 export function getMaterials() {
   if (!materials) {
     materials = {};
