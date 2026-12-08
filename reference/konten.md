@@ -37,6 +37,20 @@
 - **Deskripsi singkat:** Bale Bonder atau disebut dengan Gedeng Pengukuhan memiliki design segi empat bujur sangkar dan ditopang menggunakan tiang dengan jumlah minimum 9 tiang dan maksimum 18 tiang. Dindingnya terbuat dari anyaman bambu dan bagian dalamnya seperti ruang serbaguna. Atapnya tidak memakai nock/sun, namun ujung atapnya menggunakan penutup berbentuk kopyah berwarna hitam. 
 - **Fungsi:** Bale Bonder ini biasanya dihuni olehpra pejabat desa atau dusun dan terletak di tengah pemukiman. Fungsinya yaitu sebagai tempatpersidangan-persidangan adat, seperti tempat diselesaikannya kasus pelanggaran hukum adat. Selain itu Bale Bonder juga digunakan sebagai tempat menaruh benda-benda bersejarah atau pusaka warisan keluarga.
 - **Sumber:** https://www.baratayuda.eu.org/2021/12/rumah-adat-nusa-tenggara-barat-dan.html
+- **Sumber bagian interior:** Saputra 2019 (daftar lengkap di reference/README.md bagian Interior — Bale Bonder)
+
+| id bagian | Nama Indonesia | Nama Sasak | Fungsi |
+|---|---|---|---|
+| pondasi | Pondasi batu | [TODO: isi dari sumber] | [TODO: isi dari sumber] |
+| tiang | Tiang | [TODO: isi dari sumber] | [TODO: isi dari sumber] |
+| dinding | Dinding anyaman bambu | [TODO: isi dari sumber] | [TODO: isi dari sumber] |
+| atap | Atap | [TODO: isi dari sumber] | [TODO: isi dari sumber] |
+| atap-atas | Atap atas | [TODO: isi dari sumber] | [TODO: isi dari sumber] |
+| jurai | Kayu jurai | [TODO: isi dari sumber] | [TODO: isi dari sumber] |
+| gendang-mame | Gendang beleq laki-laki | Gendang mame (lanang) | Gendang bersuara tinggi ("dag") dalam ansambel gendang beleq, dimainkan saling imbal dengan gendang nine. Badan (bantang) kayu randu, kedua sisi (rampeng) kulit kambing, ditegangkan tali kulit (jangat) |
+| gendang-nine | Gendang beleq perempuan | Gendang nine (wadon) | Gendang bersuara rendah ("dug") pasangan gendang mame; "beleq" berarti besar, nama ansambel diambil dari gendang ini |
+| penyangga-gendang | Penyangga gendang | [TODO: isi dari sumber] | Tempat memajang sepasang gendang beleq (usul, bukan dari sumber) |
+| pemantok | Pemukul gendang | Pemantok | Stik berujung bulat untuk memukul rampeng; tangan kiri menepuk kulit untuk bunyi "plak" |
 
 
 ## Bale Lumbung

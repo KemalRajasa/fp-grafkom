@@ -188,6 +188,39 @@ eksterior tidak diubah.
 
 ---
 
+## C2. Interior — Bale Bonder
+> Disetujui penanggung jawab interior 2026-12-08. Nilai bertanda **(usul)** bukan dari sumber dan boleh disetel
+> ulang lewat `params.js` (`interior`). Perabot di luar daftar ini jangan dibuat tanpa menambahkannya ke sini dulu.
+> Tanpa gambar dari jurnal (hak cipta/lisensi); buka sumber di halaman yang disebut.
+
+Isi: sepasang gendang beleq (mame dan nine) berbaring di penyangga kayu menempel dinding belakang, dua pemantok di lantai depannya.
+
+| Bagian | Ukuran di model | Sumber |
+|---|---|---|
+| Panjang gendang | 0,94 m (keduanya) | Saputra 2019, Tabel 1 (hlm. 66) |
+| Diameter kulit (rampeng) | mame 0,42 m, nine 0,43 m | Saputra 2019, Tabel 1 |
+| Tebal cincin rampeng + wangkis (radial dan aksial) | 0,03 m | (usul) |
+| Jarak ujung ke ujung kedua gendang | 0,26 m | (usul) |
+| Tali jangat | 12 tali, jari-jari 0,006 m | (usul) jumlah ±12 |
+| Penyangga (4 bantalan kayu) | lantai ke sisi bawah cincin 0,12; dinding belakang ke cincin 0,10; ujung gendang ke pusat bantalan 0,15; lebar 0,08 × dalam 0,36 | (usul) |
+| Pemantok (2) | gagang 0,35 m, jari-jari 0,01; bola jari-jari 0,025; 0,15 m di depan cincin, di lantai | (usul) |
+
+Bagian gendang (Saputra 2019, hlm. 61–62): **bantang** (badan tabung, kayu randu), **rampeng** (kulit kambing di kedua
+sisi, lingkar rotan berlapis kulit), **jangat** (tali kulit membujur), **wangkis** (tali kulit melingkari rampeng).
+Mame bunyi tinggi "dag", nine rendah "dug", dimainkan saling imbal.
+
+### Keraguan dan keputusan
+1. **Kolom "diameter 20 / 20,5 cm"** di Tabel 1 tidak cocok dengan rampeng 42/43 cm. → Diameter kulit dipakai ±rampeng (42/43 cm).
+2. **Pembanding Indonesia Kaya:** Ø 50 cm, panjang 1,5 m (https://indonesiakaya.com/pustaka-indonesia/gendang-beleq-alat-musik-kebanggaan-suku-sasak/).
+   Ukuran berbeda tiap kelompok (Saputra 2019). → Ikut Saputra 2019 (satu sumber terukur).
+3. **Cara penyimpanan gendang** tidak ditemukan sumbernya. → Penyangga kayu dan letaknya adalah **(usul)**.
+
+### Sumber
+- Saputra, G. A. M. (2019). Kajian Instrumentasi dan Organologi Gendang Beleq Sanggar Mertaq Mi Lombok Tengah.
+  *Sorai* 12(2). https://doi.org/10.33153/sorai.v12i2.2837 (CC BY-SA 4.0).
+
+---
+
 ## D. Sumber literatur
 - Ukuran denah Bale Tani 4,5 m × 5,5 m: jurnal Vitruvian, Universitas Mercu Buana,
   https://publikasi.mercubuana.ac.id/index.php/virtuvian/article/download/27703/pdf

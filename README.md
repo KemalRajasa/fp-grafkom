@@ -74,8 +74,8 @@ export const defaultParams = { /* semua ukuran, dalam meter */ };
 - Origin = pusat denah di permukaan tanah (y = 0). Satuan meter, +Y ke atas, **pintu utama menghadap +Z**.
 - `group.name = '<nama>'`, `group.userData = { id, namaIndonesia, namaSasak }`.
 - Child group wajib (boleh kosong): `Foundation`, `Structure`, `Walls`, `Roof`, `Interior`.
-  `Interior` Bale Tani mengikuti `reference/README.md` §C (lantai bertingkat, anak tangga, sekat, dapur, kamar gadis, keluquq); bangunan lain
-  hanya berisi lantai sampai ada referensi interiornya.
+  `Interior` Bale Tani mengikuti `reference/README.md` §C (lantai bertingkat, anak tangga, sekat, dapur, kamar gadis, keluquq);
+  `Interior` Bale Bonder mengikuti §C2 (lantai + sepasang gendang beleq di penyangga); Bale Lumbung hanya berisi lantai.
 - Setiap mesh yang bisa dipilih: `userData = { id, namaIndonesia, namaSasak, fungsi }`, teks dari
   `reference/konten.md` (pakai `getPartInfo(namaIndonesia, id)` dari `src/content/konten.js`). Tabel bagian di
   `konten.md` opsional; tanpa tabel, id dipakai sebagai nama.

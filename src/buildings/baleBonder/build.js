@@ -1,4 +1,3 @@
-import * as THREE from 'three';
 import { defaultParams } from './params.js';
 import { validateParams } from './validate.js';
 import { wallPostPositions, upperFramePositions, upperFrameBeams, upperEaveHeight } from './layout.js';
@@ -8,13 +7,11 @@ import { placeWallPanel } from '../../shared/wallPanel.js';
 import { createInstancedBoxes } from '../../shared/post.js';
 import { createRoofMesh } from '../../shared/thatch.js';
 import { buildFrustumData, buildPyramidRoofData, pyramidHeightAt, hipRafterTransforms } from '../../shared/roofMath.js';
+import { buildInterior } from './interior.js';
 import { getPartInfo } from '../../content/konten.js';
 
 const NAMA = 'Bale Bonder';
 const info = (id) => getPartInfo(NAMA, id);
-
-// Jarak lantai di atas muka pondasi agar tidak sebidang (mencegah z-fighting). Bukan ukuran desain.
-const FLOOR_LIFT = 0.005;
 
 /** Pondasi batu: limas persegi terpancung, bawah lebih lebar dari atas. */
 function buildFoundation({ footprint, plinth }, mats) {
@@ -96,22 +93,6 @@ function buildRoof(p, mats) {
   rafters.name = 'Jurai';
 
   g.add(mainMesh, upperMesh, buildUpperFrame(p, upper, mats), rafters);
-  return g;
-}
-
-/** Interior Tahap 1–3: hanya lantai (aturan interior di CLAUDE.md). */
-function buildInterior({ footprint, plinth, wall }, mats) {
-  const g = namedGroup('Interior');
-  const width = footprint.side - 2 * (wall.recess + wall.thickness);
-  const geometry = new THREE.PlaneGeometry(width, width);
-  const uv = geometry.attributes.uv;
-  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * width, uv.getY(i) * width); // UV dalam meter
-  const floor = new THREE.Mesh(geometry, mats.stone);
-  floor.name = 'Lantai';
-  floor.rotation.x = -Math.PI / 2;
-  floor.position.y = plinth.height + FLOOR_LIFT;
-  floor.receiveShadow = true;
-  g.add(floor);
   return g;
 }
 

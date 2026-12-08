@@ -29,6 +29,13 @@ test.each([
   ['upperRoof.apexHeight', 5.04, /atap atas/],
   ['upperFrame.halfWidth', 1.44, /rangka/],
   ['upperFrame.postsPerSide', 1, /rangka/],
+  ['interior.gendang.gap', 5.2, /gendang/], // 2×0,94 + 5,2 > 6,96
+  ['interior.gendang.jangatCount', 3, /jangat/], // minimal 4
+  ['interior.gendang.jangatCount', 12.5, /jangat/], // bilangan bulat
+  ['interior.penyangga.inset', 0.45, /penyangga/], // bantalan harus di bawah badan, di antara cincin
+  ['interior.penyangga.depth', 0.5, /penyangga/], // lebih lebar dari diameter gendang terkecil
+  ['interior.penyangga.wallGap', 3.0, /gendang/], // gendang lewat tengah ruangan
+  ['interior.pemantok.ballRadius', 0.005, /pemantok/], // bulatan harus lebih besar dari gagang
 ])('%s = %s ditolak', (path, value, msg) => {
   expect(() => validateParams(withPatch(path, value))).toThrow(msg);
 });

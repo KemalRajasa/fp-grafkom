@@ -26,12 +26,28 @@ test('identitas dan lima group', () => {
   }
 });
 
-test('Interior hanya lantai', () => {
+test('Interior: lantai, penyangga, sepasang gendang, pemantok', () => {
   const i = g.getObjectByName('Interior');
-  expect(i.children.map((c) => c.name)).toEqual(['Lantai']);
-  expect(i.children[0].userData.id).toBeUndefined();
-  expect(box(i).min.y).toBeCloseTo(0.965, 3);
-  expect(box(i).max.x).toBeCloseTo(3.48, 6);
+  expect(i.children.map((c) => c.name)).toEqual(['Lantai', 'Penyangga', 'GendangMame', 'GendangNine', 'Pemantok']);
+  const lantai = i.getObjectByName('Lantai');
+  expect(lantai.userData.id).toBeUndefined();
+  expect(box(lantai).min.y).toBeCloseTo(0.965, 3);
+  const b = box(i);
+  for (const a of ['x', 'z']) {
+    expect(b.max[a]).toBeLessThanOrEqual(3.48 + 1e-6);
+    expect(b.min[a]).toBeGreaterThanOrEqual(-3.48 - 1e-6);
+  }
+  expect(b.min.y).toBeGreaterThanOrEqual(0.965 - 1e-6);
+});
+
+test('semua mesh gendang memakai id gendangnya; Jangat 12; tidak ada yang walkable/passable', () => {
+  for (const [name, id] of [['GendangMame', 'gendang-mame'], ['GendangNine', 'gendang-nine']]) {
+    const ms = meshesIn(name);
+    expect(ms.length).toBeGreaterThan(0);
+    for (const m of ms) expect(m.userData.id).toBe(id);
+    expect(ms.find((m) => m.name === 'Jangat').count).toBe(12);
+  }
+  g.traverse((o) => { if (o.isMesh) { expect(o.userData.walkable).toBeFalsy(); expect(o.userData.passable).toBeFalsy(); } });
 });
 
 test('id bagian tetap, tiap mesh punya 4 kunci', () => {
@@ -42,7 +58,7 @@ test('id bagian tetap, tiap mesh punya 4 kunci', () => {
       ids.add(o.userData.id);
     }
   });
-  expect([...ids].sort()).toEqual(['atap', 'atap-atas', 'dinding', 'jurai', 'pondasi', 'tiang']);
+  expect([...ids].sort()).toEqual(['atap', 'atap-atas', 'dinding', 'gendang-mame', 'gendang-nine', 'jurai', 'pemantok', 'penyangga-gendang', 'pondasi', 'tiang']);
 });
 
 test('44 tiang; dua tiang tengah depan menjadi kusen', () => {

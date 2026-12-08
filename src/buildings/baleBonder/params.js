@@ -11,4 +11,29 @@ export const defaultParams = {
   upperRoof: { gap: 0.3, eaveHalfWidth: 1.8, topHalfWidth: 0.24, apexHeight: 6.0, thickness: 0.144 },
   upperFrame: { halfWidth: 1.08, postsPerSide: 3, size: 0.144 }, // halfWidth: muka luar tiang rangka
   hipRafter: { size: 0.168, extend: 0.3 },
+  // Interior: sepasang gendang beleq di penyangga kayu. length/diameter = Saputra 2019 (Sorai 12(2), Tabel 1);
+  // sisanya (usul), lihat reference/README.md §C2.
+  interior: {
+    gendang: {
+      length: 0.94, // Saputra 2019 Tabel 1
+      diameter: { mame: 0.42, nine: 0.43 }, // diameter kulit (rampeng); Saputra 2019 Tabel 1
+      ring: 0.03, // (usul) tebal radial dan lebar aksial cincin rampeng+wangkis
+      gap: 0.26, // (usul) jarak ujung ke ujung kedua gendang
+      jangatCount: 12, // (usul) jumlah tali kulit
+      jangatRadius: 0.006, // (usul)
+    },
+    penyangga: {
+      clearance: 0.12, // (usul) lantai ke sisi bawah cincin
+      wallGap: 0.1, // (usul) dinding belakang ke sisi belakang cincin
+      inset: 0.15, // (usul) ujung gendang ke pusat bantalan
+      width: 0.08, // (usul)
+      depth: 0.36, // (usul)
+    },
+    pemantok: {
+      length: 0.35, // (usul)
+      radius: 0.01, // (usul)
+      ballRadius: 0.025, // (usul)
+      frontGap: 0.15, // (usul) muka depan cincin ke sumbu pemantok
+    },
+  },
 };
