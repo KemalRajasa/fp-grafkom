@@ -26,9 +26,9 @@ test('identitas dan lima group', () => {
   }
 });
 
-test('Interior: lantai, penyangga, sepasang gendang, pemantok, gantungan gong, gong, kempur, pemukul gong', () => {
+test('Interior: lantai, penyangga, sepasang gendang, pemantok, gantungan gong, gong, kempur, pemukul gong, bale reyong, reyong, petuk, tabuh', () => {
   const i = g.getObjectByName('Interior');
-  expect(i.children.map((c) => c.name)).toEqual(['Lantai', 'Penyangga', 'GendangMame', 'GendangNine', 'Pemantok', 'GantunganGong', 'GongBeleq', 'Kempur', 'PemantokGong']);
+  expect(i.children.map((c) => c.name)).toEqual(['Lantai', 'Penyangga', 'GendangMame', 'GendangNine', 'Pemantok', 'GantunganGong', 'GongBeleq', 'Kempur', 'PemantokGong', 'BaleReyong', 'Reyong', 'Petuk', 'Tabuh']);
   const lantai = i.getObjectByName('Lantai');
   expect(lantai.userData.id).toBeUndefined();
   expect(box(lantai).min.y).toBeCloseTo(0.965, 3);
@@ -69,6 +69,24 @@ test('semua mesh gong/kempur memakai id-nya; gong menghadap pintu (+Z) dan tidak
   expect(b.max.x).toBeCloseTo(2.22, 3);
 });
 
+test('reyong dan petuk: id-nya, pencon di atas, berdiri di atas bale reyong / lantai', () => {
+  for (const [name, id] of [['BaleReyong', 'bale-reyong'], ['Reyong', 'reyong'], ['Petuk', 'petuk'], ['Tabuh', 'tabuh-reyong']]) {
+    const ms = meshesIn(name);
+    expect(ms.length).toBeGreaterThan(0);
+    for (const m of ms) expect(m.userData.id).toBe(id);
+  }
+  expect(meshesIn('Reyong')).toHaveLength(4);
+  expect(g.getObjectByName('BaleReyong').count).toBe(2);
+  const r = box(g.getObjectByName('Reyong'));
+  expect(r.min.y).toBeCloseTo(1.215, 3);
+  expect(r.max.y).toBeCloseTo(1.215 + 0.097 + 0.03, 3); // reyong 3 tertinggi
+  expect(r.max.x).toBeCloseTo(-1.37, 3);
+  expect(r.min.x).toBeCloseTo(-2.545, 3);
+  const k = box(g.getObjectByName('Petuk'));
+  expect(k.min.y).toBeCloseTo(0.965, 3);
+  expect(k.max.y).toBeCloseTo(1.115, 3);
+});
+
 test('id bagian tetap, tiap mesh punya 4 kunci', () => {
   const ids = new Set();
   g.traverse((o) => {
@@ -77,7 +95,7 @@ test('id bagian tetap, tiap mesh punya 4 kunci', () => {
       ids.add(o.userData.id);
     }
   });
-  expect([...ids].sort()).toEqual(['atap', 'atap-atas', 'dinding', 'gantungan-gong', 'gendang-mame', 'gendang-nine', 'gong-beleq', 'jurai', 'kempur', 'pemantok', 'pemantok-gong', 'penyangga-gendang', 'pondasi', 'tiang']);
+  expect([...ids].sort()).toEqual(['atap', 'atap-atas', 'bale-reyong', 'dinding', 'gantungan-gong', 'gendang-mame', 'gendang-nine', 'gong-beleq', 'jurai', 'kempur', 'pemantok', 'pemantok-gong', 'penyangga-gendang', 'petuk', 'pondasi', 'reyong', 'tabuh-reyong', 'tiang']);
 });
 
 test('44 tiang; dua tiang tengah depan menjadi kusen', () => {
@@ -144,5 +162,5 @@ test('params tidak valid ditolak', () => {
 test('material dibagi', () => {
   const mats = new Set();
   g.traverse((o) => o.material && mats.add(o.material));
-  expect(mats.size).toBeLessThanOrEqual(10); // + iron (gong) dan cloth (kepala pemukul gong)
+  expect(mats.size).toBeLessThanOrEqual(11); // + iron (gong), cloth (kepala pemukul gong), bronze (reyong, petuk)
 });

@@ -8,10 +8,14 @@ export const FLOOR_LIFT = 0.005; // Bukan ukuran desain.
  *   pemantok: Array<{ stick: {position, radius, length, direction}, ball: number[] }>,  // [mame, nine]
  *   gantungan: { posts: Box[2], beam: Box, feet: Box[2] },  // Box = {position, size}; tiang kiri, kanan
  *   gongs: Array<{ id, name, back: number[], radius, depth, penconRadius, penconHeight, ropes: Cyl[2] }>,  // [gong-beleq, kempur]; back = pusat bibir sisi belakang, gong menghadap +Z
- *   pemantokGong: Array<{ stick: Cyl, head: number[] }> }}  // [gong, kempur]
+ *   pemantokGong: Array<{ stick: Cyl, head: number[] }>,  // [gong, kempur]
+ *   baleReyong: Box[2],  // [bale 1 (dekat gendang; reyong 1–2), bale 2 (reyong 3–4)]
+ *   reyongs: Array<{ base: number[], radius, depth, penconRadius, penconHeight }>,  // 4, urut reyong 1..4; base = pusat bibir bawah, sumbu +Y
+ *   petuk: { base: number[], radius, depth, penconRadius, penconHeight },
+ *   tabuh: Array<{ stick: Cyl, wrap: Cyl }> }}  // [bale 1, bale 2, petuk]
  */
 export function interiorLayout(p) {
-  const { footprint, plinth, wall, interior: { gendang: g, penyangga: s, pemantok: m, gong, gantungan: t, pemantokGong: mg } } = p;
+  const { footprint, plinth, wall, interior: { gendang: g, penyangga: s, pemantok: m, gong, gantungan: t, pemantokGong: mg, reyong, petuk: pk, baleReyong: b, tabuh: tb } } = p;
   const floorY = plinth.height + FLOOR_LIFT;
   const innerHalf = footprint.side / 2 - wall.recess - wall.thickness;
   const defs = [
@@ -90,5 +94,40 @@ export function interiorLayout(p) {
     head: [cx + mg.length / 2, mgY, mgZ],
   }));
 
-  return { floorY, innerHalf, drums, saddles, pemantok, gantungan, gongs, pemantokGong };
+  // Bale reyong dan petuk di kiri gendang mame, menempel dinding belakang. Dari kanan ke kiri: bale 1, bale 2, petuk.
+  const diam = reyong.sizes.map((x) => x.diameter);
+  const boxW = Math.max(...diam) + 2 * b.margin;
+  const rZ = -innerHalf + b.wallGap + boxW / 2;
+  const boxTop = floorY + b.height;
+  const mameEnd = drums[0].center[0] - g.length / 2;
+  let edge = mameEnd - b.gendangGap; // ujung kanan bale berikutnya
+  const baleReyong = [];
+  const reyongs = [];
+  for (const [i, j] of [[0, 1], [2, 3]]) {
+    const len = diam[i] + diam[j] + 3 * b.gap;
+    baleReyong.push({ position: [edge - len / 2, floorY + b.height / 2, rZ], size: [len, b.height, boxW] });
+    let x = edge - b.gap;
+    for (const k of [i, j]) {
+      const r = reyong.sizes[k];
+      reyongs.push({
+        base: [x - r.diameter / 2, boxTop, rZ], radius: r.diameter / 2, depth: r.depth,
+        penconRadius: r.pencon / 2, penconHeight: reyong.penconHeight,
+      });
+      x -= r.diameter + b.gap;
+    }
+    edge -= len + b.between;
+  }
+  const petukRight = edge + b.between - pk.gap; // ujung kiri bale 2 − petuk.gap
+  const petukLayout = {
+    base: [petukRight - pk.diameter / 2, floorY, rZ], radius: pk.diameter / 2, depth: pk.depth,
+    penconRadius: pk.pencon / 2, penconHeight: pk.penconHeight,
+  };
+  const tabuhZ = Math.max(rZ + boxW / 2, rZ + pk.diameter / 2) + tb.frontGap;
+  const tabuhY = floorY + tb.wrapRadius;
+  const tabuh = [baleReyong[0].position[0], baleReyong[1].position[0], petukLayout.base[0]].map((cx) => ({
+    stick: { position: [cx, tabuhY, tabuhZ], radius: tb.radius, length: tb.length, direction: [1, 0, 0] },
+    wrap: { position: [cx + tb.length / 2 - tb.wrapLength / 2, tabuhY, tabuhZ], radius: tb.wrapRadius, length: tb.wrapLength, direction: [1, 0, 0] },
+  }));
+
+  return { floorY, innerHalf, drums, saddles, pemantok, gantungan, gongs, pemantokGong, baleReyong, reyongs, petuk: petukLayout, tabuh };
 }

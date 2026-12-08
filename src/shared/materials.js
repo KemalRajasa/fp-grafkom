@@ -17,6 +17,7 @@ const COLORS = {
   skin: 0xe3d3b0, // membran kulit kambing (rampeng gendang)
   leather: 0x6b4a2e, // tali kulit (jangat, wangkis)
   iron: 0x2f2d2b, // besi (gong beleq, kempur)
+  bronze: 0x6a4e26, // perunggu (reyong, petuk)
   ember: 0x3a1a0a, // bara tungku (menyala sendiri lewat EMISSIVE)
 };
 
@@ -24,11 +25,11 @@ const COLORS = {
 const EMISSIVE = { ember: [0xff5a14, 2] };
 
 // Benda putar terbuka: bagian dalamnya harus terlihat.
-const DOUBLE_SIDED = new Set(['clay', 'sootClay', 'iron']);
+const DOUBLE_SIDED = new Set(['clay', 'sootClay', 'iron', 'bronze']);
 
 let materials = null;
 
-/** @returns {{ thatch, thatchUnder, bamboo, plaster, wood, woodDark, ground, earth, stone, clay, sootClay, cloth, skin, leather, iron, ember }} MeshStandardMaterial bersama */
+/** @returns {{ thatch, thatchUnder, bamboo, plaster, wood, woodDark, ground, earth, stone, clay, sootClay, cloth, skin, leather, iron, bronze, ember }} MeshStandardMaterial bersama */
 export function getMaterials() {
   if (!materials) {
     materials = {};

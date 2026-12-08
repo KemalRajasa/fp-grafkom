@@ -18,7 +18,7 @@ function checkPositive(obj, prefix = '') {
 
 /** Interior: sepasang gendang beleq di penyangga, dengan pemantok. */
 function validateInterior(p) {
-  const { footprint: { side }, wall, interior: { gendang: g, penyangga: s, pemantok: m, gong, gantungan: t, pemantokGong: mg } } = p;
+  const { footprint: { side }, wall, interior: { gendang: g, penyangga: s, pemantok: m, gong, gantungan: t, pemantokGong: mg, reyong, petuk, baleReyong: b, tabuh } } = p;
   const innerHalf = side / 2 - wall.recess - wall.thickness;
   const maxDiameter = Math.max(g.diameter.mame, g.diameter.nine);
   const minDiameter = Math.min(g.diameter.mame, g.diameter.nine);
@@ -42,6 +42,17 @@ function validateInterior(p) {
   const beamTop = p.plinth.height + FLOOR_LIFT + t.clearance + Math.max(...gongs.map((x) => x.diameter)) + t.topGap + t.post;
   if (beamTop >= p.plinth.height + wall.height) fail('gantungan: lebih tinggi dari dinding');
   if (mg.headRadius <= mg.radius) fail('pemukul gong: kepala harus lebih besar dari gagang');
+
+  if (reyong.sizes.length !== 4) fail('reyong: harus empat (dua bale reyong berisi dua)');
+  if (reyong.sizes.some((x) => x.pencon >= x.diameter)) fail('reyong: pencon harus lebih kecil dari reyong');
+  if (petuk.pencon >= petuk.diameter) fail('petuk: pencon harus lebih kecil dari petuk');
+  // Sisi kiri petuk: ujung mame − gendangGap − bale 1 − between − bale 2 − petuk.gap − Ø petuk (rumus sama dengan interiorLayout).
+  const [r1, r2, r3, r4] = reyong.sizes.map((x) => x.diameter);
+  const baleLen = (a, c) => a + c + 3 * b.gap;
+  const mameEnd = -(g.length + g.gap / 2);
+  const petukLeft = mameEnd - b.gendangGap - baleLen(r1, r2) - b.between - baleLen(r3, r4) - petuk.gap - petuk.diameter;
+  if (petukLeft < -innerHalf) fail('petuk: melewati dinding kiri');
+  if (tabuh.wrapRadius <= tabuh.radius) fail('tabuh: lilitan harus lebih besar dari gagang');
 }
 
 export function validateParams(p) {

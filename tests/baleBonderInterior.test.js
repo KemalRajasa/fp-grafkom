@@ -27,6 +27,13 @@ test('nilai acuan (params default)', () => {
   expect(L.gongs[0].ropes[0].position[0]).toBeCloseTo(1.71, 6);
   expect(L.gongs[0].ropes[0].length).toBeCloseTo(0.15274, 4);
   near(L.pemantokGong[0].stick.position, [1.86, 1.005, -2.98]); near(L.pemantokGong[1].head, [2.875, 1.005, -2.98]);
+  near(L.baleReyong[0].position, [-1.62, 1.09, -3.245]); near(L.baleReyong[0].size, [0.6, 0.25, 0.27]);
+  near(L.baleReyong[1].position, [-2.3075, 1.09, -3.245]); near(L.baleReyong[1].size, [0.575, 0.25, 0.27]);
+  expect(L.reyongs.map((r) => r.base[0])).toEqual([-1.485, -1.76, -2.175, -2.4375].map((v) => expect.closeTo(v, 6)));
+  L.reyongs.forEach((r) => { expect(r.base[1]).toBeCloseTo(1.215, 6); expect(r.base[2]).toBeCloseTo(-3.245, 6); });
+  expect(L.reyongs[0].radius).toBeCloseTo(0.115, 6); expect(L.reyongs[2].depth).toBeCloseTo(0.097, 6);
+  near(L.petuk.base, [-2.935, 0.965, -3.245]); expect(L.petuk.radius).toBeCloseTo(0.14, 6);
+  near(L.tabuh[0].stick.position, [-1.62, 0.985, -2.955]); near(L.tabuh[2].wrap.position, [-2.815, 0.985, -2.955]);
 });
 
 describe.each([
@@ -39,6 +46,11 @@ describe.each([
   ['gong beleq 0,8 dan clearance 0,25', (() => {
     const p = structuredClone(defaultParams);
     p.interior.gong.beleq.diameter = 0.8; p.interior.gantungan.clearance = 0.25;
+    return p;
+  })()],
+  ['bale reyong tinggi 0,4 dan petuk 0,32', (() => {
+    const p = structuredClone(defaultParams);
+    p.interior.baleReyong.height = 0.4; p.interior.petuk.diameter = 0.32;
     return p;
   })()],
 ])('sifat tata letak: %s', (_, p) => {
@@ -86,5 +98,34 @@ describe.each([
         expect(r.position[1] + r.length / 2).toBeCloseTo(beamBottom, 6);
       });
     }
+  });
+  test('bale reyong: di kiri gendang mame, tidak bertumpuk, di dalam dinding', () => {
+    const ujungMame = L.drums[0].center[0] - length / 2;
+    const [a, b] = L.baleReyong;
+    const kanan = (x) => x.position[0] + x.size[0] / 2;
+    const kiri = (x) => x.position[0] - x.size[0] / 2;
+    expect(kanan(a)).toBeLessThan(ujungMame);
+    expect(kanan(b)).toBeLessThan(kiri(a));
+    for (const x of L.baleReyong) expect(x.position[2] - x.size[2] / 2).toBeGreaterThan(-L.innerHalf);
+  });
+  test('petuk di dalam dinding kiri dan tidak menabrak bale reyong', () => {
+    const { petuk } = L;
+    const kiriBale = L.baleReyong[1].position[0] - L.baleReyong[1].size[0] / 2;
+    expect(petuk.base[0] - petuk.radius).toBeGreaterThan(-L.innerHalf);
+    expect(petuk.base[0] + petuk.radius).toBeLessThan(kiriBale);
+    expect(petuk.base[2] - petuk.radius).toBeGreaterThan(-L.innerHalf);
+    expect(petuk.base[1]).toBeCloseTo(L.floorY, 6);
+  });
+  test('dasar reyong = atas kotaknya; reyong di dalam panjang kotak dan tidak bertumpuk', () => {
+    L.reyongs.forEach((r, i) => {
+      const bale = L.baleReyong[Math.floor(i / 2)];
+      expect(r.base[1]).toBeCloseTo(bale.position[1] + bale.size[1] / 2, 6);
+      expect(r.base[0] - r.radius).toBeGreaterThan(bale.position[0] - bale.size[0] / 2);
+      expect(r.base[0] + r.radius).toBeLessThan(bale.position[0] + bale.size[0] / 2);
+    });
+    [[0, 1], [2, 3]].forEach(([i, j]) => {
+      const a = L.reyongs[i], b = L.reyongs[j];
+      expect(a.base[0] - a.radius).toBeGreaterThan(b.base[0] + b.radius);
+    });
   });
 });

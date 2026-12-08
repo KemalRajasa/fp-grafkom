@@ -80,12 +80,13 @@ describe('getPartInfo', () => {
   test('konten.md asli tidak memunculkan peringatan saat bangunan dibuat', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     expect(getPartInfo('Bale Bonder', 'jurai').id).toBe('jurai');
-    for (const id of ['pondasi', 'tiang', 'dinding', 'atap', 'atap-atas', 'jurai', 'gendang-mame', 'gendang-nine', 'penyangga-gendang', 'pemantok', 'gantungan-gong', 'gong-beleq', 'kempur', 'pemantok-gong']) {
+    for (const id of ['pondasi', 'tiang', 'dinding', 'atap', 'atap-atas', 'jurai', 'gendang-mame', 'gendang-nine', 'penyangga-gendang', 'pemantok', 'gantungan-gong', 'gong-beleq', 'kempur', 'pemantok-gong', 'reyong', 'bale-reyong', 'petuk', 'tabuh-reyong']) {
       getPartInfo('Bale Bonder', id);
     }
     expect(getPartInfo('Bale Bonder', 'gendang-mame').namaSasak).toBe('Gendang mame (lanang)');
     expect(getPartInfo('Bale Bonder', 'pemantok').namaSasak).toBe('Pemantok');
     expect(getPartInfo('Bale Bonder', 'gong-beleq').namaSasak).toBe('Gong beleq');
+    expect(getPartInfo('Bale Bonder', 'petuk').namaSasak).toBe('Petuk');
     expect(getPartInfo('Bale Lumbung', 'jelepeng').namaSasak).toBe('Jelepeng alang');
     expect(warn).not.toHaveBeenCalled();
     warn.mockRestore();

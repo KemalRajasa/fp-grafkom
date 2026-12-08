@@ -5,6 +5,7 @@ import { getPartInfo } from '../../content/konten.js';
 import { interiorLayout, FLOOR_LIFT } from './interiorLayout.js';
 import { buildGendang } from './gendangBeleq.js';
 import { buildGong } from './gong.js';
+import { buildPencon } from './pencon.js';
 
 const NAMA = 'Bale Bonder';
 const info = (id) => getPartInfo(NAMA, id);
@@ -62,9 +63,30 @@ function buildPemantokGong(L, p, mats) {
   return g;
 }
 
+function buildReyong(L, mats) {
+  const data = info('reyong');
+  const g = namedGroup('Reyong');
+  g.userData = { ...data };
+  L.reyongs.forEach((r, i) => g.add(buildPencon(r, mats.bronze, data, `Reyong${i + 1}`)));
+  return g;
+}
+
+function buildTabuh(L, mats) {
+  const data = info('tabuh-reyong');
+  const g = namedGroup('Tabuh');
+  g.userData = { ...data };
+  const sticks = createInstancedCylinders(L.tabuh.map((t) => t.stick), mats.wood, data);
+  sticks.name = 'GagangTabuh';
+  const wraps = createInstancedCylinders(L.tabuh.map((t) => t.wrap), mats.leather, data);
+  wraps.name = 'LilitanTabuh';
+  g.add(sticks, wraps);
+  return g;
+}
+
 /**
  * Lantai, penyangga, sepasang gendang beleq (mame dan nine), dua pemantok di lantai depannya,
- * gantungan dengan gong beleq dan kempur, serta dua pemukul gong.
+ * gantungan dengan gong beleq dan kempur, dua pemukul gong,
+ * dua bale reyong berisi masing-masing dua reyong, petuk di lantai, dan tiga tabuh.
  */
 export function buildInterior(p, mats) {
   const g = namedGroup('Interior');
@@ -82,5 +104,11 @@ export function buildInterior(p, mats) {
   g.add(frame);
   for (const gong of L.gongs) g.add(buildGong(gong, mats, info(gong.id)));
   g.add(buildPemantokGong(L, p, mats));
+  const bale = createInstancedBoxes(L.baleReyong, mats.wood, info('bale-reyong'));
+  bale.name = 'BaleReyong';
+  g.add(bale);
+  g.add(buildReyong(L, mats));
+  g.add(buildPencon(L.petuk, mats.bronze, info('petuk'), 'Petuk'));
+  g.add(buildTabuh(L, mats));
   return g;
 }
