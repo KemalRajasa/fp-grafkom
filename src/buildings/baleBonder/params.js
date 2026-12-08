@@ -42,5 +42,17 @@ export const defaultParams = {
     },
     gantungan: { gendangGap: 0.25, post: 0.08, gap: 0.1, clearance: 0.15, topGap: 0.12, wallGap: 0.1, footLength: 0.5, ropeOffset: 0.15, ropeRadius: 0.005 }, // (usul)
     pemantokGong: { length: 0.4, radius: 0.012, headRadius: 0.04, frontGap: 0.2 }, // (usul)
+    reyong: {
+      sizes: [ // Saputra 2019 Tabel 1, reyong 1–4: diameter, pencon (Ø), depth = tinggi
+        { diameter: 0.23, pencon: 0.045, depth: 0.095 },
+        { diameter: 0.22, pencon: 0.043, depth: 0.094 },
+        { diameter: 0.21, pencon: 0.043, depth: 0.097 },
+        { diameter: 0.215, pencon: 0.043, depth: 0.092 },
+      ],
+      penconHeight: 0.03, // (usul)
+    },
+    petuk: { diameter: 0.28, pencon: 0.055, depth: 0.115, penconHeight: 0.035, gap: 0.2 }, // diameter Tabel 1; sisanya (usul), sebanding reyong 1; gap = bale reyong ke petuk
+    baleReyong: { gap: 0.05, margin: 0.02, height: 0.25, between: 0.1, gendangGap: 0.25, wallGap: 0.1 }, // (usul); gap = antar reyong dan ke ujung kotak, margin = tiap sisi lebar
+    tabuh: { length: 0.3, radius: 0.01, wrapRadius: 0.02, wrapLength: 0.06, frontGap: 0.15 }, // (usul)
   },
 };

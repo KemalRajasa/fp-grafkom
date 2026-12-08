@@ -41,8 +41,18 @@ test.each([
   ['interior.gantungan.clearance', 1.0, /gantungan/], // balok atas lewat atas dinding (2,885 >= 2,82)
   ['interior.gong.beleq.pencon', 0.8, /gong/], // pencon lebih besar dari gong
   ['interior.pemantokGong.headRadius', 0.01, /pemukul gong/], // kepala harus lebih besar dari gagang
+  ['interior.baleReyong.gendangGap', 1.0, /petuk/], // petuk lewat dinding kiri (−3,825 < −3,48)
+  ['interior.petuk.pencon', 0.3, /petuk/], // pencon lebih besar dari petuk
+  ['interior.reyong.sizes.0.pencon', 0.3, /reyong/], // pencon lebih besar dari reyong
+  ['interior.tabuh.wrapRadius', 0.005, /tabuh/], // lilitan harus lebih besar dari gagang
 ])('%s = %s ditolak', (path, value, msg) => {
   expect(() => validateParams(withPatch(path, value))).toThrow(msg);
+});
+
+test('reyong harus empat', () => {
+  const p = structuredClone(defaultParams);
+  p.interior.reyong.sizes.pop();
+  expect(() => validateParams(p)).toThrow(/reyong/);
 });
 
 test('pesan diawali nama bangunan', () => {

@@ -55,6 +55,10 @@
 | kempur | Kempur | Kempur | [TODO: isi dari sumber] |
 | gantungan-gong | Gantungan gong | [TODO: isi dari sumber] | Tempat menggantung gong beleq dan kempur untuk dipajang (usul, bukan dari sumber) |
 | pemantok-gong | Pemukul gong | Pemantok | Pemukul kayu yang dililit bahan lentur seperti karet berlapis kain, untuk memukul temol gong |
+| reyong | Reyong | Reyong | Penguat unsur melodis ansambel gendang beleq, dimainkan saling imbal. Lingkaran bertemol (pencon) sebagai sumber bunyi, badannya sebagai resonator. Dari perunggu; satu pemain membawa dua reyong bernada beda |
+| bale-reyong | Wadah reyong | Bale reyong | Wadah kayu berbentuk tabung persegi untuk membawa dua reyong saat dimainkan; reyong diikat tali tasi lewat lubang di bawahnya |
+| petuk | Petuk | Petuk | Penjaga tempo; pemainnya hanya satu dan sering bergerak memberi aba-aba. Bentuknya seperti reyong tetapi lebih besar dan bunyinya lebih rendah. Dipegang satu tangan tanpa wadah, tangan lain memegang tabuh |
+| tabuh-reyong | Tabuh | [TODO: isi dari sumber] | Pemukul reyong dan petuk: kayu yang ujungnya dililit tali, lentur tetapi cukup keras |
 
 
 ## Bale Lumbung

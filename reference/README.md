@@ -193,7 +193,7 @@ eksterior tidak diubah.
 > ulang lewat `params.js` (`interior`). Perabot di luar daftar ini jangan dibuat tanpa menambahkannya ke sini dulu.
 > Tanpa gambar dari jurnal (hak cipta/lisensi); buka sumber di halaman yang disebut.
 
-Isi: sepasang gendang beleq (mame dan nine) berbaring di penyangga kayu menempel dinding belakang, dua pemantok di lantai depannya; di kanan gendang nine, gantungan kayu berisi gong beleq dan kempur yang tergantung tegak menghadap pintu, dengan dua pemukul gong di lantai depannya.
+Isi: sepasang gendang beleq (mame dan nine) berbaring di penyangga kayu menempel dinding belakang, dua pemantok di lantai depannya; di kanan gendang nine, gantungan kayu berisi gong beleq dan kempur yang tergantung tegak menghadap pintu, dengan dua pemukul gong di lantai depannya. Di kiri gendang mame: dua bale reyong (kotak kayu) berisi masing-masing dua reyong, petuk di lantai di kirinya, dan tiga tabuh di depan.
 
 | Bagian | Ukuran di model | Sumber |
 |---|---|---|
@@ -209,6 +209,12 @@ Isi: sepasang gendang beleq (mame dan nine) berbaring di penyangga kayu menempel
 | Pencon (tinggi tonjolan) | 0,05 m | (usul) |
 | Gantungan (tiang, balok, kaki) | tiang/balok 0,08 m; jarak gendang nine ke tiang 0,25 m; jarak antar gong 0,10 m; tali 0,15 m dari pusat gong; kaki 0,5 m | (usul) |
 | Pemukul gong (2) | gagang 0,4 m, jari-jari 0,012; kepala jari-jari 0,04; 0,2 m di depan gong, di lantai | (usul) |
+| Reyong (4) | Ø 0,23 / 0,22 / 0,21 / 0,215 m; pencon Ø 0,045 / 0,043 / 0,043 / 0,043 m; tinggi 0,095 / 0,094 / 0,097 / 0,092 m | Saputra 2019, Tabel 1 |
+| Pencon reyong (tinggi tonjolan) | 0,03 m | (usul) |
+| Petuk | Ø 0,28 m | Saputra 2019, Tabel 1 |
+| Pencon dan tinggi petuk | pencon Ø 0,055 m; tinggi 0,115 m; pencon 0,035 m; jarak bale reyong ke petuk 0,2 m | (usul), sebanding reyong 1 |
+| Bale reyong (2) | tinggi 0,25 m; gap 0,05 m; margin 0,02 m tiap sisi; jarak antar bale 0,1 m; dari gendang mame 0,25 m; dari dinding belakang 0,1 m | (usul) |
+| Tabuh (3) | gagang 0,3 m, jari-jari 0,01; lilitan jari-jari 0,02, panjang 0,06 m; 0,15 m di depan kotak/petuk | (usul) |
 
 Bagian gendang (Saputra 2019, hlm. 61–62): **bantang** (badan tabung, kayu randu), **rampeng** (kulit kambing di kedua
 sisi, lingkar rotan berlapis kulit), **jangat** (tali kulit membujur), **wangkis** (tali kulit melingkari rampeng).
@@ -222,6 +228,9 @@ Mame bunyi tinggi "dag", nine rendah "dug", dimainkan saling imbal.
 4. **Kolom "luas dalam 44 cm"** di Tabel 1 Saputra 2019 belum jelas maknanya. → Tidak dipakai di model.
 5. **Cara memajang gong** tidak ditemukan sumbernya. → Gantungan kayu adalah **(usul)**. Wikipedia menyebut gong dibawa tiga orang saat arak-arakan (https://en.wikipedia.org/wiki/Gendang_beleq).
 6. **Fungsi kempur** tidak diuraikan di Saputra 2019. → TODO.
+7. **Kolom petuq "20,5 cm"** di posisi kolom pencon tidak masuk akal untuk Ø 28 cm. → Petuk dibuat sebagai reyong yang diperbesar; pencon dan tinggi (usul).
+8. **Nama:** dipakai "Petuk" (ejaan umum; *petuq* = ejaan Sasak). Saputra 2019 menulis "oncer atau petuq"; ada sumber lain yang memisahkan oncer dan petuk (https://indonesian-traditional-art.blogspot.com/2010/08/gendang-beleq.html).
+9. **Jumlah reyong:** hanya 4 dari 9 reyong Sanggar Mertaq Mi yang dibuat, karena sajian "biasanya" memakai dua pemain × dua reyong.
 
 ### Sumber
 - Saputra, G. A. M. (2019). Kajian Instrumentasi dan Organologi Gendang Beleq Sanggar Mertaq Mi Lombok Tengah.

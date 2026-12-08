@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { namedGroup } from '../../shared/parts.js';
 import { createVessel } from '../../shared/vessel.js';
+import { penconProfile } from './pencon.js';
 import { createInstancedCylinders } from '../../shared/post.js';
 
 /**
@@ -10,12 +11,9 @@ import { createInstancedCylinders } from '../../shared/post.js';
  */
 export function buildGong(gong, mats, userData) {
   const group = namedGroup(gong.name);
-  const { radius: R, depth, penconRadius: pr, penconHeight: ph } = gong;
   group.position.set(...gong.back);
 
-  // Profil [r, y] sepanjang sumbu gong: bibir, muka datar, lalu pencon membulat di tengah.
-  const profile = [[R, 0], [R, depth], [pr, depth], [0.8 * pr, depth + 0.7 * ph], [0, depth + ph]];
-  const body = createVessel(profile, mats.iron, userData);
+  const body = createVessel(penconProfile(gong), mats.iron, userData);
   body.name = 'Badan';
   body.rotation.x = Math.PI / 2; // sumbu +Y → +Z (menghadap pintu)
   group.add(body);
