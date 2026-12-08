@@ -35,5 +35,12 @@ export const defaultParams = {
       ballRadius: 0.025, // (usul)
       frontGap: 0.15, // (usul) muka depan cincin ke sumbu pemantok
     },
+    gong: {
+      beleq: { diameter: 0.72, depth: 0.14, pencon: 0.15 }, // Saputra 2019 Tabel 1
+      kempur: { diameter: 0.71, depth: 0.15, pencon: 0.14 }, // Saputra 2019 Tabel 1
+      penconHeight: 0.05, // (usul)
+    },
+    gantungan: { gendangGap: 0.25, post: 0.08, gap: 0.1, clearance: 0.15, topGap: 0.12, wallGap: 0.1, footLength: 0.5, ropeOffset: 0.15, ropeRadius: 0.005 }, // (usul)
+    pemantokGong: { length: 0.4, radius: 0.012, headRadius: 0.04, frontGap: 0.2 }, // (usul)
   },
 };

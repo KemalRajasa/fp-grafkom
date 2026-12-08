@@ -4,6 +4,7 @@ import { createInstancedBoxes, createInstancedCylinders } from '../../shared/pos
 import { getPartInfo } from '../../content/konten.js';
 import { interiorLayout, FLOOR_LIFT } from './interiorLayout.js';
 import { buildGendang } from './gendangBeleq.js';
+import { buildGong } from './gong.js';
 
 const NAMA = 'Bale Bonder';
 const info = (id) => getPartInfo(NAMA, id);
@@ -41,7 +42,30 @@ function buildPemantok(L, p, mats) {
   return g;
 }
 
-/** Lantai, penyangga, sepasang gendang beleq (mame dan nine), dan dua pemantok di lantai depannya. */
+function buildPemantokGong(L, p, mats) {
+  const data = info('pemantok-gong');
+  const g = namedGroup('PemantokGong');
+  g.userData = { ...data };
+  const sticks = createInstancedCylinders(L.pemantokGong.map((m) => m.stick), mats.wood, data);
+  sticks.name = 'GagangPemantokGong';
+  const geometry = new THREE.SphereGeometry(p.interior.pemantokGong.headRadius, 16, 12);
+  const heads = new THREE.InstancedMesh(geometry, mats.cloth, L.pemantokGong.length);
+  const m = new THREE.Matrix4();
+  L.pemantokGong.forEach((it, i) => heads.setMatrixAt(i, m.makeTranslation(...it.head)));
+  heads.instanceMatrix.needsUpdate = true;
+  heads.computeBoundingBox();
+  heads.computeBoundingSphere();
+  heads.castShadow = heads.receiveShadow = true;
+  heads.name = 'KepalaPemantokGong';
+  heads.userData = { ...data };
+  g.add(sticks, heads);
+  return g;
+}
+
+/**
+ * Lantai, penyangga, sepasang gendang beleq (mame dan nine), dua pemantok di lantai depannya,
+ * gantungan dengan gong beleq dan kempur, serta dua pemukul gong.
+ */
 export function buildInterior(p, mats) {
   const g = namedGroup('Interior');
   const L = interiorLayout(p);
@@ -52,5 +76,11 @@ export function buildInterior(p, mats) {
   g.add(saddles);
   for (const drum of L.drums) g.add(buildGendang(drum, p.interior.gendang, mats, info(drum.id)));
   g.add(buildPemantok(L, p, mats));
+  const G = L.gantungan;
+  const frame = createInstancedBoxes([...G.posts, G.beam, ...G.feet], mats.wood, info('gantungan-gong'));
+  frame.name = 'GantunganGong';
+  g.add(frame);
+  for (const gong of L.gongs) g.add(buildGong(gong, mats, info(gong.id)));
+  g.add(buildPemantokGong(L, p, mats));
   return g;
 }

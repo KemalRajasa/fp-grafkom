@@ -98,3 +98,20 @@ test('createVessel: benda putar dari dasar y = 0 ke bibir', () => {
   expect(b.max.y).toBeCloseTo(0.3, 2);
   expect(b.max.x).toBeCloseTo(0.2, 2);
 });
+
+test('createVessel: normal di garis sambungan menyatu (tanpa garis gelap)', () => {
+  const profile = [[0.36, 0], [0.36, 0.14], [0.075, 0.14], [0.06, 0.175], [0, 0.19]]; // profil gong beleq
+  const geo = createVessel(profile, getMaterials().iron).geometry;
+  const pos = geo.attributes.position;
+  const nrm = geo.attributes.normal;
+  const n = profile.length;
+  const last = pos.count / n - 1; // kolom terakhir = kolom pertama (sudut 2π)
+  for (let j = 0; j < n; j++) {
+    const a = j;
+    const b = last * n + j;
+    for (const k of ['getX', 'getY', 'getZ']) {
+      expect(pos[k](b)).toBeCloseTo(pos[k](a), 6);
+      expect(nrm[k](b)).toBeCloseTo(nrm[k](a), 6);
+    }
+  }
+});

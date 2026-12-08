@@ -51,6 +51,10 @@
 | gendang-nine | Gendang beleq perempuan | Gendang nine (wadon) | Gendang bersuara rendah ("dug") pasangan gendang mame; "beleq" berarti besar, nama ansambel diambil dari gendang ini |
 | penyangga-gendang | Penyangga gendang | [TODO: isi dari sumber] | Tempat memajang sepasang gendang beleq (usul, bukan dari sumber) |
 | pemantok | Pemukul gendang | Pemantok | Stik berujung bulat untuk memukul rampeng; tangan kiri menepuk kulit untuk bunyi "plak" |
+| gong-beleq | Gong besar | Gong beleq | Instrumen terpenting ansambel gendang beleq, penentu rasa gending di awal dan akhir. Dipukul pada temol (pencon); tubuhnya tabung pipih sebagai resonator. Terbuat dari besi agar lebih ringan dibawa saat arak-arakan; "beleq" berarti besar |
+| kempur | Kempur | Kempur | [TODO: isi dari sumber] |
+| gantungan-gong | Gantungan gong | [TODO: isi dari sumber] | Tempat menggantung gong beleq dan kempur untuk dipajang (usul, bukan dari sumber) |
+| pemantok-gong | Pemukul gong | Pemantok | Pemukul kayu yang dililit bahan lentur seperti karet berlapis kain, untuk memukul temol gong |
 
 
 ## Bale Lumbung
