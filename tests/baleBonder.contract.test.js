@@ -26,9 +26,9 @@ test('identitas dan lima group', () => {
   }
 });
 
-test('Interior: lantai, penyangga, sepasang gendang, pemantok', () => {
+test('Interior: lantai, penyangga, sepasang gendang, pemantok, gantungan gong, gong, kempur, pemukul gong', () => {
   const i = g.getObjectByName('Interior');
-  expect(i.children.map((c) => c.name)).toEqual(['Lantai', 'Penyangga', 'GendangMame', 'GendangNine', 'Pemantok']);
+  expect(i.children.map((c) => c.name)).toEqual(['Lantai', 'Penyangga', 'GendangMame', 'GendangNine', 'Pemantok', 'GantunganGong', 'GongBeleq', 'Kempur', 'PemantokGong']);
   const lantai = i.getObjectByName('Lantai');
   expect(lantai.userData.id).toBeUndefined();
   expect(box(lantai).min.y).toBeCloseTo(0.965, 3);
@@ -50,6 +50,25 @@ test('semua mesh gendang memakai id gendangnya; Jangat 12; tidak ada yang walkab
   g.traverse((o) => { if (o.isMesh) { expect(o.userData.walkable).toBeFalsy(); expect(o.userData.passable).toBeFalsy(); } });
 });
 
+test('semua mesh gong/kempur memakai id-nya; gong menghadap pintu (+Z) dan tidak tenggelam di dinding', () => {
+  for (const [name, id] of [['GongBeleq', 'gong-beleq'], ['Kempur', 'kempur']]) {
+    const ms = meshesIn(name);
+    expect(ms.length).toBeGreaterThan(0);
+    for (const m of ms) expect(m.userData.id).toBe(id);
+  }
+  for (const [name, id] of [['GantunganGong', 'gantungan-gong'], ['PemantokGong', 'pemantok-gong']]) {
+    const ms = meshesIn(name);
+    expect(ms.length).toBeGreaterThan(0);
+    for (const m of ms) expect(m.userData.id).toBe(id);
+  }
+  expect(g.getObjectByName('GantunganGong').count).toBe(5);
+  const b = box(g.getObjectByName('GongBeleq'));
+  expect(b.min.z).toBeCloseTo(-3.38, 3);
+  expect(b.max.z).toBeCloseTo(-3.38 + 0.14 + 0.05, 3);
+  expect(b.min.x).toBeCloseTo(1.5, 3);
+  expect(b.max.x).toBeCloseTo(2.22, 3);
+});
+
 test('id bagian tetap, tiap mesh punya 4 kunci', () => {
   const ids = new Set();
   g.traverse((o) => {
@@ -58,7 +77,7 @@ test('id bagian tetap, tiap mesh punya 4 kunci', () => {
       ids.add(o.userData.id);
     }
   });
-  expect([...ids].sort()).toEqual(['atap', 'atap-atas', 'dinding', 'gendang-mame', 'gendang-nine', 'jurai', 'pemantok', 'penyangga-gendang', 'pondasi', 'tiang']);
+  expect([...ids].sort()).toEqual(['atap', 'atap-atas', 'dinding', 'gantungan-gong', 'gendang-mame', 'gendang-nine', 'gong-beleq', 'jurai', 'kempur', 'pemantok', 'pemantok-gong', 'penyangga-gendang', 'pondasi', 'tiang']);
 });
 
 test('44 tiang; dua tiang tengah depan menjadi kusen', () => {
@@ -125,5 +144,5 @@ test('params tidak valid ditolak', () => {
 test('material dibagi', () => {
   const mats = new Set();
   g.traverse((o) => o.material && mats.add(o.material));
-  expect(mats.size).toBeLessThanOrEqual(8);
+  expect(mats.size).toBeLessThanOrEqual(10); // + iron (gong) dan cloth (kepala pemukul gong)
 });

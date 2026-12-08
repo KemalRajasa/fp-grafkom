@@ -36,6 +36,11 @@ test.each([
   ['interior.penyangga.depth', 0.5, /penyangga/], // lebih lebar dari diameter gendang terkecil
   ['interior.penyangga.wallGap', 3.0, /gendang/], // gendang lewat tengah ruangan
   ['interior.pemantok.ballRadius', 0.005, /pemantok/], // bulatan harus lebih besar dari gagang
+  ['interior.gantungan.gendangGap', 1.0, /gantungan/], // tiang kanan lewat dinding kanan (3,96 > 3,48)
+  ['interior.gantungan.ropeOffset', 0.4, /gantungan/], // tali di luar lingkar gong terkecil (0,355)
+  ['interior.gantungan.clearance', 1.0, /gantungan/], // balok atas lewat atas dinding (2,885 >= 2,82)
+  ['interior.gong.beleq.pencon', 0.8, /gong/], // pencon lebih besar dari gong
+  ['interior.pemantokGong.headRadius', 0.01, /pemukul gong/], // kepala harus lebih besar dari gagang
 ])('%s = %s ditolak', (path, value, msg) => {
   expect(() => validateParams(withPatch(path, value))).toThrow(msg);
 });

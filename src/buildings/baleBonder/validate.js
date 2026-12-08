@@ -1,5 +1,6 @@
 // Validasi params Bale Bonder (fungsi murni). Melempar Error berbahasa Indonesia; mengembalikan params bila valid.
 import { upperEaveHeight } from './layout.js';
+import { FLOOR_LIFT } from './interiorLayout.js';
 import { pyramidHeightAt } from '../../shared/roofMath.js';
 
 function fail(msg) {
@@ -17,7 +18,7 @@ function checkPositive(obj, prefix = '') {
 
 /** Interior: sepasang gendang beleq di penyangga, dengan pemantok. */
 function validateInterior(p) {
-  const { footprint: { side }, wall, interior: { gendang: g, penyangga: s, pemantok: m } } = p;
+  const { footprint: { side }, wall, interior: { gendang: g, penyangga: s, pemantok: m, gong, gantungan: t, pemantokGong: mg } } = p;
   const innerHalf = side / 2 - wall.recess - wall.thickness;
   const maxDiameter = Math.max(g.diameter.mame, g.diameter.nine);
   const minDiameter = Math.min(g.diameter.mame, g.diameter.nine);
@@ -30,6 +31,17 @@ function validateInterior(p) {
   }
   if (s.depth >= minDiameter) fail('penyangga: bantalan harus lebih sempit dari diameter gendang terkecil');
   if (m.ballRadius <= m.radius) fail('pemantok: bulatan harus lebih besar dari gagang');
+
+  const gongs = [gong.beleq, gong.kempur];
+  if (gongs.some((x) => x.pencon >= x.diameter)) fail('gong: pencon harus lebih kecil dari gong');
+  if (t.ropeOffset >= Math.min(...gongs.map((x) => x.diameter)) / 2) fail('gantungan: tali harus di dalam lingkar gong');
+  // Ujung kanan gendang nine (cincin termasuk dalam length), lalu tiang kiri, dua gong, tiang kanan.
+  const gendangEnd = g.length + g.gap / 2;
+  const postRightOuter = gendangEnd + t.gendangGap + 2 * t.post + 3 * t.gap + gongs.reduce((n, x) => n + x.diameter, 0);
+  if (postRightOuter > innerHalf) fail('gantungan: melewati dinding kanan');
+  const beamTop = p.plinth.height + FLOOR_LIFT + t.clearance + Math.max(...gongs.map((x) => x.diameter)) + t.topGap + t.post;
+  if (beamTop >= p.plinth.height + wall.height) fail('gantungan: lebih tinggi dari dinding');
+  if (mg.headRadius <= mg.radius) fail('pemukul gong: kepala harus lebih besar dari gagang');
 }
 
 export function validateParams(p) {

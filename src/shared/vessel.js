@@ -6,7 +6,6 @@ import * as THREE from 'three';
  */
 export function createVessel(profile, material, userData = {}) {
   const geo = new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), 24);
-  geo.computeVertexNormals();
   const mesh = new THREE.Mesh(geo, material);
   mesh.castShadow = true;
   mesh.receiveShadow = true;

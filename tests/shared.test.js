@@ -68,10 +68,11 @@ test('createInstancedBoxes', () => {
 test('getMaterials singleton dengan semua slot', () => {
   const m = getMaterials();
   expect(getMaterials()).toBe(m);
-  expect(Object.keys(m).sort()).toEqual(['bamboo', 'clay', 'cloth', 'earth', 'ember', 'ground', 'leather', 'plaster', 'skin', 'sootClay', 'stone', 'thatch', 'thatchUnder', 'wood', 'woodDark']);
+  expect(Object.keys(m).sort()).toEqual(['bamboo', 'clay', 'cloth', 'earth', 'ember', 'ground', 'iron', 'leather', 'plaster', 'skin', 'sootClay', 'stone', 'thatch', 'thatchUnder', 'wood', 'woodDark']);
   // benda putar terbuka (periuk, tempayan) harus terlihat dari dalam
   expect(m.clay.side).toBe(THREE.DoubleSide);
   expect(m.sootClay.side).toBe(THREE.DoubleSide);
+  expect(m.iron.side).toBe(THREE.DoubleSide);
   expect(m.wood.side).toBe(THREE.FrontSide);
   expect(m.cloth.side).toBe(THREE.FrontSide);
   expect(m.ember.emissive.getHex()).toBe(0xff5a14); // bara menyala sendiri, terlihat siang hari

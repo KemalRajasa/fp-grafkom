@@ -193,7 +193,7 @@ eksterior tidak diubah.
 > ulang lewat `params.js` (`interior`). Perabot di luar daftar ini jangan dibuat tanpa menambahkannya ke sini dulu.
 > Tanpa gambar dari jurnal (hak cipta/lisensi); buka sumber di halaman yang disebut.
 
-Isi: sepasang gendang beleq (mame dan nine) berbaring di penyangga kayu menempel dinding belakang, dua pemantok di lantai depannya.
+Isi: sepasang gendang beleq (mame dan nine) berbaring di penyangga kayu menempel dinding belakang, dua pemantok di lantai depannya; di kanan gendang nine, gantungan kayu berisi gong beleq dan kempur yang tergantung tegak menghadap pintu, dengan dua pemukul gong di lantai depannya.
 
 | Bagian | Ukuran di model | Sumber |
 |---|---|---|
@@ -204,6 +204,11 @@ Isi: sepasang gendang beleq (mame dan nine) berbaring di penyangga kayu menempel
 | Tali jangat | 12 tali, jari-jari 0,006 m | (usul) jumlah ±12 |
 | Penyangga (4 bantalan kayu) | lantai ke sisi bawah cincin 0,12; dinding belakang ke cincin 0,10; ujung gendang ke pusat bantalan 0,15; lebar 0,08 × dalam 0,36 | (usul) |
 | Pemantok (2) | gagang 0,35 m, jari-jari 0,01; bola jari-jari 0,025; 0,15 m di depan cincin, di lantai | (usul) |
+| Gong beleq | Ø 0,72 m, tinggi (kedalaman bibir) 0,14 m, pencon Ø 0,15 m | Saputra 2019, Tabel 1 |
+| Kempur | Ø 0,71 m, tinggi 0,15 m, pencon Ø 0,14 m | Saputra 2019, Tabel 1 |
+| Pencon (tinggi tonjolan) | 0,05 m | (usul) |
+| Gantungan (tiang, balok, kaki) | tiang/balok 0,08 m; jarak gendang nine ke tiang 0,25 m; jarak antar gong 0,10 m; tali 0,15 m dari pusat gong; kaki 0,5 m | (usul) |
+| Pemukul gong (2) | gagang 0,4 m, jari-jari 0,012; kepala jari-jari 0,04; 0,2 m di depan gong, di lantai | (usul) |
 
 Bagian gendang (Saputra 2019, hlm. 61–62): **bantang** (badan tabung, kayu randu), **rampeng** (kulit kambing di kedua
 sisi, lingkar rotan berlapis kulit), **jangat** (tali kulit membujur), **wangkis** (tali kulit melingkari rampeng).
@@ -214,6 +219,9 @@ Mame bunyi tinggi "dag", nine rendah "dug", dimainkan saling imbal.
 2. **Pembanding Indonesia Kaya:** Ø 50 cm, panjang 1,5 m (https://indonesiakaya.com/pustaka-indonesia/gendang-beleq-alat-musik-kebanggaan-suku-sasak/).
    Ukuran berbeda tiap kelompok (Saputra 2019). → Ikut Saputra 2019 (satu sumber terukur).
 3. **Cara penyimpanan gendang** tidak ditemukan sumbernya. → Penyangga kayu dan letaknya adalah **(usul)**.
+4. **Kolom "luas dalam 44 cm"** di Tabel 1 Saputra 2019 belum jelas maknanya. → Tidak dipakai di model.
+5. **Cara memajang gong** tidak ditemukan sumbernya. → Gantungan kayu adalah **(usul)**. Wikipedia menyebut gong dibawa tiga orang saat arak-arakan (https://en.wikipedia.org/wiki/Gendang_beleq).
+6. **Fungsi kempur** tidak diuraikan di Saputra 2019. → TODO.
 
 ### Sumber
 - Saputra, G. A. M. (2019). Kajian Instrumentasi dan Organologi Gendang Beleq Sanggar Mertaq Mi Lombok Tengah.
