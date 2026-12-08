@@ -52,13 +52,16 @@
 | penyangga-gendang | Penyangga gendang | [TODO: isi dari sumber] | Tempat memajang sepasang gendang beleq (usul, bukan dari sumber) |
 | pemantok | Pemukul gendang | Pemantok | Stik berujung bulat untuk memukul rampeng; tangan kiri menepuk kulit untuk bunyi "plak" |
 | gong-beleq | Gong besar | Gong beleq | Instrumen terpenting ansambel gendang beleq, penentu rasa gending di awal dan akhir. Dipukul pada temol (pencon); tubuhnya tabung pipih sebagai resonator. Terbuat dari besi agar lebih ringan dibawa saat arak-arakan; "beleq" berarti besar |
-| kempur | Kempur | Kempur | [TODO: isi dari sumber] |
+| kempur | Kempur | Kempur | Bersama gong beleq, memantapkan gending. Tanpa bunyi kempur dan gong, frasa tanya-jawab dalam alur melodi terasa kurang hidup. Dari besi, sedikit berbeda ukuran dengan gong |
 | gantungan-gong | Gantungan gong | [TODO: isi dari sumber] | Tempat menggantung gong beleq dan kempur untuk dipajang (usul, bukan dari sumber) |
 | pemantok-gong | Pemukul gong | Pemantok | Pemukul kayu yang dililit bahan lentur seperti karet berlapis kain, untuk memukul temol gong |
 | reyong | Reyong | Reyong | Penguat unsur melodis ansambel gendang beleq, dimainkan saling imbal. Lingkaran bertemol (pencon) sebagai sumber bunyi, badannya sebagai resonator. Dari perunggu; satu pemain membawa dua reyong bernada beda |
 | bale-reyong | Wadah reyong | Bale reyong | Wadah kayu berbentuk tabung persegi untuk membawa dua reyong saat dimainkan; reyong diikat tali tasi lewat lubang di bawahnya |
 | petuk | Petuk | Petuk | Penjaga tempo; pemainnya hanya satu dan sering bergerak memberi aba-aba. Bentuknya seperti reyong tetapi lebih besar dan bunyinya lebih rendah. Dipegang satu tangan tanpa wadah, tangan lain memegang tabuh |
 | tabuh-reyong | Tabuh | [TODO: isi dari sumber] | Pemukul reyong dan petuk: kayu yang ujungnya dililit tali, lentur tetapi cukup keras |
+| kenceng | Kenceng | Kenceng | Lempeng logam berpasangan menyerupai ceng-ceng yang dimainkan dengan ditepuk. Pemegang ritme paling dominan selain gendang dan penghias pola ritmik, dengan pukulan polos sampai sangsih (imbal). Semakin banyak kenceng, suara semakin ramai |
+| rincik | Rincik | Rincik | Bentuknya sama dengan kenceng tetapi lebih kecil dan bunyinya lebih tinggi. Pengisi tempo petuk dan pengisi celah gending saat kenceng tidak dimainkan |
+| meja-kenceng | Meja | [TODO: isi dari sumber] | Tempat memajang kenceng dan rincik (usul, bukan dari sumber) |
 
 
 ## Bale Lumbung

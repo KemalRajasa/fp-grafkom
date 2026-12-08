@@ -54,5 +54,8 @@ export const defaultParams = {
     petuk: { diameter: 0.28, pencon: 0.055, depth: 0.115, penconHeight: 0.035, gap: 0.2 }, // diameter Tabel 1; sisanya (usul), sebanding reyong 1; gap = bale reyong ke petuk
     baleReyong: { gap: 0.05, margin: 0.02, height: 0.25, between: 0.1, gendangGap: 0.25, wallGap: 0.1 }, // (usul); gap = antar reyong dan ke ujung kotak, margin = tiap sisi lebar
     tabuh: { length: 0.3, radius: 0.01, wrapRadius: 0.02, wrapLength: 0.06, frontGap: 0.15 }, // (usul)
+    kenceng: { diameter: 0.27, boss: 0.14, rise: 0.015, bossHeight: 0.03, pairs: 2 }, // diameter Tabel 1; boss = tafsiran "luas dalam" (usul); sisanya (usul)
+    rincik: { diameter: 0.115, boss: 0.05, rise: 0.006, bossHeight: 0.015, pairs: 1 }, // diameter Tabel 1; sisanya (usul)
+    meja: { height: 0.35, top: 0.03, leg: 0.04, gap: 0.04, wallGap: 0.05, backGap: 0.15 }, // (usul); gap = antar lempeng dan ke tepi meja
   },
 };

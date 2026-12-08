@@ -31,7 +31,7 @@ test('collectBuildingParts memakai tabel konten.md jika ada, dan membaca mesh ji
   expect(taniParts.some((p) => p.id === 'selau' && p.namaSasak === 'Selau')).toBe(true);
 
   const bonder = buildBaleBonder();
-  const bonderIds = ['atap', 'atap-atas', 'bale-reyong', 'dinding', 'gantungan-gong', 'gendang-mame', 'gendang-nine', 'gong-beleq', 'jurai', 'kempur', 'pemantok', 'pemantok-gong', 'penyangga-gendang', 'petuk', 'pondasi', 'reyong', 'tabuh-reyong', 'tiang'];
+  const bonderIds = ['atap', 'atap-atas', 'bale-reyong', 'dinding', 'gantungan-gong', 'gendang-mame', 'gendang-nine', 'gong-beleq', 'jurai', 'kempur', 'kenceng', 'meja-kenceng', 'pemantok', 'pemantok-gong', 'penyangga-gendang', 'petuk', 'pondasi', 'reyong', 'rincik', 'tabuh-reyong', 'tiang'];
   const bonderParts = collectBuildingParts(bonder, getBuildingInfo('Bale Bonder'));
   expect(bonderParts.map((p) => p.id).sort()).toEqual(bonderIds);
   expect(bonderParts.find((p) => p.id === 'gendang-mame').namaSasak).toBe('Gendang mame (lanang)');

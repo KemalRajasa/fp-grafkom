@@ -45,6 +45,11 @@ test.each([
   ['interior.petuk.pencon', 0.3, /petuk/], // pencon lebih besar dari petuk
   ['interior.reyong.sizes.0.pencon', 0.3, /reyong/], // pencon lebih besar dari reyong
   ['interior.tabuh.wrapRadius', 0.005, /tabuh/], // lilitan harus lebih besar dari gagang
+  ['interior.kenceng.boss', 0.3, /kenceng/], // tonjolan lebih besar dari lempeng
+  ['interior.rincik.boss', 0.2, /rincik/],
+  ['interior.kenceng.pairs', 1.5, /kenceng/], // jumlah pasang harus bilangan bulat
+  ['interior.kenceng.pairs', 20, /meja/], // meja lewat dinding depan
+  ['interior.meja.top', 0.4, /meja/], // daun meja lebih tebal dari tinggi meja
 ])('%s = %s ditolak', (path, value, msg) => {
   expect(() => validateParams(withPatch(path, value))).toThrow(msg);
 });
