@@ -12,10 +12,12 @@ export const FLOOR_LIFT = 0.005; // Bukan ukuran desain.
  *   baleReyong: Box[2],  // [bale 1 (dekat gendang; reyong 1–2), bale 2 (reyong 3–4)]
  *   reyongs: Array<{ base: number[], radius, depth, penconRadius, penconHeight }>,  // 4, urut reyong 1..4; base = pusat bibir bawah, sumbu +Y
  *   petuk: { base: number[], radius, depth, penconRadius, penconHeight },
- *   tabuh: Array<{ stick: Cyl, wrap: Cyl }> }}  // [bale 1, bale 2, petuk]
+ *   tabuh: Array<{ stick: Cyl, wrap: Cyl }>,  // [bale 1, bale 2, petuk]
+ *   meja: { top: Box, legs: Box[4] },  // meja kenceng di dinding kiri, depan petuk
+ *   cymbals: Array<{ id: 'kenceng'|'rincik', base: number[], radius, bossRadius, rise, bossHeight }> }}  // base = pusat bibir lempeng di atas daun meja, tonjolan +Y; per baris belakang→depan (kenceng lalu rincik), kiri (−X) lalu kanan
  */
 export function interiorLayout(p) {
-  const { footprint, plinth, wall, interior: { gendang: g, penyangga: s, pemantok: m, gong, gantungan: t, pemantokGong: mg, reyong, petuk: pk, baleReyong: b, tabuh: tb } } = p;
+  const { footprint, plinth, wall, interior: { gendang: g, penyangga: s, pemantok: m, gong, gantungan: t, pemantokGong: mg, reyong, petuk: pk, baleReyong: b, tabuh: tb, kenceng, rincik, meja: mj } } = p;
   const floorY = plinth.height + FLOOR_LIFT;
   const innerHalf = footprint.side / 2 - wall.recess - wall.thickness;
   const defs = [
@@ -129,5 +131,38 @@ export function interiorLayout(p) {
     wrap: { position: [cx + tb.length / 2 - tb.wrapLength / 2, tabuhY, tabuhZ], radius: tb.wrapRadius, length: tb.wrapLength, direction: [1, 0, 0] },
   }));
 
-  return { floorY, innerHalf, drums, saddles, pemantok, gantungan, gongs, pemantokGong, baleReyong, reyongs, petuk: petukLayout, tabuh };
+  // Meja kenceng di dinding kiri, di depan petuk dan tabuhnya.
+  const rows = [
+    ...Array.from({ length: kenceng.pairs }, () => ({ id: 'kenceng', ...kenceng })),
+    ...Array.from({ length: rincik.pairs }, () => ({ id: 'rincik', ...rincik })),
+  ];
+  const mejaW = 2 * Math.max(kenceng.diameter, rincik.diameter) + 3 * mj.gap;
+  const mejaL = rows.reduce((n, r) => n + r.diameter, 0) + (rows.length + 1) * mj.gap;
+  const mejaLeft = -innerHalf + mj.wallGap;
+  const mejaX = mejaLeft + mejaW / 2;
+  const petukFront = petukLayout.base[2] + petukLayout.radius;
+  const tabuhFront = tabuh[2].stick.position[2] + tb.wrapRadius;
+  const mejaBack = Math.max(petukFront, tabuhFront) + mj.backGap;
+  const mejaTopY = floorY + mj.height;
+  const meja = {
+    top: { position: [mejaX, mejaTopY - mj.top / 2, mejaBack + mejaL / 2], size: [mejaW, mj.top, mejaL] },
+    legs: [-1, 1].flatMap((sx) => [-1, 1].map((sz) => ({
+      position: [mejaX + sx * (mejaW / 2 - mj.leg / 2), floorY + (mj.height - mj.top) / 2, mejaBack + mejaL / 2 + sz * (mejaL / 2 - mj.leg / 2)],
+      size: [mj.leg, mj.height - mj.top, mj.leg],
+    }))),
+  };
+  const cymbals = [];
+  let rowZ = mejaBack + mj.gap;
+  for (const r of rows) {
+    const cz = rowZ + r.diameter / 2;
+    for (const sx of [-1, 1]) {
+      cymbals.push({
+        id: r.id, base: [mejaX + sx * (r.diameter / 2 + mj.gap / 2), mejaTopY, cz],
+        radius: r.diameter / 2, bossRadius: r.boss / 2, rise: r.rise, bossHeight: r.bossHeight,
+      });
+    }
+    rowZ += r.diameter + mj.gap;
+  }
+
+  return { floorY, innerHalf, drums, saddles, pemantok, gantungan, gongs, pemantokGong, baleReyong, reyongs, petuk: petukLayout, tabuh, meja, cymbals };
 }

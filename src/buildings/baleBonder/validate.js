@@ -1,6 +1,6 @@
 // Validasi params Bale Bonder (fungsi murni). Melempar Error berbahasa Indonesia; mengembalikan params bila valid.
 import { upperEaveHeight } from './layout.js';
-import { FLOOR_LIFT } from './interiorLayout.js';
+import { FLOOR_LIFT, interiorLayout } from './interiorLayout.js';
 import { pyramidHeightAt } from '../../shared/roofMath.js';
 
 function fail(msg) {
@@ -18,7 +18,7 @@ function checkPositive(obj, prefix = '') {
 
 /** Interior: sepasang gendang beleq di penyangga, dengan pemantok. */
 function validateInterior(p) {
-  const { footprint: { side }, wall, interior: { gendang: g, penyangga: s, pemantok: m, gong, gantungan: t, pemantokGong: mg, reyong, petuk, baleReyong: b, tabuh } } = p;
+  const { footprint: { side }, wall, interior: { gendang: g, penyangga: s, pemantok: m, gong, gantungan: t, pemantokGong: mg, reyong, petuk, baleReyong: b, tabuh, kenceng, rincik, meja } } = p;
   const innerHalf = side / 2 - wall.recess - wall.thickness;
   const maxDiameter = Math.max(g.diameter.mame, g.diameter.nine);
   const minDiameter = Math.min(g.diameter.mame, g.diameter.nine);
@@ -53,6 +53,13 @@ function validateInterior(p) {
   const petukLeft = mameEnd - b.gendangGap - baleLen(r1, r2) - b.between - baleLen(r3, r4) - petuk.gap - petuk.diameter;
   if (petukLeft < -innerHalf) fail('petuk: melewati dinding kiri');
   if (tabuh.wrapRadius <= tabuh.radius) fail('tabuh: lilitan harus lebih besar dari gagang');
+  for (const [nama, c] of [['kenceng', kenceng], ['rincik', rincik]]) {
+    if (c.boss >= c.diameter) fail(`${nama}: tonjolan harus lebih kecil dari lempeng`);
+    if (!Number.isInteger(c.pairs) || c.pairs < 1) fail(`${nama}: jumlah pasang harus bilangan bulat minimal 1`);
+  }
+  if (meja.top >= meja.height) fail('meja: daun meja harus lebih tipis dari tinggi meja');
+  const { top } = interiorLayout(p).meja;
+  if (top.position[2] + top.size[2] / 2 > innerHalf) fail('meja: melewati dinding depan');
 }
 
 export function validateParams(p) {

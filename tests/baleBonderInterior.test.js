@@ -34,6 +34,13 @@ test('nilai acuan (params default)', () => {
   expect(L.reyongs[0].radius).toBeCloseTo(0.115, 6); expect(L.reyongs[2].depth).toBeCloseTo(0.097, 6);
   near(L.petuk.base, [-2.935, 0.965, -3.245]); expect(L.petuk.radius).toBeCloseTo(0.14, 6);
   near(L.tabuh[0].stick.position, [-1.62, 0.985, -2.955]); near(L.tabuh[2].wrap.position, [-2.815, 0.985, -2.955]);
+  near(L.meja.top.position, [-3.1, 1.3, -2.3775]); near(L.meja.top.size, [0.66, 0.03, 0.815]);
+  expect(L.meja.legs).toHaveLength(4); near(L.meja.legs[0].size, [0.04, 0.32, 0.04]);
+  L.meja.legs.forEach((l) => expect(l.position[1]).toBeCloseTo(1.125, 6));
+  expect(L.cymbals.map((c) => c.id)).toEqual(['kenceng', 'kenceng', 'kenceng', 'kenceng', 'rincik', 'rincik']);
+  near(L.cymbals[0].base, [-3.255, 1.315, -2.61]); near(L.cymbals[3].base, [-2.945, 1.315, -2.3]);
+  near(L.cymbals[4].base, [-3.1775, 1.315, -2.0675]); near(L.cymbals[5].base, [-3.0225, 1.315, -2.0675]);
+  expect(L.cymbals[0].bossRadius).toBeCloseTo(0.07, 6);
 });
 
 describe.each([
@@ -51,6 +58,11 @@ describe.each([
   ['bale reyong tinggi 0,4 dan petuk 0,32', (() => {
     const p = structuredClone(defaultParams);
     p.interior.baleReyong.height = 0.4; p.interior.petuk.diameter = 0.32;
+    return p;
+  })()],
+  ['kenceng 3 pasang dan meja tinggi 0,5', (() => {
+    const p = structuredClone(defaultParams);
+    p.interior.kenceng.pairs = 3; p.interior.meja.height = 0.5;
     return p;
   })()],
 ])('sifat tata letak: %s', (_, p) => {
@@ -127,5 +139,25 @@ describe.each([
       const a = L.reyongs[i], b = L.reyongs[j];
       expect(a.base[0] - a.radius).toBeGreaterThan(b.base[0] + b.radius);
     });
+  });
+  test('meja: tidak menabrak petuk/tabuh, di dalam ruangan, lempeng di atas dan di dalam daun, tidak bertumpuk', () => {
+    const { top } = L.meja;
+    const belakang = top.position[2] - top.size[2] / 2;
+    expect(belakang).toBeGreaterThan(L.petuk.base[2] + L.petuk.radius); // muka depan petuk
+    expect(belakang).toBeGreaterThan(L.tabuh[2].stick.position[2] + p.interior.tabuh.wrapRadius); // muka depan lilitan tabuh petuk
+    expect(top.position[0] - top.size[0] / 2).toBeGreaterThan(-L.innerHalf);
+    expect(top.position[2] + top.size[2] / 2).toBeLessThanOrEqual(L.innerHalf);
+    const atas = top.position[1] + top.size[1] / 2;
+    expect(atas).toBeCloseTo(L.floorY + p.interior.meja.height, 6);
+    L.cymbals.forEach((c) => {
+      expect(c.base[1]).toBeCloseTo(atas, 6);
+      expect(c.base[0] - c.radius).toBeGreaterThan(top.position[0] - top.size[0] / 2);
+      expect(c.base[0] + c.radius).toBeLessThan(top.position[0] + top.size[0] / 2);
+      expect(c.base[2] - c.radius).toBeGreaterThan(belakang);
+      expect(c.base[2] + c.radius).toBeLessThan(top.position[2] + top.size[2] / 2);
+    });
+    L.cymbals.forEach((a, i) => L.cymbals.slice(i + 1).forEach((b) => {
+      expect(Math.hypot(a.base[0] - b.base[0], a.base[2] - b.base[2])).toBeGreaterThanOrEqual(a.radius + b.radius);
+    }));
   });
 });

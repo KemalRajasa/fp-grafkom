@@ -26,9 +26,9 @@ test('identitas dan lima group', () => {
   }
 });
 
-test('Interior: lantai, penyangga, sepasang gendang, pemantok, gantungan gong, gong, kempur, pemukul gong, bale reyong, reyong, petuk, tabuh', () => {
+test('Interior: lantai, penyangga, sepasang gendang, pemantok, gantungan gong, gong, kempur, pemukul gong, bale reyong, reyong, petuk, tabuh, meja kenceng, kenceng, rincik', () => {
   const i = g.getObjectByName('Interior');
-  expect(i.children.map((c) => c.name)).toEqual(['Lantai', 'Penyangga', 'GendangMame', 'GendangNine', 'Pemantok', 'GantunganGong', 'GongBeleq', 'Kempur', 'PemantokGong', 'BaleReyong', 'Reyong', 'Petuk', 'Tabuh']);
+  expect(i.children.map((c) => c.name)).toEqual(['Lantai', 'Penyangga', 'GendangMame', 'GendangNine', 'Pemantok', 'GantunganGong', 'GongBeleq', 'Kempur', 'PemantokGong', 'BaleReyong', 'Reyong', 'Petuk', 'Tabuh', 'MejaKenceng', 'Kenceng', 'Rincik']);
   const lantai = i.getObjectByName('Lantai');
   expect(lantai.userData.id).toBeUndefined();
   expect(box(lantai).min.y).toBeCloseTo(0.965, 3);
@@ -87,6 +87,27 @@ test('reyong dan petuk: id-nya, pencon di atas, berdiri di atas bale reyong / la
   expect(k.max.y).toBeCloseTo(1.115, 3);
 });
 
+test('kenceng dan rincik: id-nya, tonjolan di atas, berdiri di atas meja kenceng', () => {
+  for (const [name, id] of [['MejaKenceng', 'meja-kenceng'], ['Kenceng', 'kenceng'], ['Rincik', 'rincik']]) {
+    const ms = meshesIn(name);
+    expect(ms.length).toBeGreaterThan(0);
+    for (const m of ms) expect(m.userData.id).toBe(id);
+  }
+  expect(g.getObjectByName('MejaKenceng').count).toBe(5);
+  expect(meshesIn('Kenceng')).toHaveLength(4);
+  expect(meshesIn('Rincik')).toHaveLength(2);
+  const kc = box(g.getObjectByName('Kenceng'));
+  expect(kc.min.y).toBeCloseTo(1.315, 3);
+  expect(kc.max.y).toBeCloseTo(1.36, 3);
+  expect(kc.min.x).toBeCloseTo(-3.39, 3);
+  expect(kc.max.x).toBeCloseTo(-2.81, 3);
+  expect(kc.min.z).toBeCloseTo(-2.745, 3);
+  expect(kc.max.z).toBeCloseTo(-2.165, 3);
+  const rc = box(g.getObjectByName('Rincik'));
+  expect(rc.min.y).toBeCloseTo(1.315, 3);
+  expect(rc.max.y).toBeCloseTo(1.336, 3);
+});
+
 test('id bagian tetap, tiap mesh punya 4 kunci', () => {
   const ids = new Set();
   g.traverse((o) => {
@@ -95,7 +116,7 @@ test('id bagian tetap, tiap mesh punya 4 kunci', () => {
       ids.add(o.userData.id);
     }
   });
-  expect([...ids].sort()).toEqual(['atap', 'atap-atas', 'bale-reyong', 'dinding', 'gantungan-gong', 'gendang-mame', 'gendang-nine', 'gong-beleq', 'jurai', 'kempur', 'pemantok', 'pemantok-gong', 'penyangga-gendang', 'petuk', 'pondasi', 'reyong', 'tabuh-reyong', 'tiang']);
+  expect([...ids].sort()).toEqual(['atap', 'atap-atas', 'bale-reyong', 'dinding', 'gantungan-gong', 'gendang-mame', 'gendang-nine', 'gong-beleq', 'jurai', 'kempur', 'kenceng', 'meja-kenceng', 'pemantok', 'pemantok-gong', 'penyangga-gendang', 'petuk', 'pondasi', 'reyong', 'rincik', 'tabuh-reyong', 'tiang']);
 });
 
 test('44 tiang; dua tiang tengah depan menjadi kusen', () => {

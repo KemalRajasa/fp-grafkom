@@ -193,7 +193,7 @@ eksterior tidak diubah.
 > ulang lewat `params.js` (`interior`). Perabot di luar daftar ini jangan dibuat tanpa menambahkannya ke sini dulu.
 > Tanpa gambar dari jurnal (hak cipta/lisensi); buka sumber di halaman yang disebut.
 
-Isi: sepasang gendang beleq (mame dan nine) berbaring di penyangga kayu menempel dinding belakang, dua pemantok di lantai depannya; di kanan gendang nine, gantungan kayu berisi gong beleq dan kempur yang tergantung tegak menghadap pintu, dengan dua pemukul gong di lantai depannya. Di kiri gendang mame: dua bale reyong (kotak kayu) berisi masing-masing dua reyong, petuk di lantai di kirinya, dan tiga tabuh di depan.
+Isi: sepasang gendang beleq (mame dan nine) berbaring di penyangga kayu menempel dinding belakang, dua pemantok di lantai depannya; di kanan gendang nine, gantungan kayu berisi gong beleq dan kempur yang tergantung tegak menghadap pintu, dengan dua pemukul gong di lantai depannya. Di kiri gendang mame: dua bale reyong (kotak kayu) berisi masing-masing dua reyong, petuk di lantai di kirinya, dan tiga tabuh di depan. Di dinding kiri, meja kayu rendah memajang dua pasang kenceng dan satu pasang rincik yang diletakkan mendatar, tonjolan menghadap ke atas.
 
 | Bagian | Ukuran di model | Sumber |
 |---|---|---|
@@ -215,6 +215,10 @@ Isi: sepasang gendang beleq (mame dan nine) berbaring di penyangga kayu menempel
 | Pencon dan tinggi petuk | pencon Ø 0,055 m; tinggi 0,115 m; pencon 0,035 m; jarak bale reyong ke petuk 0,2 m | (usul), sebanding reyong 1 |
 | Bale reyong (2) | tinggi 0,25 m; gap 0,05 m; margin 0,02 m tiap sisi; jarak antar bale 0,1 m; dari gendang mame 0,25 m; dari dinding belakang 0,1 m | (usul) |
 | Tabuh (3) | gagang 0,3 m, jari-jari 0,01; lilitan jari-jari 0,02, panjang 0,06 m; 0,15 m di depan kotak/petuk | (usul) |
+| Kenceng (2 pasang) | Ø 0,27 m; tonjolan Ø 0,14 m (tafsiran "luas dalam" 14 cm, lihat keraguan 10); naik 0,015 m; tonjolan 0,03 m | Saputra 2019, Tabel 1 untuk Ø; sisanya (usul) |
+| Rincik (1 pasang) | Ø 0,115 m; tonjolan Ø 0,05 m; naik 0,006 m; tonjolan 0,015 m | Saputra 2019, Tabel 1 untuk Ø; sisanya (usul) |
+| Meja kenceng | tinggi 0,35 m; daun 0,03 m; kaki 0,04 m; jarak antar lempeng dan ke tepi 0,04 m; dari dinding kiri 0,05 m; dari belakang (petuk/tabuh) 0,15 m | (usul) |
+| Jumlah pasangan | kenceng 2, rincik 1 | (usul), lihat keraguan 11 |
 
 Bagian gendang (Saputra 2019, hlm. 61–62): **bantang** (badan tabung, kayu randu), **rampeng** (kulit kambing di kedua
 sisi, lingkar rotan berlapis kulit), **jangat** (tali kulit membujur), **wangkis** (tali kulit melingkari rampeng).
@@ -227,10 +231,12 @@ Mame bunyi tinggi "dag", nine rendah "dug", dimainkan saling imbal.
 3. **Cara penyimpanan gendang** tidak ditemukan sumbernya. → Penyangga kayu dan letaknya adalah **(usul)**.
 4. **Kolom "luas dalam 44 cm"** di Tabel 1 Saputra 2019 belum jelas maknanya. → Tidak dipakai di model.
 5. **Cara memajang gong** tidak ditemukan sumbernya. → Gantungan kayu adalah **(usul)**. Wikipedia menyebut gong dibawa tiga orang saat arak-arakan (https://en.wikipedia.org/wiki/Gendang_beleq).
-6. **Fungsi kempur** tidak diuraikan di Saputra 2019. → TODO.
+6. **Fungsi kempur** tidak ada di Tabel 1 Saputra 2019. → Fungsinya diisi dari Saputra 2019 hlm. 68 (lihat `konten.md`).
 7. **Kolom petuq "20,5 cm"** di posisi kolom pencon tidak masuk akal untuk Ø 28 cm. → Petuk dibuat sebagai reyong yang diperbesar; pencon dan tinggi (usul).
 8. **Nama:** dipakai "Petuk" (ejaan umum; *petuq* = ejaan Sasak). Saputra 2019 menulis "oncer atau petuq"; ada sumber lain yang memisahkan oncer dan petuk (https://indonesian-traditional-art.blogspot.com/2010/08/gendang-beleq.html).
 9. **Jumlah reyong:** hanya 4 dari 9 reyong Sanggar Mertaq Mi yang dibuat, karena sajian "biasanya" memakai dua pemain × dua reyong.
+10. **"Luas dalam" kenceng 14 cm** ditafsirkan sebagai diameter tonjolan tengah (usul tafsiran).
+11. **Jumlah kenceng** tidak disebut sumber ("semakin banyak kenceng semakin ramai"), jadi 2 pasang kenceng + 1 pasang rincik (usul). Saputra 2019 juga menulis *rinciq*.
 
 ### Sumber
 - Saputra, G. A. M. (2019). Kajian Instrumentasi dan Organologi Gendang Beleq Sanggar Mertaq Mi Lombok Tengah.

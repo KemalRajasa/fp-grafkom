@@ -5,7 +5,7 @@ import { getPartInfo } from '../../content/konten.js';
 import { interiorLayout, FLOOR_LIFT } from './interiorLayout.js';
 import { buildGendang } from './gendangBeleq.js';
 import { buildGong } from './gong.js';
-import { buildPencon } from './pencon.js';
+import { buildPencon, buildCymbal } from './pencon.js';
 
 const NAMA = 'Bale Bonder';
 const info = (id) => getPartInfo(NAMA, id);
@@ -83,10 +83,19 @@ function buildTabuh(L, mats) {
   return g;
 }
 
+function buildCymbals(L, id, name, mats) {
+  const data = info(id);
+  const g = namedGroup(name);
+  g.userData = { ...data };
+  L.cymbals.filter((c) => c.id === id).forEach((c, i) => g.add(buildCymbal(c, mats.bronze, data, `${name}${i + 1}`)));
+  return g;
+}
+
 /**
  * Lantai, penyangga, sepasang gendang beleq (mame dan nine), dua pemantok di lantai depannya,
  * gantungan dengan gong beleq dan kempur, dua pemukul gong,
- * dua bale reyong berisi masing-masing dua reyong, petuk di lantai, dan tiga tabuh.
+ * dua bale reyong berisi masing-masing dua reyong, petuk di lantai, tiga tabuh,
+ * dan meja kenceng di dinding kiri berisi kenceng dan rincik yang diletakkan mendatar.
  */
 export function buildInterior(p, mats) {
   const g = namedGroup('Interior');
@@ -110,5 +119,10 @@ export function buildInterior(p, mats) {
   g.add(buildReyong(L, mats));
   g.add(buildPencon(L.petuk, mats.bronze, info('petuk'), 'Petuk'));
   g.add(buildTabuh(L, mats));
+  const meja = createInstancedBoxes([L.meja.top, ...L.meja.legs], mats.wood, info('meja-kenceng'));
+  meja.name = 'MejaKenceng';
+  g.add(meja);
+  g.add(buildCymbals(L, 'kenceng', 'Kenceng', mats));
+  g.add(buildCymbals(L, 'rincik', 'Rincik', mats));
   return g;
 }
