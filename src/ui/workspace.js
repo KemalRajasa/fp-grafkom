@@ -172,6 +172,7 @@ export function createWorkspaceUI({
   onSolarHour,
   onExposure,
   onToggleDebug,
+  onFullscreenChange = () => {},
 }) {
   const els = {
     introKicker: document.getElementById('intro-kicker'),
@@ -195,6 +196,8 @@ export function createWorkspaceUI({
     walkBtn: document.getElementById('walk-button'),
     dayNightBtn: document.getElementById('day-night'),
     resetBtn: document.getElementById('reset-camera'),
+    fullscreenBtn: document.getElementById('fullscreen-button'),
+    exitFullscreenBtn: document.getElementById('exit-fullscreen'),
     zoomInBtn: document.getElementById('zoom-in'),
     zoomOutBtn: document.getElementById('zoom-out'),
     lightLabel: document.getElementById('light-label'),
@@ -341,6 +344,35 @@ export function createWorkspaceUI({
     onExposure(v);
   });
 
+  function syncFullscreenState(on) {
+    document.body.classList.toggle('stage-fullscreen', on);
+    els.fullscreenBtn?.setAttribute('aria-pressed', String(on));
+    onFullscreenChange(on);
+  }
+
+  async function toggleFullscreen(force) {
+    const want = force ?? !document.body.classList.contains('stage-fullscreen');
+    if (want) {
+      syncFullscreenState(true);
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        try { await document.documentElement.requestFullscreen(); } catch {}
+      }
+    } else {
+      syncFullscreenState(false);
+      if (document.fullscreenElement && document.exitFullscreen) {
+        try { await document.exitFullscreen(); } catch {}
+      }
+    }
+  }
+
+  els.fullscreenBtn?.addEventListener('click', () => toggleFullscreen(true));
+  els.exitFullscreenBtn?.addEventListener('click', () => toggleFullscreen(false));
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && document.body.classList.contains('stage-fullscreen')) {
+      syncFullscreenState(false);
+    }
+  });
+
   document.getElementById('help-button').addEventListener('click', () => els.helpDialog.showModal());
   document.getElementById('references-button').addEventListener('click', () => els.refDialog.showModal());
   for (const dlg of [els.helpDialog, els.refDialog]) {
@@ -387,11 +419,13 @@ export function createWorkspaceUI({
       onSolarHour(night ? 16.32 : 18.15);
     },
     toggleLang,
+    toggleFullscreen,
+    isFullscreen: () => document.body.classList.contains('stage-fullscreen'),
     isDialogOpen: () => els.helpDialog.open || els.refDialog.open,
     stepSolarAuto(dt) {
       if (!solarAuto) return null;
       const next = solarHour + dt * 0.6;
-      return next > 18.5 ? 5.5 : next;
+      return next > 19.5 ? 5.5 : next;
     },
   };
 }

@@ -38,6 +38,11 @@ export function createEnvironment(scene, renderer, { bounds }) {
   const hemi = new THREE.HemisphereLight(0xbcd7ff, 0x5a5030, 0.9);
   scene.add(hemi);
 
+  // Cahaya bulan lembut saat senja/malam agar pemukiman dan vegetasi tetap jelas terlihat.
+  const moonLight = new THREE.DirectionalLight(0x9bb8e8, 0);
+  moonLight.position.set(18, 28, 22);
+  scene.add(moonLight);
+
   const groundGeo = new THREE.PlaneGeometry(GROUND_SIZE, GROUND_SIZE);
   const uv = groundGeo.attributes.uv;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * GROUND_SIZE, uv.getY(i) * GROUND_SIZE); // UV dalam meter
@@ -57,8 +62,10 @@ export function createEnvironment(scene, renderer, { bounds }) {
     sun.intensity = v.sunIntensity;
     sun.color.setHex(v.sunColor);
     sun.visible = v.sunIntensity > 0;
-    hemi.intensity = v.hemiIntensity;
-    renderer.toneMappingExposure = v.exposure;
+    const nightFactor = Math.max(0, Math.min(1, (1.2 - v.sunIntensity) / 1.2));
+    moonLight.intensity = nightFactor * 0.72;
+    hemi.intensity = Math.max(v.hemiIntensity, 0.42);
+    renderer.toneMappingExposure = Math.max(v.exposure, 0.50);
   }
 
   function update(dt) {

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { createEnvironment } from './scene/environment.js';
+import { buildSettlementDecorations } from './scene/settlement.js';
 import { createCameraControls } from './interaction/controls.js';
 import { createVillage } from './scene/village.js';
 import { createViews } from './interaction/views.js';
@@ -30,7 +31,15 @@ export function onUpdate(fn) {
 
 const village = createVillage();
 scene.add(village.group);
-const environment = createEnvironment(scene, renderer, { bounds: village.bounds });
+const decorations = buildSettlementDecorations();
+scene.add(decorations.group);
+
+// Perluas kotak bayangan agar pagar, batu jalan, dan pepohonan NTB ikut melempar bayangan tajam.
+const envBounds = village.bounds.clone().union(new THREE.Box3(
+  new THREE.Vector3(-16, 0, -17),
+  new THREE.Vector3(16, 9, 12),
+));
+const environment = createEnvironment(scene, renderer, { bounds: envBounds });
 // Tekstur dimuat di latar belakang; sampai selesai (atau bila gagal) material tampil dengan warna polos.
 loadTextures(getMaterials(), { anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
 
@@ -90,6 +99,7 @@ function setTourState(on) {
 
 function applySolarHour(hours) {
   environment.setTimeOfDay(hours / 24);
+  decorations.updateTimeOfDay(environment.sun.intensity);
   ui.setSolarHour(hours, renderer.toneMappingExposure);
 }
 
@@ -131,6 +141,7 @@ const ui = createWorkspaceUI({
   onSolarHour: applySolarHour,
   onExposure: (val) => { renderer.toneMappingExposure = val; },
   onToggleDebug: (on) => { debugOverlay.visible = on; },
+  onFullscreenChange: resizeViewport,
 });
 
 const controls = createCameraControls(camera, renderer, {
@@ -165,6 +176,8 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'KeyR') { setTourState(false); controls.selectView(activeView.id); }
   if (e.code === 'KeyN') ui.toggleDayNight();
   if (e.code === 'KeyL') ui.toggleLang();
+  if (e.code === 'KeyG') ui.toggleFullscreen();
+  if (e.code === 'Escape' && ui.isFullscreen()) ui.toggleFullscreen(false);
 });
 
 // Hentikan tur otomatis saat kanvas digeser manual.
