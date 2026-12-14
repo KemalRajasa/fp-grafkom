@@ -51,20 +51,20 @@ function buildPathways(mats, rng) {
 
   const dirtMat = mats.earth;
   const pathStrips = [
-    // Cabang Barat → tangga depan Bale Tani (x = -6.45, z = 0)
-    { position: [-3.25, 0.008, 0], size: [6.5, 0.016, 1.55] },
-    // Cabang Utara → muka pondasi Bale Bonder (x = 0, z = -5.16)
-    { position: [0, 0.008, -2.6], size: [1.75, 0.016, 5.2] },
-    // Cabang Timur → tangga depan Bale Lumbung (x = +6.80, z = 0)
-    { position: [3.4, 0.008, 0], size: [6.8, 0.016, 1.55] },
+    // Cabang Barat → tangga depan Bale Tani (x = -8.75, z = 0)
+    { position: [-4.4, 0.008, 0], size: [8.8, 0.016, 1.75] },
+    // Cabang Utara → tangga depan Bale Bonder (x = 0, z = -5.98)
+    { position: [0, 0.008, -3.0], size: [1.9, 0.016, 6.0] },
+    // Cabang Timur → tangga & batur depan Bale Lumbung (x = +9.30, z = 0)
+    { position: [4.65, 0.008, 0], size: [9.3, 0.016, 1.75] },
     // Jalur masuk Selatan dari gerbang dusun menuju pelataran tengah
-    { position: [0, 0.008, 6.2], size: [2.05, 0.016, 12.4] },
+    { position: [0, 0.008, 7.2], size: [2.25, 0.016, 14.4] },
   ];
   const dirtMesh = createInstancedBoxes(pathStrips, dirtMat);
   dirtMesh.name = 'LandasanJalan';
   g.add(dirtMesh);
 
-  const plazaGeo = new THREE.CylinderGeometry(3.1, 3.25, 0.018, 28);
+  const plazaGeo = new THREE.CylinderGeometry(3.5, 3.65, 0.018, 28);
   const plaza = new THREE.Mesh(plazaGeo, dirtMat);
   plaza.name = 'PelataranTengah';
   plaza.position.set(0, 0.009, 0);
@@ -116,12 +116,12 @@ function buildPathways(mats, rng) {
     }
   };
 
-  laySteppingPath(-2.9, 0, -6.35, 0, 1.15, 0.48); // ke Bale Tani
-  laySteppingPath(0, -2.9, 0, -5.05, 1.35, 0.48); // ke Bale Bonder
-  laySteppingPath(2.9, 0, 6.7, 0, 1.15, 0.48); // ke Bale Lumbung
-  laySteppingPath(0, 2.9, 0, 11.8, 1.55, 0.52); // jalur masuk Selatan
+  laySteppingPath(-3.3, 0, -8.65, 0, 1.35, 0.52); // ke Bale Tani
+  laySteppingPath(0, -3.3, 0, -5.85, 1.45, 0.5); // ke tangga depan Bale Bonder
+  laySteppingPath(3.3, 0, 9.15, 0, 1.35, 0.52); // ke Bale Lumbung
+  laySteppingPath(0, 3.3, 0, 13.8, 1.75, 0.56); // jalur masuk Selatan
 
-  for (const [ringR, n, sz] of [[0.7, 6, 0.28], [1.65, 14, 0.32], [2.65, 22, 0.28], [3.05, 32, 0.14]]) {
+  for (const [ringR, n, sz] of [[0.8, 6, 0.3], [1.9, 14, 0.34], [3.0, 24, 0.3], [3.45, 36, 0.15]]) {
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2 + rng() * 0.12;
       const r = ringR + (rng() - 0.5) * 0.1;
@@ -169,10 +169,10 @@ function buildSettlementFeatures(mats) {
   const g = namedGroup('ElemenPemukiman');
   const lights = [];
 
-  const X_OUT = 13.6;
-  const Z_BACK = -15.4;
-  const Z_FRONT = 9.2;
-  const GATE_HALF = 2.2;
+  const X_OUT = 17.6;
+  const Z_BACK = -19.2;
+  const Z_FRONT = 11.2;
+  const GATE_HALF = 2.5;
 
   const stoneCurbs = [
     { position: [0, 0.16, Z_BACK], size: [2 * X_OUT + 0.4, 0.32, 0.38] },
@@ -230,7 +230,7 @@ function buildSettlementFeatures(mats) {
 
   // Sudut Lesung & Alu (alat penumbuk padi komunal Sasak).
   const lesungGroup = namedGroup('LesungKomunal');
-  lesungGroup.position.set(-5.9, 0, -5.8);
+  lesungGroup.position.set(-7.6, 0, -7.2);
   lesungGroup.rotation.y = Math.PI / 5;
   const pad = createInstancedBoxes([{ position: [0, 0.02, 0], size: [2.2, 0.04, 1.4] }], mats.stone);
   const trough = createInstancedBoxes([
@@ -248,6 +248,8 @@ function buildSettlementFeatures(mats) {
     new THREE.LatheGeometry([
       new THREE.Vector2(0, 0), new THREE.Vector2(0.14, 0.02), new THREE.Vector2(0.23, 0.22),
       new THREE.Vector2(0.19, 0.4), new THREE.Vector2(0.12, 0.48), new THREE.Vector2(0.14, 0.52),
+      new THREE.Vector2(0.122, 0.522), new THREE.Vector2(0.104, 0.48), new THREE.Vector2(0.165, 0.38),
+      new THREE.Vector2(0.2, 0.22), new THREE.Vector2(0.12, 0.03), new THREE.Vector2(0, 0.03),
     ], 16),
     mats.clay,
   );
@@ -258,7 +260,7 @@ function buildSettlementFeatures(mats) {
 
   // Sudut kerajinan & kayu bakar di dekat Bale Lumbung.
   const craftGroup = namedGroup('SudutKerajinan');
-  craftGroup.position.set(6.3, 0, -5.6);
+  craftGroup.position.set(8.0, 0, -7.0);
   craftGroup.rotation.y = -Math.PI / 6;
   const rackBoxes = createInstancedBoxes([
     { position: [0, 0.02, 0], size: [1.9, 0.04, 1.3] },
@@ -287,9 +289,9 @@ function buildSettlementFeatures(mats) {
 
   // Obor bambu penerang halaman di gerbang dan persimpangan jalur.
   const torchCoords = [
-    [-1.45, Z_FRONT - 0.6], [1.45, Z_FRONT - 0.6],
-    [-2.5, 2.7], [2.5, 2.7],
-    [-2.5, -3.2], [2.5, -3.2],
+    [-1.75, Z_FRONT - 0.6], [1.75, Z_FRONT - 0.6],
+    [-3.1, 3.2], [3.1, 3.2],
+    [-3.1, -3.7], [3.1, -3.7],
   ];
   const torchStalks = [];
   const torchCups = [];
@@ -606,11 +608,11 @@ function buildShrubsAndGrass(mats, rng) {
   const g = namedGroup('SemakDanRumput');
 
   const shrubCoords = [
-    [-12.4, 8.2, 0.9], [-9.2, 8.3, 0.7], [-4.5, 8.4, 0.65],
-    [4.6, 8.4, 0.68], [9.4, 8.3, 0.78], [12.3, 8.2, 0.9],
-    [-12.6, -3.5, 0.85], [-12.5, 3.6, 0.75],
-    [12.5, -3.6, 0.85], [12.6, 3.5, 0.8],
-    [-5.0, -14.1, 0.95], [5.2, -14.1, 0.9],
+    [-16.2, 10.2, 1.0], [-11.8, 10.3, 0.8], [-5.6, 10.4, 0.72],
+    [5.8, 10.4, 0.75], [12.0, 10.3, 0.85], [16.1, 10.2, 1.0],
+    [-16.5, -4.5, 0.95], [-16.4, 4.8, 0.85],
+    [16.4, -4.6, 0.95], [16.5, 4.6, 0.88],
+    [-6.6, -17.8, 1.05], [6.8, -17.8, 1.0],
   ];
   const shrubGeo = new THREE.DodecahedronGeometry(0.55, 1);
   const shrubMesh = new THREE.InstancedMesh(shrubGeo, mats.foliageShrub, shrubCoords.length * 3);
@@ -643,20 +645,20 @@ function buildShrubsAndGrass(mats, rng) {
   const tufts = [];
 
   const inClearZone = (x, z) => {
-    if (Math.hypot(x, z) < 3.6) return true;
-    if (Math.abs(z) < 1.25 && x > -7.2 && x < 7.5) return true;
-    if (Math.abs(x) < 1.35 && z > -6.0 && z < 12.2) return true;
-    if (x > -12.2 && x < -6.2 && Math.abs(z) < 3.6) return true;
-    if (Math.abs(x) < 4.5 && z > -13.6 && z < -4.6) return true;
-    if (x > 6.4 && x < 11.6 && Math.abs(z) < 2.6) return true;
-    if (Math.hypot(x + 5.9, z + 5.8) < 1.6) return true;
-    if (Math.hypot(x - 6.3, z + 5.6) < 1.5) return true;
+    if (Math.hypot(x, z) < 4.1) return true;
+    if (Math.abs(z) < 1.45 && x > -9.2 && x < 9.6) return true;
+    if (Math.abs(x) < 1.6 && z > -7.2 && z < 14.5) return true;
+    if (x > -15.6 && x < -7.6 && Math.abs(z) < 5.2) return true; // Bale Tani
+    if (Math.abs(x) < 6.2 && z > -17.4 && z < -5.2) return true; // Bale Bonder
+    if (x > 7.8 && x < 15.0 && Math.abs(z) < 3.4) return true; // Bale Lumbung
+    if (Math.hypot(x + 7.6, z + 7.2) < 1.8) return true;
+    if (Math.hypot(x - 8.0, z + 7.0) < 1.7) return true;
     return false;
   };
 
-  for (let i = 0; i < 420; i++) {
-    const cx = (rng() - 0.5) * 44;
-    const cz = (rng() - 0.5) * 42 - 2;
+  for (let i = 0; i < 460; i++) {
+    const cx = (rng() - 0.5) * 52;
+    const cz = (rng() - 0.5) * 50 - 2;
     if (inClearZone(cx, cz)) continue;
     const blades = 3 + Math.floor(rng() * 3);
     for (let b = 0; b < blades; b++) {
@@ -726,26 +728,26 @@ export function buildSettlementDecorations() {
   root.add(settlement.group);
 
   const trees = namedGroup('PepohonanNTB');
-  addLontarTree(trees, mats, -14.8, -12.8, 8.6, 0.35, -0.2, rng);
-  addLontarTree(trees, mats, 14.8, -11.5, 9.2, -0.3, -0.25, rng);
-  addLontarTree(trees, mats, 15.6, 6.2, 7.8, 0.25, 0.3, rng);
-  addLontarTree(trees, mats, -15.8, -4.8, 7.4, -0.2, 0.15, rng);
-  addLontarTree(trees, mats, 8.2, -16.8, 8.4, 0.15, -0.3, rng);
+  addLontarTree(trees, mats, -18.8, -16.2, 9.6, 0.4, -0.22, rng);
+  addLontarTree(trees, mats, 18.8, -14.8, 10.2, -0.35, -0.25, rng);
+  addLontarTree(trees, mats, 19.4, 7.6, 8.8, 0.25, 0.3, rng);
+  addLontarTree(trees, mats, -19.8, -5.8, 8.4, -0.22, 0.15, rng);
+  addLontarTree(trees, mats, 10.4, -20.8, 9.4, 0.15, -0.3, rng);
 
-  addCoconutTree(trees, mats, -15.2, 6.8, 7.2, -0.9, 0.6, rng);
-  addCoconutTree(trees, mats, 13.8, -15.6, 7.8, 0.8, -0.7, rng);
-  addCoconutTree(trees, mats, -7.8, -16.6, 6.9, -0.5, -0.8, rng);
-  addCoconutTree(trees, mats, 15.2, -2.5, 6.6, 0.9, 0.2, rng);
+  addCoconutTree(trees, mats, -19.2, 8.2, 8.2, -1.0, 0.65, rng);
+  addCoconutTree(trees, mats, 17.8, -19.6, 8.8, 0.85, -0.75, rng);
+  addCoconutTree(trees, mats, -10.2, -20.6, 7.9, -0.55, -0.85, rng);
+  addCoconutTree(trees, mats, 19.2, -3.2, 7.6, 0.95, 0.22, rng);
 
-  addBananaClump(trees, mats, -12.6, -5.8, rng);
-  addBananaClump(trees, mats, 12.2, 5.4, rng);
-  addBananaClump(trees, mats, -12.2, 5.6, rng);
-  addBananaClump(trees, mats, 12.2, -6.4, rng);
+  addBananaClump(trees, mats, -16.4, -7.2, rng);
+  addBananaClump(trees, mats, 16.0, 6.8, rng);
+  addBananaClump(trees, mats, -16.0, 7.0, rng);
+  addBananaClump(trees, mats, 16.0, -7.8, rng);
 
-  addBambooClump(trees, mats, -11.4, -14.6, rng);
-  addBambooClump(trees, mats, 11.4, -14.8, rng);
-  addBambooClump(trees, mats, -14.6, 1.8, rng);
-  addBambooClump(trees, mats, 14.5, 1.8, rng);
+  addBambooClump(trees, mats, -14.8, -18.2, rng);
+  addBambooClump(trees, mats, 14.8, -18.4, rng);
+  addBambooClump(trees, mats, -18.6, 2.2, rng);
+  addBambooClump(trees, mats, 18.5, 2.2, rng);
 
   root.add(trees);
   root.add(buildShrubsAndGrass(mats, rng));

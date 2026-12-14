@@ -68,6 +68,7 @@ export function validateParams(p) {
 
   if (!Number.isInteger(posts.perSide) || posts.perSide % 2 !== 0) fail('jumlah tiang per sisi harus bilangan genap');
   if (posts.perSide < 4) fail('jumlah tiang per sisi minimal 4');
+  if (p.stairs && (!Number.isInteger(p.stairs.count) || p.stairs.count < 2)) fail('tangga: jumlah anak tangga minimal 2');
 
   const spacing = (side - posts.size) / (posts.perSide - 1);
   if (door.width / 2 + posts.size > 1.5 * spacing - posts.size / 2) fail('kusen pintu menumpuk tiang di sebelahnya');

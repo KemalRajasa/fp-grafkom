@@ -81,5 +81,10 @@
 | pintu | Pintu ruang padi | Lawang alang | Bukaan kecil tinggi berpintu anyaman bambu berpalang silang untuk memasukkan dan mengambil hasil panen padi |
 | atap | Atap alang-alang lengkung | Atap alang | Atap ikonik melengkung lancip dengan rok bawah mengembang yang melindungi badan lumbung dan kolong dari hujan serta panas |
 | lantai-lumbung | Lantai ruang simpan | Lantai alang | Lantai papan kayu di atas panggung tempat menumpuk hasil panen padi |
+| tangga-lumbung | Tangga bambu | Tangga alang | Tangga bambu sandar yang dipasang saat memasukkan atau mengambil hasil panen padi lewat pintu atas |
+| ikatan-padi | Tumpukan ikatan padi | Pare | Ikatan tangkai padi hasil panen yang ditumpuk berlapis di dalam ruang simpan lumbung |
+| karung-beras | Karung beras | Karung beras | Karung penyimpanan cadangan beras dan gabah keluarga |
+| bakul-padi | Bakul & nyiru | Bakul / nyiru | Wadah anyaman bambu dan tampah untuk menakar, menampi, dan mengangkut gabah |
+| guci-benih | Guci penyimpan benih | Tempayan | Wadah tanah liat untuk menyimpan benih padi dan bahan pangan kering agar terlindung dari hama |
 
 

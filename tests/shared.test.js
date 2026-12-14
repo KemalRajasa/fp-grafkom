@@ -69,7 +69,8 @@ test('getMaterials singleton dengan semua slot', () => {
   const m = getMaterials();
   expect(getMaterials()).toBe(m);
   expect(Object.keys(m).sort()).toEqual(['bamboo', 'bronze', 'clay', 'cloth', 'earth', 'ember', 'ground', 'iron', 'leather', 'plaster', 'skin', 'sootClay', 'stone', 'thatch', 'thatchUnder', 'wood', 'woodDark']);
-  // benda putar terbuka (periuk, tempayan) harus terlihat dari dalam
+  // benda putar terbuka (periuk, tempayan, bakul bambu) harus terlihat dari dalam
+  expect(m.bamboo.side).toBe(THREE.DoubleSide);
   expect(m.clay.side).toBe(THREE.DoubleSide);
   expect(m.sootClay.side).toBe(THREE.DoubleSide);
   expect(m.iron.side).toBe(THREE.DoubleSide);

@@ -11,8 +11,8 @@ const fwd = { ...NONE, forward: true };
 
 test('konfigurasi sesuai spesifikasi', () => {
   expect(C).toMatchObject({
-    eyeHeight: 1.6, walkSpeed: 1.4, runSpeed: 3.0, accel: 8, radius: 0.3, maxDt: 0.1,
-    maxStep: 0.4, kneeOffset: 0.05, headClear: 0.15, minEye: 0.6, eyeRate: 10, sideRay: 0.5,
+    eyeHeight: 1.53, walkSpeed: 3.2, runSpeed: 6.0, accel: 24, radius: 0.28, maxDt: 0.1,
+    maxStep: 0.48, kneeOffset: 0.05, headClear: 0.12, minEye: 0.6, eyeRate: 14, sideRay: 0.5,
   });
 });
 
@@ -53,14 +53,14 @@ test('diagonal tidak lebih cepat', () => {
 
 test('tertahan dinding, kecepatan sumbu itu nol', () => {
   const box = { minX: -1, maxX: 1, minZ: -1, maxZ: 1 };
-  let t = { x: 0, z: 1.35, y: 0, eye: 1.6, vx: 0, vz: 0 };
+  let t = { x: 0, z: 1.35, y: 0, eye: C.eyeHeight, vx: 0, vz: 0 };
   for (let i = 0; i < 30; i++) t = updateWalkState(t, fwd, 0.016, C, boxWorld([box]));
   // Sinar badan: berhenti dalam satu langkah dari jarak radius, tidak pernah menembus.
-  expect(t.z).toBeGreaterThanOrEqual(1.3 - 1e-9);
-  expect(t.z).toBeLessThan(1.3 + 0.03);
+  expect(t.z).toBeGreaterThanOrEqual(1 + C.radius - 1e-9);
+  expect(t.z).toBeLessThan(1 + C.radius + 0.03);
   expect(t.vz).toBe(0);
   expect(t.y).toBe(0);
-  expect(t.eye).toBeCloseTo(1.6, 6);
+  expect(t.eye).toBeCloseTo(C.eyeHeight, 6);
 });
 
 test('levelCamera: arah hadap dipertahankan saat kamera orbit (urutan XYZ) diratakan', () => {

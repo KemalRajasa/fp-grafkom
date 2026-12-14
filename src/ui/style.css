@@ -587,9 +587,31 @@ body.night .status-dot { background: var(--sasak-gold); }
   background: rgba(22, 45, 56, 0.88);
   color: #fbfcf9;
   font: 500 11.5px/1.55 ui-monospace, Consolas, monospace;
+  white-space: pre-line;
   pointer-events: none;
 }
 .walk-hud[hidden] { display: none !important; }
+
+.walk-crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(251, 252, 249, 0.9);
+  background: rgba(201, 152, 62, 0.85);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 7;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+.walk-crosshair.ready {
+  transform: scale(1.65);
+  background: #ffd27a;
+}
+.walk-crosshair[hidden] { display: none !important; }
 
 /* Dialog Modal */
 dialog {

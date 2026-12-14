@@ -52,13 +52,20 @@ function buildStructure(p, mats) {
     return { position: [x, (y0 + top) / 2, z], size: [f, top - y0, f] };
   });
 
-  // Balok atas keliling, di atas dinding.
+  // Balok atas keliling, di atas dinding, plus belandar melintang untuk menopang keluquq & belanjaq (tidak melayang saat potong atap).
   const yb = wallTop + f / 2;
+  const innerD = fp.depth - 2 * wall.thickness;
+  const zPetaran = innerD / 2 - p.interior.petaranDepth;
+  const q = p.interior.keluquq;
+  const beamSpanX = fp.width + 2 * o + f;
   items.push(
-    { position: [0, yb, halfD + o], size: [fp.width + 2 * o + f, f, f] },
-    { position: [0, yb, -halfD - o], size: [fp.width + 2 * o + f, f, f] },
+    { position: [0, yb, halfD + o], size: [beamSpanX, f, f] },
+    { position: [0, yb, -halfD - o], size: [beamSpanX, f, f] },
     { position: [halfW + o, yb, 0], size: [f, f, fp.depth + 2 * o + f] },
     { position: [-halfW - o, yb, 0], size: [f, f, fp.depth + 2 * o + f] },
+    { position: [0, yb, zPetaran - q.bearerRadius], size: [beamSpanX, f, f * 0.8] },
+    { position: [0, yb, zPetaran - q.depth + q.bearerRadius], size: [beamSpanX, f, f * 0.8] },
+    { position: [0, yb, p.interior.kitchen.belanjaq.z], size: [beamSpanX, f, f * 0.8] },
   );
 
   // Kusen atas pintu; ambang dan kusen atas jendela.

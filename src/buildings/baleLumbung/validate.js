@@ -51,6 +51,7 @@ export function validateParams(p) {
 
   if (!Number.isInteger(berugaq.slatCount) || berugaq.slatCount < 4) fail('berugaq: jumlah bilah minimal 4');
   if (!Number.isInteger(structure.joistCount) || structure.joistCount < 2) fail('rangka: jumlah gelagar minimal 2');
+  if (p.ladder && (!Number.isInteger(p.ladder.rungCount) || p.ladder.rungCount < 3)) fail('tangga: jumlah anak tangga minimal 3');
 
   return p;
 }

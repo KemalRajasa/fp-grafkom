@@ -11,7 +11,7 @@ export const VIEW_CONFIG = {
   maxDistance: 40, // m
   distanceFactor: 1.5, // jarak awal = minDistance × faktor ini
   cameraHeight: 4.5, // m: tinggi kamera awal di tampilan bangunan
-  overview: { position: [0, 9, 20], target: [0, 1.5, -3], maxOffset: 3, roamOffset: 15, minDistance: 12, maxDistance: 50 },
+  overview: { position: [0, 10.5, 24], target: [0, 2.0, -3.5], maxOffset: 4, roamOffset: 15, minDistance: 12, maxDistance: 56 },
 };
 
 function overviewView({ overview, minY, maxY }) {

@@ -13,8 +13,8 @@ test('geguluq: 4 tiang tegak di sudut, dari lantai sampai puncak bilah', () => {
   expect(B.posts).toHaveLength(4);
   B.posts.forEach((c) => {
     expect(c.radius).toBeCloseTo(0.03, 3);
-    expect(c.length).toBeCloseTo(1.34, 3);
-    expect(c.position[1]).toBeCloseTo(1.87, 3);
+    expect(c.length).toBeCloseTo(1.32, 3);
+    expect(c.position[1]).toBeCloseTo(1.86, 3);
     near(c.direction, [0, 1, 0]);
   });
   expect([...new Set(B.posts.map((c) => c.position[0].toFixed(3)))].sort()).toEqual(['1.780', '2.670']);
@@ -26,7 +26,7 @@ test('geguluq: 10 bilah para-para sejajar sumbu z', () => {
   B.slats.forEach((c) => {
     near(c.direction, [0, 0, 1]);
     expect(c.length).toBeCloseTo(1.8, 3);
-    expect(c.position[1]).toBeCloseTo(2.52, 3);
+    expect(c.position[1]).toBeCloseTo(2.5, 3);
     expect(c.position[2]).toBeCloseTo(-0.45, 3);
   });
   expect(B.slats[0].position[0]).toBeCloseTo(1.77, 3);
@@ -35,15 +35,15 @@ test('geguluq: 10 bilah para-para sejajar sumbu z', () => {
 
 test('geguluq: dua bakul di sepertiga panjang, di atas bilah', () => {
   expect(B.baskets).toHaveLength(2);
-  near(B.baskets[0], [2.225, 2.54, -0.75]);
-  near(B.baskets[1], [2.225, 2.54, -0.15]);
+  near(B.baskets[0], [2.225, 2.52, -0.75]);
+  near(B.baskets[1], [2.225, 2.52, -0.15]);
 });
 
 test('balai dan kasur: kasur duduk di atas balai, dikecilkan inset', () => {
-  near(B.board.position, [2.225, 1.425, -0.45]);
+  near(B.board.position, [2.225, 1.495, -0.45]);
   near(B.board.size, [0.95, 0.05, 1.8]);
-  near(B.mattress.size, [0.89, 0.08, 1.74]);
-  expect(B.mattress.position[1]).toBeCloseTo(1.49, 3);
+  near(B.mattress.size, [0.89, 0.1, 1.74]);
+  expect(B.mattress.position[1]).toBeCloseTo(1.57, 3);
   expect(B.mattress.position[0]).toBeCloseTo(2.225, 3);
   expect(B.mattress.position[2]).toBeCloseTo(-0.45, 3);
 });
@@ -53,5 +53,5 @@ test('benda ikut lantai bila dalemRise diubah', () => {
   p.interior.dalemRise = 0.3;
   const W = bedroomLayout(p);
   expect(W.floorY).toBeCloseTo(1.05, 3);
-  expect(W.board.position[1]).toBeCloseTo(1.275, 3);
+  expect(W.board.position[1]).toBeCloseTo(1.345, 3);
 });
