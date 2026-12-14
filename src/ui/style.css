@@ -632,6 +632,52 @@ dialog a { font-size: 12px; font-weight: 600; color: var(--sasak-nila); }
 
 .hidden { display: none !important; }
 
+/* Layar penuh khusus tampilan 3D */
+body.stage-fullscreen .sasak-ribbon,
+body.stage-fullscreen .topbar,
+body.stage-fullscreen .sidebar,
+body.stage-fullscreen .stage-heading,
+body.stage-fullscreen .view-switch,
+body.stage-fullscreen .scene-caption,
+body.stage-fullscreen .environment-panel,
+body.stage-fullscreen .toolbar,
+body.stage-fullscreen .gesture-hint {
+  display: none;
+}
+body.stage-fullscreen .workspace {
+  display: block;
+  height: 100svh;
+}
+body.stage-fullscreen .stage {
+  height: 100svh;
+}
+body.stage-fullscreen #app {
+  inset: 0;
+}
+.exit-fullscreen-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 30;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: rgba(22, 45, 56, 0.78);
+  color: #fbfcf9;
+  font-size: 11.5px;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(251, 252, 249, 0.22);
+}
+.exit-fullscreen-btn:hover { background: var(--sasak-nila); }
+.exit-fullscreen-btn svg {
+  width: 14px; height: 14px; fill: none; stroke: currentColor;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+body.stage-fullscreen .exit-fullscreen-btn { display: inline-flex; }
+
 /* Responsif Tablet & Ponsel */
 @media (max-width: 1150px) {
   .workspace { grid-template-columns: 295px minmax(0, 1fr); }
