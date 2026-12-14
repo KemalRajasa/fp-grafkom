@@ -21,7 +21,7 @@ const len = (v) => Math.hypot(...v);
 const component = (arr, k) => [...arr].filter((_, i) => i % 3 === k);
 
 test('ringHeights memuat titik kunci, naik, sejumlah segmen + 1', () => {
-  for (const h of [2.1, 3.4, 4.6, 5.2]) {
+  for (const h of [2.85, 4.15, 5.35, 5.95]) {
     expect(D.ringHeights.some((r) => Math.abs(r - h) < 1e-9)).toBe(true);
   }
   expect([...D.ringHeights].sort((a, b) => a - b)).toEqual(D.ringHeights);
@@ -39,11 +39,11 @@ test('semua bagian: angka hingga, indeks valid', () => {
     expect(Math.max(...p.indices)).toBeLessThan(p.positions.length / 3);
   }
   const ys = component(D.top.positions, 1);
-  expect(Math.max(...ys)).toBeCloseTo(5.2, 6);
-  expect(Math.min(...ys)).toBeCloseTo(2.1, 6);
+  expect(Math.max(...ys)).toBeCloseTo(5.95, 6);
+  expect(Math.min(...ys)).toBeCloseTo(2.85, 6);
 });
 
-test('sudut tepi atap ada di (±3.9, 2.1, 2.75) dan (±3.9, 2.1, −2.75)', () => {
+test('sudut tepi atap ada di (±3.9, 2.85, 2.75) dan (±3.9, 2.85, −2.75)', () => {
   const n = D.top.positions.length / 3;
   const has = (x, y, z) => {
     for (let i = 0; i < n; i++) {
@@ -52,7 +52,7 @@ test('sudut tepi atap ada di (±3.9, 2.1, 2.75) dan (±3.9, 2.1, −2.75)', () =
     }
     return false;
   };
-  for (const x of [-3.9, 3.9]) for (const z of [2.75, -2.75]) expect(has(x, 2.1, z)).toBe(true);
+  for (const x of [-3.9, 3.9]) for (const z of [2.75, -2.75]) expect(has(x, 2.85, z)).toBe(true);
 });
 
 test('normal atas menghadap atas dan keluar, bawah menghadap bawah', () => {
@@ -68,16 +68,16 @@ test('tidak ada segitiga degenerat', () => {
   for (const name of PARTS) for (const t of tris(D[name])) expect(len(normal(t)) / 2).toBeGreaterThan(1e-8);
 });
 
-test('gable: segitiga tegak di x = ±1,75 dari y 4,6 sampai 5,2', () => {
+test('gable: segitiga tegak di x = ±1,75 dari y 5,35 sampai 5,95', () => {
   const xs = new Set(component(D.gable.positions, 0).map((v) => Math.abs(v).toFixed(6)));
   expect([...xs]).toEqual(['1.750000']);
   const ys = component(D.gable.positions, 1);
-  expect(Math.min(...ys)).toBeCloseTo(4.6, 6);
-  expect(Math.max(...ys)).toBeCloseTo(5.2, 6);
+  expect(Math.min(...ys)).toBeCloseTo(5.35, 6);
+  expect(Math.max(...ys)).toBeCloseTo(5.95, 6);
 });
 
 test('bawah = atas digeser −tebal', () => {
   const t = defaultParams.roof.thickness;
-  expect(Math.min(...component(D.bottom.positions, 1))).toBeCloseTo(2.1 - t, 6);
-  expect(Math.max(...component(D.bottom.positions, 1))).toBeCloseTo(5.2 - t, 6);
+  expect(Math.min(...component(D.bottom.positions, 1))).toBeCloseTo(2.85 - t, 6);
+  expect(Math.max(...component(D.bottom.positions, 1))).toBeCloseTo(5.95 - t, 6);
 });

@@ -2,6 +2,7 @@
 import { test, expect, vi } from 'vitest';
 import * as THREE from 'three';
 import { createCameraControls } from '../src/interaction/controls.js';
+import { WALK_CONFIG } from '../src/interaction/walk.js';
 import { createViews } from '../src/interaction/views.js';
 import { buildingBoxes, minCameraHeight, GUARD_CONFIG } from '../src/interaction/cameraGuard.js';
 import { createVillage } from '../src/scene/village.js';
@@ -109,7 +110,7 @@ test('F saat meluncur: luncuran dibatalkan, masuk mode jalan', () => {
   pressF();
   run(1.5);
   expect(controls.mode()).toBe('walk');
-  expect(camera.position.y).toBeCloseTo(1.6, 6);
+  expect(camera.position.y).toBeCloseTo(WALK_CONFIG.eyeHeight, 6);
 });
 
 test('keluar mode jalan dari dekat rumah: meluncur kembali ke tampilan aktif tanpa lompatan', () => {
@@ -134,15 +135,15 @@ test('penjaga mengangkat kamera di atas tetangga, lalu kamera turun lagi', () =>
   const { camera, controls } = setup();
   const rig = controls.orbit.object;
   expect(rig).not.toBe(camera);
-  rig.position.set(0, 2.5, -15); // tepat di belakang Bale Bonder (2,5 m masih dalam batas sudut orbit)
+  rig.position.set(0, 3.0, -18); // tepat di belakang Bale Bonder (jarak ≥ minDistance, 3,0 m dalam batas sudut orbit)
   controls.update(1 / 60);
-  expect(camera.position.y).toBeGreaterThanOrEqual(minCameraHeight(0, -15, boxes, GUARD_CONFIG) - 1e-9);
-  expect(camera.position.y).toBeGreaterThan(3); // jelas terangkat dari 2,5 m
-  expect(rig.position.y).toBeCloseTo(2.5, 6);
+  expect(camera.position.y).toBeGreaterThanOrEqual(minCameraHeight(0, -18, boxes, GUARD_CONFIG) - 1e-9);
+  expect(camera.position.y).toBeGreaterThan(4); // jelas terangkat dari 3,0 m
+  expect(rig.position.y).toBeCloseTo(3.0, 6);
   lookingAt(camera, view('desa').target);
-  rig.position.set(0, 2.5, 12);
+  rig.position.set(0, 3.0, 14);
   controls.update(1 / 60);
-  expect(camera.position.y).toBeCloseTo(2.5, 6);
+  expect(camera.position.y).toBeCloseTo(3.0, 6);
 });
 
 test('geser dibatasi sesuai tampilan aktif; kamera orbit ikut bergeser', () => {
@@ -177,7 +178,7 @@ test('sisa gerak damping tidak menggeser tujuan luncuran', () => {
 
 // --- Masuk mode jalan dari atas rumah (Review Focus 4) ---
 const tani = village.buildings.find((b) => b.userData.id === 'baleTani');
-const overPetaran = () => tani.localToWorld(new THREE.Vector3(0.1, 3, 1.95)); // di atas petaran, di dalam denah
+const overPetaran = () => tani.localToWorld(new THREE.Vector3(0.1, 4.2, 1.95)); // di atas petaran (melewati atap), di dalam denah
 
 test('F di atas petaran saat atap dipotong: berdiri di lantai itu, posisi xz tetap', () => {
   const { camera, controls, pressF, run } = setup();
@@ -189,7 +190,7 @@ test('F di atas petaran saat atap dipotong: berdiri di lantai itu, posisi xz tet
     camera.position.copy(p);
     pressF();
     expect(controls.mode()).toBe('walk');
-    expect(camera.position.y).toBeCloseTo(0.6 + 1.6, 1);
+    expect(camera.position.y).toBeCloseTo(0.6 * tani.scale.y + WALK_CONFIG.eyeHeight, 1);
     expect(camera.position.x).toBeCloseTo(p.x, 2);
     expect(camera.position.z).toBeCloseTo(p.z, 2);
   } finally {
@@ -203,7 +204,7 @@ test('F di atas atap yang masih terlihat: didorong ke luar bangunan, mata seting
   run(1.5);
   camera.position.copy(overPetaran());
   pressF();
-  expect(camera.position.y).toBeCloseTo(1.6, 6);
+  expect(camera.position.y).toBeCloseTo(WALK_CONFIG.eyeHeight, 6);
   const box = computeColliders([tani])[0];
   const { x, z } = camera.position;
   const inside = x > box.minX && x < box.maxX && z > box.minZ && z < box.maxZ;

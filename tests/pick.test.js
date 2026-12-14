@@ -36,8 +36,8 @@ test('atap disembunyikan: sinar yang sama memilih benda interior (bukan atap)', 
   setCutaway([b], true);
   expect(pickAt(0, 0.8).part.id).toBe('anak-tangga');
   expect(pickAt(1.77, -0.45).part.id).toBe('geguluq');
-  expect(pickAt(2.225, -0.75).part.id).toBe('kasur');
-  expect(pickAt(-2.475, -1.74).part.id).toBe('sempare');
+  expect(pickAt(2.225, -0.45).part.id).toBe('kasur');
+  expect(pickAt(-2.475, -1.15).part.id).toBe('sempare');
   setCutaway([b], false);
 });
 

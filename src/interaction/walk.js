@@ -1,19 +1,19 @@
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
 
-/** Mode jalan untuk merekam video demo. Semua angka bisa disetel di sini. */
+/** Mode jalan orang pertama (tinggi pria Indonesia rata-rata 165 cm: mata 1,53 m + ruang kepala 0,12 m). */
 export const WALK_CONFIG = {
-  eyeHeight: 1.6, // m
-  walkSpeed: 1.4, // m/s
-  runSpeed: 3.0, // m/s
-  accel: 8, // 1/s: semakin besar, semakin cepat mencapai kecepatan target
-  radius: 0.3, // m: jari-jari badan untuk tabrakan
+  eyeHeight: 1.53, // m (tinggi badan ~165 cm)
+  walkSpeed: 3.2, // m/s (gerak jalan responsif sesuai skala desa)
+  runSpeed: 6.0, // m/s (lari cepat)
+  accel: 24, // 1/s: responsif saat mulai dan berhenti
+  radius: 0.28, // m: jari-jari badan untuk tabrakan & pintu tradisional
   maxDt: 0.1, // s: lonjakan waktu frame di-clamp (mis. setelah pindah tab)
   bounds: { minX: -40, maxX: 40, minZ: -40, maxZ: 40 },
-  maxStep: 0.4, // m: undakan/anak tangga tertinggi yang dinaiki otomatis (undakan tertinggi di desa: 0,35)
+  maxStep: 0.48, // m: undakan/anak tangga tertinggi yang dinaiki otomatis (termasuk undakan terskala & tangga Bale Bonder)
   kneeOffset: 0.05, // m: sinar badan di atas lantai + maxStep + ini (lebih tinggi dari apa pun yang bisa dinaiki)
-  headClear: 0.15, // m: jarak aman mata ke langit-langit
-  minEye: 0.6, // m: mata minimal di atas lantai (menunduk/merangkak lewat pintu rendah)
-  eyeRate: 10, // 1/s: seberapa cepat tinggi mata menuju tinggi targetnya
+  headClear: 0.12, // m: jarak aman mata ke langit-langit (1,53 + 0,12 = 1,65 m)
+  minEye: 0.6, // m: mata minimal di atas lantai (menunduk melewati pintu rendah)
+  eyeRate: 14, // 1/s: seberapa cepat tinggi mata menuju tinggi targetnya
   sideRay: 0.5, // × radius: sinar badan samping di kiri-kanan arah gerak
 };
 
@@ -167,6 +167,18 @@ export function createWalkController(camera, domElement, { getWorld, getStart, c
     exit() { if (controls.isLocked) controls.unlock(); },
     isActive: () => active,
     onChange: (cb) => listeners.push(cb),
+    /** Pindahkan pemain seketika ke posisi lantai tertentu (mis. naik/turun tangga Bale Lumbung). */
+    teleport(x, y, z, yaw = null) {
+      const world = getWorld();
+      const ceil = world.ceilingAt(x, z, y + 0.05);
+      const eye = Math.min(y + config.eyeHeight, ceil - config.headClear);
+      state = { x, z, y, eye: Math.max(y + config.minEye, eye), vx: 0, vz: 0 };
+      camera.position.set(state.x, state.eye, state.z);
+      if (yaw != null) {
+        camera.rotation.reorder('YXZ');
+        camera.rotation.set(0, yaw, 0, 'YXZ');
+      }
+    },
     update(dt) {
       if (!active) return;
       camera.rotation.reorder('YXZ');

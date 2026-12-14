@@ -68,16 +68,19 @@ function validateKitchen(p) {
   if (!Array.isArray(sh) || sh.length !== 2 || !(sh[0] < sh[1] && sh[1] < k.sempare.height)) {
     bad('tinggi dua rak harus naik dan di bawah tinggi sempare');
   }
-  const lowest = Math.max(k.jangkih.height + topOf(k.periuk.profile), k.jangkih.height + topOf(k.wajan.profile), topOf(k.selau.profile));
-  if (sh[0] <= lowest) bad('rak bawah menabrak tungku, periuk, atau tempayan di bawahnya');
+  const lowest = topOf(k.selau.profile);
+  if (sh[0] - k.sempare.shelfThickness <= lowest) bad('rak bawah menabrak tempayan di bawahnya');
   if (k.sempare.length > dalemDepth) bad('sempare lebih panjang dari bale-dalem');
+  const zDalemFront = zBack + dalemDepth;
   for (const z of jz) {
-    if (z - k.jangkih.sizeZ / 2 < zBack || z + k.jangkih.sizeZ / 2 > zEnd) bad('tungku keluar dari lajur sempare');
+    if (z - k.jangkih.sizeZ / 2 < zBack || z + k.jangkih.sizeZ / 2 > zDalemFront) bad('tungku keluar dari zona bale-dalem');
+    if (z - k.jangkih.sizeZ / 2 < zEnd) bad('tungku bertabrakan dengan rak sempare');
   }
   if (k.selau.z - maxR(k.selau.profile) < zBack || k.selau.z + maxR(k.selau.profile) > zEnd) bad('tempayan keluar dari lajur sempare');
 
   const b = k.belanjaq;
-  if (yD + b.bottom + topOf(b.profile) >= under(b.x, b.z)) bad('belanjaq menembus atap');
+  const belanjaqCeil = Math.min(plinth.height + wall.height, under(b.x, b.z));
+  if (yD + b.bottom + topOf(b.profile) >= belanjaqCeil) bad('belanjaq menembus balok atas atau atap');
 
   const a = k.ampera;
   if (a.x + a.width / 2 >= iv.divider.x - iv.divider.thickness) bad('peti ampera menembus sekat kamar');

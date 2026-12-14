@@ -6,13 +6,13 @@ import { namedGroup } from '../shared/parts.js';
 
 /**
  * Tata letak desa: bangunan mengelilingi halaman, fasad (+Z lokal) menghadap pusat. Rotasi hanya kelipatan 90°
- * agar kotak tabrakan tetap pas. Satu-satunya daftar bangunan; tampilan, tombol, tabrakan, dan bayangan diturunkan
- * dari sini.
+ * agar kotak tabrakan tetap pas. Skala tiap bangunan disesuaikan terhadap tinggi manusia rata-rata Indonesia (165 cm).
+ * Satu-satunya daftar bangunan; tampilan, tombol, tabrakan, dan bayangan diturunkan dari sini.
  */
 export const VILLAGE_LAYOUT = [
-  { id: 'baleTani', build: buildBaleTani, position: [-9, 0, 0], rotationY: Math.PI / 2 },
-  { id: 'baleBonder', build: buildBaleBonder, position: [0, 0, -9], rotationY: 0 },
-  { id: 'baleLumbung', build: buildBaleLumbung, position: [9, 0, 0], rotationY: -Math.PI / 2 },
+  { id: 'baleTani', build: buildBaleTani, position: [-11.5, 0, 0], rotationY: Math.PI / 2, scale: 1.08 },
+  { id: 'baleBonder', build: buildBaleBonder, position: [0, 0, -11.5], rotationY: 0, scale: 1.15 },
+  { id: 'baleLumbung', build: buildBaleLumbung, position: [11.5, 0, 0], rotationY: -Math.PI / 2, scale: 1.0 },
 ];
 
 /**
@@ -26,6 +26,7 @@ export function createVillage() {
     const object = entry.build();
     object.position.set(...entry.position);
     object.rotation.y = entry.rotationY;
+    if (entry.scale && entry.scale !== 1) object.scale.setScalar(entry.scale);
     group.add(object);
     buildings.push(object);
   }

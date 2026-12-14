@@ -27,7 +27,7 @@
         </span>
       </a>
       <nav class="topnav" aria-label="Utilitas dan bahasa">
-        <button id="lang-toggle" class="lang-toggle" type="button" aria-pressed="false" title="Alihkan Bahasa Indonesia / Basa Sasak (L)">
+        <button id="lang-toggle" class="lang-toggle" type="button" aria-pressed="false" title="Alihkan Bahasa Indonesia / Basa Sasak (B)">
           <span class="lang-code active" id="lang-pill-id">ID</span>
           <span class="lang-divider" aria-hidden="true">/</span>
           <span class="lang-code" id="lang-pill-sas">SAS</span>
@@ -94,8 +94,9 @@
         </div>
 
         <div id="app"></div>
+        <div id="walk-crosshair" class="walk-crosshair" aria-hidden="true" hidden></div>
         <div id="walk-hud" class="walk-hud" role="status" aria-live="polite" hidden>
-          MODE JALAN · WASD / Panah: jalan · Shift: lari · Mouse: menoleh · C: potong atap · F / Esc: keluar
+          MODE JALAN · WASD: jalan · Shift: lari · L: lampu pemain · C: potong atap · F / Esc: keluar
         </div>
 
         <div id="view-switch" class="view-switch" role="group" aria-label="Pilih tampilan bangunan"></div>
@@ -113,7 +114,7 @@
             <div class="solar-ticks" aria-hidden="true"><span>06</span><span>09</span><span>12</span><span>15</span><span>19</span></div>
             <button id="solar-cycle" type="button" aria-pressed="false">Siklus matahari otomatis</button>
             <button id="debug-helpers" type="button" aria-pressed="false">Tampilkan kotak batas &amp; sumbu</button>
-            <small>Mata pengunjung mode jalan 160 cm; menunduk otomatis melewati pintu rendah Bale Tani.</small>
+            <small>Tinggi badan mode jalan 165 cm (mata 153 cm); masuk lewat pintu Bale Tani, tangga Bale Bonder, dan tangga Bale Lumbung (klik / E).</small>
           </div>
         </details>
 
@@ -125,6 +126,12 @@
                 <svg class="icon-moon" viewBox="0 0 18 18"><path d="M14.2 11.4A5.8 5.8 0 0 1 6.6 3.8a5.8 5.8 0 1 0 7.6 7.6Z" /></svg>
               </span>
               <span id="light-label">Sore</span>
+            </button>
+            <button id="player-light-button" aria-pressed="false" type="button" title="Lampu pemain / senter (L)">
+              <span class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 18 18"><path d="M6.5 11.5a4 4 0 1 1 5 0c-.6.5-1 1.2-1 2h-3c0-.8-.4-1.5-1-2Z" /><path d="M7.5 15.5h3" /></svg>
+              </span>
+              <span id="player-light-label">Lampu (L)</span>
             </button>
             <button id="cutaway-button" aria-pressed="false" type="button" title="Potong atap (C)">
               <span class="tool-icon" aria-hidden="true">
@@ -173,7 +180,7 @@
         </div>
 
         <p id="gesture-hint" class="gesture-hint">
-          Seret: putar · Gulir: zoom · WASD/klik kanan: geser · Klik komponen: detail · 1–4: bangunan · C: potong atap · F: jalan · G: layar penuh · L: Basa Sasak
+          Seret: putar · Gulir: zoom · WASD/klik kanan: geser · 1–4: bangunan · C: potong atap · F: jalan · L: lampu pemain · G: layar penuh · B: Basa Sasak
         </p>
       </section>
     </main>
@@ -193,9 +200,9 @@
         <dt>Pilih Bangunan &amp; Komponen Arsitektur</dt>
         <dd>Gunakan pemilih tampilan di kanan atas (atau tombol 1–4) untuk berpindah antara Desa, Bale Tani, Bale Bonder, dan Bale Lumbung. Klik komponen langsung pada model 3D atau dari panel kiri untuk menyorot dan membaca fungsinya.</dd>
         <dt>Mode Jalan Orang Pertama (F)</dt>
-        <dd>Tekan F atau tombol Jalan untuk berkeliling desa dengan WASD + Shift (lari). Bale Tani dapat dimasuki lewat pintu depan: undakan dan anak tangga dinaiki otomatis dan kamera menunduk melewati pintu rendah.</dd>
+        <dd>Tekan F atau tombol Jalan untuk berkeliling desa dengan WASD + Shift (lari). Bale Tani dapat dimasuki lewat pintu depan, Bale Bonder lewat tangga batu depan, dan ruang atas Bale Lumbung lewat tangga bambu (arahkan bidikan ke tangga/pintu lalu klik atau tekan E). Tekan L kapan saja untuk menyalakan lampu pemain.</dd>
         <dt>Pintasan Papan Ketik</dt>
-        <dd>1–4: pindah bangunan · C: potong atap · F: masuk/keluar mode jalan · T: tur kamera · N: sore/senja · R: reset kamera · G: layar penuh 3D · L: alihkan bahasa ID/SAS · Esc: tutup dialog / keluar layar penuh.</dd>
+        <dd>1–4: pindah bangunan · C: potong atap · F: masuk/keluar mode jalan · L: lampu pemain · E: naik/turun tangga Bale Lumbung · T: tur kamera · N: sore/senja · R: reset kamera · G: layar penuh 3D · B: alihkan bahasa ID/SAS · Esc: tutup dialog / keluar layar penuh.</dd>
       </dl>
     </dialog>
 

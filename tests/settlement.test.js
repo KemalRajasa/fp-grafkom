@@ -2,6 +2,8 @@ import { test, expect } from 'vitest';
 import * as THREE from 'three';
 import { buildSettlementDecorations } from '../src/scene/settlement.js';
 import { createEnvironment } from '../src/scene/environment.js';
+import { createInteriorLights } from '../src/scene/interiorLights.js';
+import { createVillage } from '../src/scene/village.js';
 
 test('dekorasi lingkungan desa berisi jalan setapak, elemen pemukiman, flora NTB, dan bukit', () => {
   const { group } = buildSettlementDecorations();
@@ -55,4 +57,17 @@ test('environment menyalakan cahaya bulan dan menjaga cahaya malam tetap terliha
   expect(dirLights).toHaveLength(2); // matahari + bulan
   const moon = dirLights.find((l) => l !== env.sun);
   expect(moon.intensity).toBeGreaterThan(0.5);
+});
+
+test('interiorLights menerangi ketiga bangunan dan makin terang saat malam', () => {
+  const v = createVillage();
+  const interior = createInteriorLights(v.buildings);
+  expect(interior.lights).toHaveLength(6);
+
+  interior.updateTimeOfDay(2.5);
+  const daySum = interior.lights.reduce((s, l) => s + l.intensity, 0);
+  interior.updateTimeOfDay(0);
+  const nightSum = interior.lights.reduce((s, l) => s + l.intensity, 0);
+  expect(daySum).toBeGreaterThan(5);
+  expect(nightSum).toBeGreaterThan(daySum * 2.5);
 });

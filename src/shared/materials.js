@@ -24,8 +24,8 @@ const COLORS = {
 // Bahan yang menyala sendiri: [warna, intensitas]. Tanpa tekstur; tetap terlihat di siang hari.
 const EMISSIVE = { ember: [0xff5a14, 2] };
 
-// Benda putar terbuka: bagian dalamnya harus terlihat.
-const DOUBLE_SIDED = new Set(['clay', 'sootClay', 'iron', 'bronze']);
+// Benda putar terbuka (periuk, tempayan, bakul bambu, gong): bagian dalamnya harus terlihat dari segala sudut.
+const DOUBLE_SIDED = new Set(['bamboo', 'clay', 'sootClay', 'iron', 'bronze']);
 
 let materials = null;
 

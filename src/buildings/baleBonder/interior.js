@@ -20,6 +20,7 @@ function buildFloor({ footprint, plinth, wall }, mats) {
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = plinth.height + FLOOR_LIFT;
   floor.receiveShadow = true;
+  floor.userData = { walkable: true };
   return floor;
 }
 

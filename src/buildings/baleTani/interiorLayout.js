@@ -89,10 +89,11 @@ function keluquqLayout(p, innerW, sesangkok) {
   }));
 
   const profiles = makeProfiles(roof, fp);
+  const wallTop = p.plinth.height + p.wall.height;
   const ropes = [];
   for (const x of q.bearerX) {
     for (const z of [zBackEdge + q.bearerRadius, zFrontEdge - q.bearerRadius]) {
-      const top = roofHeightAt(profiles, roof, x, z) - roof.thickness; // sisi bawah atap
+      const top = Math.min(wallTop, roofHeightAt(profiles, roof, x, z) - roof.thickness); // balok belandar / sisi bawah atap
       ropes.push({ position: [x, (yBearer + top) / 2, z], radius: q.ropeRadius, length: top - yBearer, direction: UP });
     }
   }

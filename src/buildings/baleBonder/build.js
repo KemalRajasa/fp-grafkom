@@ -13,12 +13,33 @@ import { getPartInfo } from '../../content/konten.js';
 const NAMA = 'Bale Bonder';
 const info = (id) => getPartInfo(NAMA, id);
 
-/** Pondasi batu: limas persegi terpancung, bawah lebih lebar dari atas. */
-function buildFoundation({ footprint, plinth }, mats) {
+/** Pondasi batu: limas persegi terpancung, bawah lebih lebar dari atas, plus tangga masuk di sisi depan (+Z). */
+function buildFoundation({ footprint, plinth, stairs }, mats) {
   const g = namedGroup('Foundation');
   const half = footprint.side / 2;
   const data = buildFrustumData({ bottomHalf: half + plinth.batter, topHalf: half, bottomY: 0, topY: plinth.height });
-  g.add(meshFromPart(data.sides, mats.stone, info('pondasi')), meshFromPart(data.cap, mats.stone, info('pondasi')));
+  g.add(
+    meshFromPart(data.sides, mats.stone, info('pondasi')),
+    meshFromPart(data.cap, mats.stone, { ...info('pondasi'), walkable: true }),
+  );
+
+  // Tangga batu depan pintu (+Z): tiap undakan menempel rata sampai muka atas pondasi (z = half).
+  const count = stairs?.count ?? 4;
+  const width = stairs?.width ?? 1.2;
+  const tread = stairs?.tread ?? 0.3;
+  const rise = plinth.height / count;
+  const steps = [];
+  for (let i = 0; i < count; i++) {
+    const h = rise * (i + 1);
+    const depth = tread * (count - i);
+    steps.push({
+      position: [0, h / 2, half + depth / 2],
+      size: [width, h, depth],
+    });
+  }
+  const stairMesh = createInstancedBoxes(steps, mats.stone, { ...info('pondasi'), walkable: true });
+  stairMesh.name = 'TanggaDepan';
+  g.add(stairMesh);
   return g;
 }
 

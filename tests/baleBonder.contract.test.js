@@ -40,14 +40,19 @@ test('Interior: lantai, penyangga, sepasang gendang, pemantok, gantungan gong, g
   expect(b.min.y).toBeGreaterThanOrEqual(0.965 - 1e-6);
 });
 
-test('semua mesh gendang memakai id gendangnya; Jangat 12; tidak ada yang walkable/passable', () => {
+test('semua mesh gendang memakai id gendangnya; Jangat 12; hanya lantai & tangga/puncak pondasi yang walkable', () => {
   for (const [name, id] of [['GendangMame', 'gendang-mame'], ['GendangNine', 'gendang-nine']]) {
     const ms = meshesIn(name);
     expect(ms.length).toBeGreaterThan(0);
-    for (const m of ms) expect(m.userData.id).toBe(id);
+    for (const m of ms) {
+      expect(m.userData.id).toBe(id);
+      expect(m.userData.walkable).toBeFalsy();
+      expect(m.userData.passable).toBeFalsy();
+    }
     expect(ms.find((m) => m.name === 'Jangat').count).toBe(12);
   }
-  g.traverse((o) => { if (o.isMesh) { expect(o.userData.walkable).toBeFalsy(); expect(o.userData.passable).toBeFalsy(); } });
+  expect(g.getObjectByName('Foundation').getObjectByName('TanggaDepan').userData.walkable).toBe(true);
+  expect(g.getObjectByName('Interior').getObjectByName('Lantai').userData.walkable).toBe(true);
 });
 
 test('semua mesh gong/kempur memakai id-nya; gong menghadap pintu (+Z) dan tidak tenggelam di dinding', () => {
@@ -125,19 +130,19 @@ test('44 tiang; dua tiang tengah depan menjadi kusen', () => {
   expect(new Set(ps.map(([x, z]) => `${x.toFixed(3)},${z.toFixed(3)}`)).size).toBe(44);
   const front = ps.filter(([, z]) => Math.abs(z - 3.51) < 1e-6).map(([x]) => x);
   expect(front).toHaveLength(12);
-  for (const x of [-0.39, 0.39]) expect(front.some((v) => Math.abs(v - x) < 1e-6)).toBe(true);
-  expect(front.every((v) => Math.abs(v) > 0.36)).toBe(true);
+  for (const x of [-0.615, 0.615]) expect(front.some((v) => Math.abs(v - x) < 1e-6)).toBe(true);
+  expect(front.every((v) => Math.abs(v) > 0.6)).toBe(true);
   expect(instancedById('tiang').map((m) => m.count)).toEqual([44]);
 });
 
 test('rangka atap atas 8 tiang + 8 balok, 4 jurai', () => {
   expect(upperFramePositions(defaultParams)).toHaveLength(8);
-  expect(upperEaveHeight(defaultParams)).toBeCloseTo(5.124, 9);
+  expect(upperEaveHeight(defaultParams)).toBeCloseTo(5.384, 9);
   expect(instancedById('jurai').map((m) => m.count)).toEqual([4]);
   const frame = instancedById('atap-atas');
   expect(frame.map((m) => m.count)).toEqual([16]);
-  expect(box(frame[0]).min.y).toBeCloseTo(4.68, 6); // berdiri di puncak atap utama
-  expect(box(frame[0]).max.y).toBeGreaterThan(5.124 - 0.144); // sampai ke sisi bawah atap atas
+  expect(box(frame[0]).min.y).toBeCloseTo(4.94, 6); // berdiri di puncak atap utama
+  expect(box(frame[0]).max.y).toBeGreaterThan(5.384 - 0.144); // sampai ke sisi bawah atap atas
 });
 
 test('pintu benar-benar terbuka', () => {
@@ -160,7 +165,7 @@ test('muka panel mundur dari tiang', () => {
 test('bounding box ≈ params', () => {
   const b = box(g);
   expect(b.min.y).toBeCloseTo(0, 3);
-  expect(b.max.y).toBeCloseTo(6.0, 1);
+  expect(b.max.y).toBeCloseTo(6.26, 1);
   expect(b.max.x - b.min.x).toBeGreaterThan(9.84);
   expect(b.max.x - b.min.x).toBeLessThan(10.08);
 });
