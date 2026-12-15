@@ -414,7 +414,7 @@ export function createWorkspaceUI({
     },
     setWalkPrompt(promptText, playerLightOn = false, targetReady = false) {
       const lightTag = playerLightOn ? 'NYALA' : 'MATI';
-      const base = `MODE JALAN · WASD: jalan · Shift: lari · L: lampu (${lightTag}) · C: potong atap · F/Esc: keluar`;
+      const base = `MODE JALAN · WASD: jalan · Shift: lari · Klik: info bagian · L: lampu (${lightTag}) · C: potong atap · F/Esc: keluar`;
       els.walkHud.textContent = promptText ? `${base}\n▸ ${promptText}` : base;
       els.walkCrosshair?.classList.toggle('ready', targetReady);
     },

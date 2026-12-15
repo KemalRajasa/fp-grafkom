@@ -1,5 +1,6 @@
 // Mode jalan masuk rumah: raycast ke mesh bangunan sungguhan (Bale Tani dan Bale Bonder).
 import { test, expect } from 'vitest';
+import * as THREE from 'three';
 import { build as buildTani } from '../src/buildings/baleTani/build.js';
 import { build as buildBonder } from '../src/buildings/baleBonder/build.js';
 import { createWalkWorld } from '../src/interaction/walkWorld.js';
@@ -104,4 +105,19 @@ test('kepala tidak menembus atap miring: langit-langit dicek di seluruh lingkar 
   for (const [ox, oz] of [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]]) {
     expect(end.eye, `titik (${ox}, ${oz})`).toBeLessThanOrEqual(world.ceilingAt(end.x + ox, end.z + oz, end.y + C.minEye) - C.headClear + 1e-9);
   }
+});
+
+test('Bale Bonder: berhenti di depan gendang, dan pondasi tidak bisa dipanjat di luar tangga', () => {
+  const bonder = buildBonder();
+  bonder.updateMatrixWorld(true);
+  const w = createWalkWorld([bonder]);
+  const box = new THREE.Box3();
+  for (const n of ['Penyangga', 'GendangMame', 'GendangNine', 'Pemantok']) box.expandByObject(bonder.getObjectByName(n));
+  const dalam = walk(w, { x: 0, z: 6, y: 0, eye: C.eyeHeight }, fwd, 8);
+  expect(dalam.y).toBeCloseTo(0.965, 2);
+  expect(dalam.z).toBeGreaterThan(box.max.z);
+
+  const luar = walk(w, { x: 2, z: 6, y: 0, eye: C.eyeHeight }, fwd, 5);
+  expect(luar.y).toBe(0);
+  expect(luar.z).toBeGreaterThan(3.6);
 });
