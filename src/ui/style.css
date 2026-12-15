@@ -587,26 +587,31 @@ body.night .status-dot { background: var(--sasak-gold); }
   background: rgba(22, 45, 56, 0.88);
   color: #fbfcf9;
   font: 500 11.5px/1.55 ui-monospace, Consolas, monospace;
+  white-space: pre-line;
   pointer-events: none;
 }
 .walk-hud[hidden] { display: none !important; }
 
-/* Titik bidik mode jalan: klik = info bagian yang dibidik. */
-.walk-reticle {
-  display: none;
+.walk-crosshair {
   position: absolute;
   left: 50%;
   top: 50%;
-  z-index: 6;
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
   border-radius: 50%;
-  background: #fbfcf9;
-  box-shadow: 0 0 0 1.5px rgba(22, 45, 56, 0.85);
-  transform: translate(-50%, -50%);
+  border: 2px solid rgba(251, 252, 249, 0.9);
+  background: rgba(201, 152, 62, 0.85);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
   pointer-events: none;
+  z-index: 7;
+  transition: transform 120ms ease, background-color 120ms ease;
 }
-body.walking .walk-reticle { display: block; }
+.walk-crosshair.ready {
+  transform: scale(1.65);
+  background: #ffd27a;
+}
+.walk-crosshair[hidden] { display: none !important; }
 
 /* Kartu info bagian di mode jalan (sidebar tersembunyi saat berjalan). */
 .part-card {
@@ -670,6 +675,52 @@ dialog a { font-size: 12px; font-weight: 600; color: var(--sasak-nila); }
 .ref-card p { margin: 0; font-size: 11.5px; line-height: 1.5; }
 
 .hidden { display: none !important; }
+
+/* Layar penuh khusus tampilan 3D */
+body.stage-fullscreen .sasak-ribbon,
+body.stage-fullscreen .topbar,
+body.stage-fullscreen .sidebar,
+body.stage-fullscreen .stage-heading,
+body.stage-fullscreen .view-switch,
+body.stage-fullscreen .scene-caption,
+body.stage-fullscreen .environment-panel,
+body.stage-fullscreen .toolbar,
+body.stage-fullscreen .gesture-hint {
+  display: none;
+}
+body.stage-fullscreen .workspace {
+  display: block;
+  height: 100svh;
+}
+body.stage-fullscreen .stage {
+  height: 100svh;
+}
+body.stage-fullscreen #app {
+  inset: 0;
+}
+.exit-fullscreen-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 30;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: rgba(22, 45, 56, 0.78);
+  color: #fbfcf9;
+  font-size: 11.5px;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(251, 252, 249, 0.22);
+}
+.exit-fullscreen-btn:hover { background: var(--sasak-nila); }
+.exit-fullscreen-btn svg {
+  width: 14px; height: 14px; fill: none; stroke: currentColor;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+body.stage-fullscreen .exit-fullscreen-btn { display: inline-flex; }
 
 /* Responsif Tablet & Ponsel */
 @media (max-width: 1150px) {

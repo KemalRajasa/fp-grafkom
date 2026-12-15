@@ -26,7 +26,7 @@ test('Interior: lantai bertingkat, tangga, sekat, dapur, kamar gadis, keluquq', 
     ['AnakTangga', 'Dapur', 'KamarGadis', 'Keluquq', 'Lantai', 'LantaiBaleDalem', 'LantaiSesangkok', 'SekatBaleDalem', 'SekatKamar'],
   );
   // Puncak sekat = atas dinding (dapur punya tali belanjaq yang lebih tinggi, jadi bukan seluruh Interior).
-  expect(box(i.getObjectByName('SekatBaleDalem')).max.y).toBeCloseTo(2.1, 2);
+  expect(box(i.getObjectByName('SekatBaleDalem')).max.y).toBeCloseTo(2.85, 2);
   expect(box(i.getObjectByName('LantaiBaleDalem')).max.y).toBeCloseTo(1.2, 2);
 });
 
@@ -77,7 +77,7 @@ test('dinding seragam: semua panel dinding bambu, tidak ada plester', () => {
 test('bounding box ≈ params', () => {
   const b = box(g);
   expect(b.min.y).toBeCloseTo(0, 2);
-  expect(b.max.y).toBeCloseTo(5.2, 1);
+  expect(b.max.y).toBeCloseTo(5.95, 1);
   expect(b.min.x).toBeCloseTo(-3.9, 1);
   expect(b.max.x).toBeCloseTo(3.9, 1);
   expect(b.max.z).toBeCloseTo(2.75, 1);
@@ -175,7 +175,7 @@ test('Dapur: semua puncak benda di bawah sisi bawah atap', () => {
     for (const [x, y, z] of topCorners(box(o))) expect(y, `${o.name} di (${x.toFixed(2)}, ${z.toFixed(2)})`).toBeLessThan(undersideAt(x, z));
   }
   const tali = box(dapur.getObjectByName('TaliBelanjaq'));
-  expect(Math.abs(tali.max.y - undersideAt(-1.3, -1.74))).toBeLessThan(1e-3);
+  expect(Math.abs(tali.max.y - (defaultParams.plinth.height + defaultParams.wall.height))).toBeLessThan(1e-3);
 });
 
 test('Dapur: benda tidak saling tumpang tindih dan tetap di bale-dalem kiri', () => {
@@ -197,7 +197,7 @@ test('Dapur: benda tidak saling tumpang tindih dan tetap di bale-dalem kiri', ()
 test('Dapur: draw call hemat (tiang dan kayu bakar masing-masing satu InstancedMesh)', () => {
   const tiang = dapur.getObjectByName('TiangSempare');
   expect(tiang.isInstancedMesh).toBe(true);
-  expect(tiang.count).toBe(6);
+  expect(tiang.count).toBe(4);
   const kayu = dapur.getObjectByName('KayuBakar');
   expect(kayu.isInstancedMesh).toBe(true);
   expect(kayu.count).toBe(8);
@@ -250,12 +250,12 @@ test('Review Focus 2: keluquq di bawah atap, di atas kusen pintu, di dalam balok
   const bilah = box(keluquq.getObjectByName('BilahKeluquq'));
   expect(bilah.max.y).toBeLessThan(under(0, bilah.max.z));
   const balok = box(keluquq.getObjectByName('BalokKeluquq'));
-  expect(balok.min.y).toBeGreaterThan(1.9);
+  expect(balok.min.y).toBeGreaterThan(2.2);
   for (const b of [bilah, balok]) {
     expect(b.min.x).toBeGreaterThanOrEqual(-2.7 - E);
     expect(b.max.x).toBeLessThanOrEqual(2.7 + E);
   }
-  expect(box(keluquq.getObjectByName('TaliKeluquq')).max.y).toBeCloseTo(under(0, 1.475), 2);
+  expect(box(keluquq.getObjectByName('TaliKeluquq')).max.y).toBeCloseTo(defaultParams.plinth.height + defaultParams.wall.height, 2);
   expect(keluquq.getObjectByName('BilahKeluquq').count).toBe(8);
 });
 
@@ -318,7 +318,7 @@ test('walkable: pondasi, lantai, anak tangga, dan ambang pintu sekat saja; id ba
   const sill = found.find((o) => label(o) === 'AmbangSekat');
   const sb = box(sill);
   expect(sb.max.y).toBeCloseTo(1.2, 3);
-  expect(sb.max.x - sb.min.x).toBeCloseTo(0.7, 3);
+  expect(sb.max.x - sb.min.x).toBeCloseTo(0.85, 3);
 });
 
 test('daun pintu depan bisa dilewati di mode jalan (passable), tetap bisa diklik sebagai pintu', () => {

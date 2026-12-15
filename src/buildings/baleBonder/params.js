@@ -4,17 +4,12 @@
 export const defaultParams = {
   footprint: { side: 7.2 }, // muka luar tiang
   plinth: { height: 0.96, batter: 0.24 }, // batter: bawah lebih lebar, tiap sisi
-  wall: { height: 1.86, thickness: 0.06, recess: 0.06 }, // recess: muka panel di belakang muka tiang
+  stairs: { count: 4, width: 1.55, tread: 0.3 }, // tangga batu di depan pintu (+Z) agar bisa dimasuki
+  wall: { height: 2.12, thickness: 0.06, recess: 0.06 }, // recess: muka panel di belakang muka tiang
   posts: { perSide: 12, size: 0.18 }, // perSide termasuk sudut, harus genap
-  // Lebar bersih di antara kusen. Lebar 0,6 → 0,75 (2026-12-08) agar mode jalan bisa lewat (badan 0,6 m);
-  // lihat reference/README.md §C2.
-  door: { width: 0.75, height: 1.32 },
-  // (usul) Tangga depan: dua balok batu + pondasi = tiga anak tangga setinggi plinth.height / 3. tread = pijakan
-  // yang terlihat, diukur dari muka miring pondasi. 0,35 (bukan 0,30): dengan pijakan 0,30, tepi depan badan mode jalan
-  // sudah di atas muka miring pondasi sebelum naik ke anak tangga kedua, sehingga langkah ditolak.
-  stairs: { width: 1.0, tread: 0.35 },
-  roof: { eaveHeight: 2.28, eaveHalfWidth: 4.68, topHeight: 4.68, topHalfWidth: 1.2, thickness: 0.24 },
-  upperRoof: { gap: 0.3, eaveHalfWidth: 1.8, topHalfWidth: 0.24, apexHeight: 6.0, thickness: 0.144 },
+  door: { width: 1.05, height: 1.8 }, // lebar & tinggi bersih pintu agar sebanding dengan tinggi pemain 165 cm
+  roof: { eaveHeight: 2.54, eaveHalfWidth: 4.68, topHeight: 4.94, topHalfWidth: 1.2, thickness: 0.24 },
+  upperRoof: { gap: 0.3, eaveHalfWidth: 1.8, topHalfWidth: 0.24, apexHeight: 6.26, thickness: 0.144 },
   upperFrame: { halfWidth: 1.08, postsPerSide: 3, size: 0.144 }, // halfWidth: muka luar tiang rangka
   hipRafter: { size: 0.168, extend: 0.3 },
   // Interior: sepasang gendang beleq di penyangga kayu. length/diameter = Saputra 2019 (Sorai 12(2), Tabel 1);

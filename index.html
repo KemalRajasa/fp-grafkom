@@ -27,7 +27,7 @@
         </span>
       </a>
       <nav class="topnav" aria-label="Utilitas dan bahasa">
-        <button id="lang-toggle" class="lang-toggle" type="button" aria-pressed="false" title="Alihkan Bahasa Indonesia / Basa Sasak (L)">
+        <button id="lang-toggle" class="lang-toggle" type="button" aria-pressed="false" title="Alihkan Bahasa Indonesia / Basa Sasak (B)">
           <span class="lang-code active" id="lang-pill-id">ID</span>
           <span class="lang-divider" aria-hidden="true">/</span>
           <span class="lang-code" id="lang-pill-sas">SAS</span>
@@ -94,10 +94,10 @@
         </div>
 
         <div id="app"></div>
+        <div id="walk-crosshair" class="walk-crosshair" aria-hidden="true" hidden></div>
         <div id="walk-hud" class="walk-hud" role="status" aria-live="polite" hidden>
-          MODE JALAN · WASD / Panah: jalan · Shift: lari · Mouse: menoleh · Klik: info bagian · C: potong atap · F / Esc: keluar
+          MODE JALAN · WASD: jalan · Shift: lari · Klik: info bagian · L: lampu pemain · C: potong atap · F / Esc: keluar
         </div>
-        <div id="walk-reticle" class="walk-reticle" aria-hidden="true"></div>
 
         <div id="view-switch" class="view-switch" role="group" aria-label="Pilih tampilan bangunan"></div>
 
@@ -109,12 +109,12 @@
         <details class="environment-panel">
           <summary><span id="env-title">Cahaya &amp; skala</span> <output id="solar-time">16:20</output></summary>
           <div class="environment-options">
-            <label for="solar-hour">Waktu matahari (05:30–18:30)</label>
-            <input id="solar-hour" type="range" min="5.5" max="18.5" step="0.05" value="16.32" />
-            <div class="solar-ticks" aria-hidden="true"><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span></div>
+            <label for="solar-hour">Waktu matahari (05:30–19:30)</label>
+            <input id="solar-hour" type="range" min="5.5" max="19.5" step="0.05" value="16.32" />
+            <div class="solar-ticks" aria-hidden="true"><span>06</span><span>09</span><span>12</span><span>15</span><span>19</span></div>
             <button id="solar-cycle" type="button" aria-pressed="false">Siklus matahari otomatis</button>
             <button id="debug-helpers" type="button" aria-pressed="false">Tampilkan kotak batas &amp; sumbu</button>
-            <small>Mata pengunjung mode jalan 160 cm; menunduk otomatis melewati pintu rendah Bale Tani.</small>
+            <small>Tinggi badan mode jalan 165 cm (mata 153 cm); masuk lewat pintu Bale Tani, tangga Bale Bonder, dan tangga Bale Lumbung (klik / E).</small>
           </div>
         </details>
 
@@ -126,6 +126,12 @@
                 <svg class="icon-moon" viewBox="0 0 18 18"><path d="M14.2 11.4A5.8 5.8 0 0 1 6.6 3.8a5.8 5.8 0 1 0 7.6 7.6Z" /></svg>
               </span>
               <span id="light-label">Sore</span>
+            </button>
+            <button id="player-light-button" aria-pressed="false" type="button" title="Lampu pemain / senter (L)">
+              <span class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 18 18"><path d="M6.5 11.5a4 4 0 1 1 5 0c-.6.5-1 1.2-1 2h-3c0-.8-.4-1.5-1-2Z" /><path d="M7.5 15.5h3" /></svg>
+              </span>
+              <span id="player-light-label">Lampu (L)</span>
             </button>
             <button id="cutaway-button" aria-pressed="false" type="button" title="Potong atap (C)">
               <span class="tool-icon" aria-hidden="true">
@@ -159,6 +165,12 @@
               </span>
               <span id="reset-label">Reset</span>
             </button>
+            <button id="fullscreen-button" title="Layar penuh tampilan 3D (G)" aria-pressed="false" type="button">
+              <span class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 18 18"><path d="M3 7V3h4M11 3h4v4M15 11v4h-4M7 15H3v-4" /></svg>
+              </span>
+              <span id="fullscreen-label">Layar penuh</span>
+            </button>
           </div>
           <label class="exposure-control" for="exposure">
             <span id="exposure-label">Eksposur</span>
@@ -168,10 +180,15 @@
         </div>
 
         <p id="gesture-hint" class="gesture-hint">
-          Seret: putar · Gulir: zoom · WASD/klik kanan: geser · Klik komponen: detail · 1–4: bangunan · C: potong atap · F: jalan · L: Basa Sasak
+          Seret: putar · Gulir: zoom · WASD/klik kanan: geser · 1–4: bangunan · C: potong atap · F: jalan · L: lampu pemain · G: layar penuh · B: Basa Sasak
         </p>
       </section>
     </main>
+
+    <button id="exit-fullscreen" class="exit-fullscreen-btn" type="button" title="Keluar layar penuh (G / Esc)">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3v4H3M11 3v4h4M15 11h-4v4M3 11h4v4" /></svg>
+      <span>Keluar layar penuh</span>
+    </button>
 
     <dialog id="help-dialog">
       <button class="dialog-close" aria-label="Tutup panduan" type="button">×</button>
@@ -183,9 +200,9 @@
         <dt>Pilih Bangunan &amp; Komponen Arsitektur</dt>
         <dd>Gunakan pemilih tampilan di kanan atas (atau tombol 1–4) untuk berpindah antara Desa, Bale Tani, Bale Bonder, dan Bale Lumbung. Klik komponen langsung pada model 3D atau dari panel kiri untuk menyorot dan membaca fungsinya.</dd>
         <dt>Mode Jalan Orang Pertama (F)</dt>
-        <dd>Tekan F atau tombol Jalan untuk berkeliling desa dengan WASD + Shift (lari). Bale Tani dapat dimasuki lewat pintu depan: undakan dan anak tangga dinaiki otomatis dan kamera menunduk melewati pintu rendah.</dd>
+        <dd>Tekan F atau tombol Jalan untuk berkeliling desa dengan WASD + Shift (lari). Bale Tani dapat dimasuki lewat pintu depan, Bale Bonder lewat tangga batu depan, dan ruang atas Bale Lumbung lewat tangga bambu (arahkan bidikan ke tangga/pintu lalu klik atau tekan E). Tekan L kapan saja untuk menyalakan lampu pemain.</dd>
         <dt>Pintasan Papan Ketik</dt>
-        <dd>1–4: pindah bangunan · C: potong atap · F: masuk/keluar mode jalan · T: tur kamera · N: sore/senja · R: reset kamera · L: alihkan bahasa ID/SAS · Esc: tutup dialog.</dd>
+        <dd>1–4: pindah bangunan · C: potong atap · F: masuk/keluar mode jalan · L: lampu pemain · E: naik/turun tangga Bale Lumbung · T: tur kamera · N: sore/senja · R: reset kamera · G: layar penuh 3D · B: alihkan bahasa ID/SAS · Esc: tutup dialog / keluar layar penuh.</dd>
       </dl>
     </dialog>
 
@@ -208,8 +225,8 @@
           <p>Struktur panggung 4 tiang silinder dengan <em>jelepeng</em> anti-tikus, <em>berugaq</em> di kolong, ruang simpan berpintu kecil berpalang silang, dan atap alang-alang melengkung mengembang (Susilo 2019 &amp; 5 foto dokumentasi Desa Sade).</p>
         </div>
         <div class="ref-card">
-          <strong>Tekstur CC0 (Poly Haven &amp; ambientCG)</strong>
-          <p>Thatched Roof 001 A, Bamboo Wall 02, Beige Wall 001, Rough Wood, Ground 037, dan Rock Wall 12 (1K JPG: color, normalGL, roughness).</p>
+          <strong>Tekstur CC0 &amp; Lingkungan Desa Sade</strong>
+          <p>Tekstur Thatched Roof 001 A, Bamboo Wall 02, Beige Wall 001, Rough Wood, Ground 037, dan Rock Wall 12 (Poly Haven &amp; ambientCG); tata pemukiman jalan setapak batu, pagar bambu, lesung komunal, obor, serta flora khas NTB (Lontar, Kelapa, Pisang, Bambu).</p>
         </div>
       </div>
     </dialog>

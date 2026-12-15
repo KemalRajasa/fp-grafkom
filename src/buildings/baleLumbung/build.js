@@ -7,6 +7,7 @@ import { namedGroup, box, meshFromPart } from '../../shared/parts.js';
 import { createInstancedBoxes, createInstancedCylinders } from '../../shared/post.js';
 import { buildFrustumData } from '../../shared/roofMath.js';
 import { boxWithWorldUV } from '../../shared/wallPanel.js';
+import { createVessel } from '../../shared/vessel.js';
 import { getPartInfo } from '../../content/konten.js';
 
 const NAMA = 'Bale Lumbung';
@@ -149,6 +150,42 @@ function buildStructure(p, mats) {
   bgGroup.add(deck);
 
   g.add(bgGroup);
+
+  // 5. Tangga bambu sandar di sisi depan (+Z) melewati bibir rok atap menuju pintu atas lumbung (klik / E untuk naik-turun).
+  if (p.ladder) {
+    const L = p.ladder;
+    const footY = L.railRadius;
+    const topY = st.chamberFloorY + p.door.sill + (L.topOverhang ?? 0.14);
+    const dz = L.topZ - L.footZ;
+    const dy = topY - footY;
+    const len = Math.hypot(dz, dy);
+    const items = [];
+    for (const sx of [-1, 1]) {
+      items.push({
+        position: [sx * (L.width / 2), footY + dy / 2, (L.footZ + L.topZ) / 2],
+        radius: L.railRadius,
+        length: len,
+        direction: [0, dy, dz],
+      });
+    }
+    for (let i = 1; i <= L.rungCount; i++) {
+      const t = (i / (L.rungCount + 1)) * 0.94;
+      items.push({
+        position: [0, footY + dy * t, L.footZ + dz * t],
+        radius: L.rungRadius,
+        length: L.width + L.railRadius * 1.4,
+        direction: [1, 0, 0],
+      });
+    }
+    const ladderMesh = createInstancedCylinders(items, mats.bamboo, {
+      ...info('tangga-lumbung'),
+      teleportTarget: 'baleLumbung',
+      passable: true,
+    });
+    ladderMesh.name = 'TanggaLumbung';
+    g.add(ladderMesh);
+  }
+
   return g;
 }
 
@@ -207,7 +244,7 @@ function buildWalls(p, mats) {
     { position: [0, doorY0 - fs / 2, zFrame], size: [door.width, fs, frameDepth] },
     { position: [0, doorY1 + fs / 2, zFrame], size: [door.width, fs, frameDepth] },
   ];
-  const doorFrame = createInstancedBoxes(frameItems, mats.bamboo, info('pintu'));
+  const doorFrame = createInstancedBoxes(frameItems, mats.bamboo, { ...info('pintu'), teleportTarget: 'baleLumbung' });
   doorFrame.name = 'KusenPintu';
   g.add(doorFrame);
 
@@ -272,10 +309,10 @@ function buildRoof(p, mats) {
   return g;
 }
 
-/** Interior ruang penyimpanan padi di lantai atas (terlihat lewat pintu terbuka atau saat potong atap). */
+/** Interior ruang penyimpanan padi di lantai atas: lantai walkable, bilik bambu, tumpukan padi, karung beras, bakul, guci. */
 function buildInterior(p, mats) {
   const g = namedGroup('Interior');
-  const { roof, chamber, structure } = p;
+  const { roof, chamber, structure, storage } = p;
   const floorY = structure.chamberFloorY;
   const P = makeArchProfile(roof, chamber.depth);
 
@@ -285,7 +322,7 @@ function buildInterior(p, mats) {
   const floor = box(
     floorWidth, chamber.floorThickness, floorDepth, mats.wood,
     [0, floorY - chamber.floorThickness / 2, 0],
-    info('lantai-lumbung'),
+    { ...info('lantai-lumbung'), walkable: true },
   );
   floor.name = 'LantaiLumbung';
   g.add(floor);
@@ -302,6 +339,96 @@ function buildInterior(p, mats) {
     );
     panel.name = name;
     g.add(panel);
+  }
+
+  if (storage) {
+    // 1. Tumpukan ikatan padi (gabah) di sisi kiri & belakang-kiri ruang simpan (meninggalkan ruang berdiri di depan pintu).
+    const r = storage.sheafRadius;
+    const len = storage.sheafLength;
+    const sheaves = [];
+    const ties = [];
+    // 2 tumpukan memanjang sepanjang sisi kiri (z = -0.95 dan z = -0.15), 3 lapis mengerucut.
+    for (const baseZ of [-0.95, -0.15]) {
+      const rows = [
+        { y: floorY + r, xs: [-1.14, -0.91, -0.68] },
+        { y: floorY + r * 2.75, xs: [-1.03, -0.8] },
+        { y: floorY + r * 4.45, xs: [-0.92] },
+      ];
+      for (const row of rows) {
+        for (const x of row.xs) {
+          sheaves.push({ position: [x, row.y, baseZ], radius: r, length: len, direction: [0, 0, 1] });
+          ties.push({ position: [x, row.y, baseZ], radius: r + 0.008, length: 0.04, direction: [0, 0, 1] });
+        }
+      }
+    }
+    const padiGroup = namedGroup('TumpukanPadi');
+    const sheafMesh = createInstancedCylinders(sheaves, mats.thatch, info('ikatan-padi'));
+    sheafMesh.name = 'IkatanPadi';
+    const tieMesh = createInstancedCylinders(ties, mats.woodDark, info('ikatan-padi'));
+    tieMesh.name = 'TaliPadi';
+    padiGroup.add(sheafMesh, tieMesh);
+    g.add(padiGroup);
+
+    // 2. Karung beras/gabah tersusun di sisi belakang-kanan.
+    const sackGroup = namedGroup('KarungBeras');
+    const sackGeo = new THREE.SphereGeometry(storage.sackRadius, 12, 10);
+    sackGeo.scale(1.0, storage.sackHeight / (2 * storage.sackRadius), 0.85);
+    const sackSpecs = [
+      [0.32, floorY + storage.sackHeight * 0.46, -1.04, 0.15],
+      [0.82, floorY + storage.sackHeight * 0.46, -1.02, -0.2],
+      [0.58, floorY + storage.sackHeight * 0.46, -0.64, 0.35],
+      [0.56, floorY + storage.sackHeight * 1.18, -0.96, -0.1],
+    ];
+    const sackMesh = new THREE.InstancedMesh(sackGeo, mats.plaster, sackSpecs.length);
+    sackMesh.name = 'Karung';
+    const sm = new THREE.Matrix4();
+    const sq = new THREE.Quaternion();
+    const up = new THREE.Vector3(0, 1, 0);
+    const sp = new THREE.Vector3();
+    const ss = new THREE.Vector3(1, 1, 1);
+    const neckItems = [];
+    sackSpecs.forEach(([sx, sy, sz, yaw], i) => {
+      sq.setFromAxisAngle(up, yaw);
+      sm.compose(sp.set(sx, sy, sz), sq, ss);
+      sackMesh.setMatrixAt(i, sm);
+      neckItems.push({ position: [sx, sy + storage.sackHeight * 0.48, sz], radius: 0.065, length: 0.07 });
+    });
+    sackMesh.instanceMatrix.needsUpdate = true;
+    sackMesh.castShadow = sackMesh.receiveShadow = true;
+    sackMesh.userData = { ...info('karung-beras') };
+    const necks = createInstancedCylinders(neckItems, mats.leather, info('karung-beras'));
+    necks.name = 'IkatanKarung';
+    sackGroup.add(sackMesh, necks);
+    g.add(sackGroup);
+
+    // 3. Dua bakul anyaman bambu berisi gabah di sisi kanan.
+    const bakulGroup = namedGroup('BakulPadi');
+    const grainFill = [];
+    for (const [bx, bz, idx] of [[0.92, 0.02, 1], [0.92, 0.52, 2]]) {
+      const b = createVessel(storage.basketProfile, mats.bamboo, info('bakul-padi'));
+      b.name = `Bakul${idx}`;
+      b.position.set(bx, floorY, bz);
+      bakulGroup.add(b);
+      grainFill.push({ position: [bx, floorY + 0.26, bz], radius: 0.202, length: 0.06 });
+    }
+    const grains = createInstancedCylinders(grainFill, mats.thatch, info('bakul-padi'));
+    grains.name = 'IsiBakul';
+    bakulGroup.add(grains);
+    g.add(bakulGroup);
+
+    // 4. Guci tanah liat penyimpan benih & nyiru (tampah) bersandar di sudut kanan-depan.
+    const guci = createVessel(storage.jarProfile, mats.clay, info('guci-benih'));
+    guci.name = 'GuciBenih';
+    guci.position.set(0.95, floorY, 0.98);
+    g.add(guci);
+
+    const nyiru = createInstancedCylinders(
+      [{ position: [-1.18, floorY + storage.trayRadius + 0.02, 0.72], radius: storage.trayRadius, length: 0.03, direction: [0.95, 0.25, 0] }],
+      mats.bamboo,
+      info('bakul-padi'),
+    );
+    nyiru.name = 'Nyiru';
+    g.add(nyiru);
   }
 
   return g;

@@ -69,11 +69,12 @@ export function kitchenLayout(p) {
   const embers = j.z.map((z) => ({ position: [xMid, floorY + f.ember[1] / 2, z], size: [...f.ember] }));
   const light = [xMid + j.sizeX / 2 + f.lightOffset, floorY + j.mouthHeight / 2, (j.z[0] + j.z[1]) / 2];
 
-  // Belanjaq: keranjang tergantung tali dari sisi bawah atap.
+  // Belanjaq: keranjang tergantung tali dari balok belandar setinggi puncak dinding (tetap tertambat saat potong atap).
   const b = k.belanjaq;
   const baseY = floorY + b.bottom;
   const ropeBottom = baseY + b.profile.at(-1)[1];
-  const ropeTop = roofHeightAt(makeProfiles(roof, fp), roof, b.x, b.z) - roof.thickness; // sisi bawah atap
+  const wallTop = p.plinth.height + wall.height;
+  const ropeTop = Math.min(wallTop, roofHeightAt(makeProfiles(roof, fp), roof, b.x, b.z) - roof.thickness);
   const rope = {
     position: [b.x, (ropeBottom + ropeTop) / 2, b.z],
     radius: b.ropeRadius, length: ropeTop - ropeBottom, direction: UP,

@@ -167,11 +167,13 @@ export function createWorkspaceUI({
   onToggleCutaway,
   onToggleTour,
   onToggleWalk,
+  onTogglePlayerLight = () => {},
   onResetCamera,
   onZoom,
   onSolarHour,
   onExposure,
   onToggleDebug,
+  onFullscreenChange = () => {},
 }) {
   const els = {
     introKicker: document.getElementById('intro-kicker'),
@@ -190,11 +192,15 @@ export function createWorkspaceUI({
     viewLabel: document.getElementById('view-label'),
     sceneStatus: document.getElementById('scene-status'),
     walkHud: document.getElementById('walk-hud'),
+    walkCrosshair: document.getElementById('walk-crosshair'),
     cutawayBtn: document.getElementById('cutaway-button'),
     tourBtn: document.getElementById('tour-button'),
     walkBtn: document.getElementById('walk-button'),
+    playerLightBtn: document.getElementById('player-light-button'),
     dayNightBtn: document.getElementById('day-night'),
     resetBtn: document.getElementById('reset-camera'),
+    fullscreenBtn: document.getElementById('fullscreen-button'),
+    exitFullscreenBtn: document.getElementById('exit-fullscreen'),
     zoomInBtn: document.getElementById('zoom-in'),
     zoomOutBtn: document.getElementById('zoom-out'),
     lightLabel: document.getElementById('light-label'),
@@ -311,6 +317,7 @@ export function createWorkspaceUI({
   els.cutawayBtn.addEventListener('click', onToggleCutaway);
   els.tourBtn.addEventListener('click', onToggleTour);
   els.walkBtn.addEventListener('click', onToggleWalk);
+  els.playerLightBtn?.addEventListener('click', onTogglePlayerLight);
   els.dayNightBtn.addEventListener('click', () => {
     solarAuto = false;
     els.solarCycle.setAttribute('aria-pressed', 'false');
@@ -339,6 +346,35 @@ export function createWorkspaceUI({
     const v = Number(els.exposure.value);
     els.exposureVal.textContent = v.toFixed(2);
     onExposure(v);
+  });
+
+  function syncFullscreenState(on) {
+    document.body.classList.toggle('stage-fullscreen', on);
+    els.fullscreenBtn?.setAttribute('aria-pressed', String(on));
+    onFullscreenChange(on);
+  }
+
+  async function toggleFullscreen(force) {
+    const want = force ?? !document.body.classList.contains('stage-fullscreen');
+    if (want) {
+      syncFullscreenState(true);
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        try { await document.documentElement.requestFullscreen(); } catch {}
+      }
+    } else {
+      syncFullscreenState(false);
+      if (document.fullscreenElement && document.exitFullscreen) {
+        try { await document.exitFullscreen(); } catch {}
+      }
+    }
+  }
+
+  els.fullscreenBtn?.addEventListener('click', () => toggleFullscreen(true));
+  els.exitFullscreenBtn?.addEventListener('click', () => toggleFullscreen(false));
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && document.body.classList.contains('stage-fullscreen')) {
+      syncFullscreenState(false);
+    }
   });
 
   document.getElementById('help-button').addEventListener('click', () => els.helpDialog.showModal());
@@ -373,10 +409,20 @@ export function createWorkspaceUI({
     setTour(on) {
       els.tourBtn.setAttribute('aria-pressed', String(on));
     },
+    setPlayerLight(on) {
+      els.playerLightBtn?.setAttribute('aria-pressed', String(on));
+    },
+    setWalkPrompt(promptText, playerLightOn = false, targetReady = false) {
+      const lightTag = playerLightOn ? 'NYALA' : 'MATI';
+      const base = `MODE JALAN · WASD: jalan · Shift: lari · Klik: info bagian · L: lampu (${lightTag}) · C: potong atap · F/Esc: keluar`;
+      els.walkHud.textContent = promptText ? `${base}\n▸ ${promptText}` : base;
+      els.walkCrosshair?.classList.toggle('ready', targetReady);
+    },
     setMode(mode) {
       const walking = mode === 'walk';
       document.body.classList.toggle('walking', walking);
       els.walkHud.hidden = !walking;
+      if (els.walkCrosshair) els.walkCrosshair.hidden = !walking;
       els.walkBtn.setAttribute('aria-pressed', String(walking));
       els.sceneStatus.textContent = walking ? 'MODE JALAN AKTIF' : 'MODEL 3D AKTIF';
     },
@@ -387,11 +433,13 @@ export function createWorkspaceUI({
       onSolarHour(night ? 16.32 : 18.15);
     },
     toggleLang,
+    toggleFullscreen,
+    isFullscreen: () => document.body.classList.contains('stage-fullscreen'),
     isDialogOpen: () => els.helpDialog.open || els.refDialog.open,
     stepSolarAuto(dt) {
       if (!solarAuto) return null;
       const next = solarHour + dt * 0.6;
-      return next > 18.5 ? 5.5 : next;
+      return next > 19.5 ? 5.5 : next;
     },
   };
 }

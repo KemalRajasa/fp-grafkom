@@ -26,7 +26,17 @@ test('mesh pickable punya 4 kunci userData dan id bagian tetap', () => {
       ids.add(o.userData.id);
     }
   });
-  expect([...ids].sort()).toEqual(['atap', 'berugaq', 'dinding', 'jelepeng', 'lantai-lumbung', 'pintu', 'pondasi', 'rangka', 'tiang']);
+  expect([...ids].sort()).toEqual([
+    'atap', 'bakul-padi', 'berugaq', 'dinding', 'guci-benih', 'ikatan-padi',
+    'jelepeng', 'karung-beras', 'lantai-lumbung', 'pintu', 'pondasi', 'rangka',
+    'tangga-lumbung', 'tiang',
+  ]);
+});
+
+test('tangga bambu dan kusen pintu menandai teleportTarget, lantai atas walkable', () => {
+  expect(g.getObjectByName('TanggaLumbung').userData.teleportTarget).toBe('baleLumbung');
+  expect(g.getObjectByName('KusenPintu').userData.teleportTarget).toBe('baleLumbung');
+  expect(g.getObjectByName('LantaiLumbung').userData.walkable).toBe(true);
 });
 
 test('4 tiang utama dan 4 jelepeng anti-tikus dalam InstancedMesh', () => {
@@ -88,8 +98,8 @@ test('material dibagi dan jumlah mesh hemat', () => {
       if (o.material) mats.add(o.material);
     }
   });
-  expect(mats.size).toBeLessThanOrEqual(8);
-  expect(meshes).toBeLessThanOrEqual(35);
+  expect(mats.size).toBeLessThanOrEqual(10);
+  expect(meshes).toBeLessThanOrEqual(45);
 });
 
 test('computeColliders menghasilkan satu kotak tabrakan untuk Bale Lumbung', () => {

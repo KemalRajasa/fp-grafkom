@@ -60,7 +60,27 @@ export const defaultParams = {
     frameSize: 0.055, // ukuran kusen kayu/bambu
     thickness: 0.035,
     braceSize: 0.035, // palang silang (X) di daun pintu bambu (ref-3, ref-5)
-    openAngleDeg: 0, // 0 = tertutup (ref-3, ref-4); >0 = terbuka ke dalam (ref-1, ref-2)
+    openAngleDeg: 65, // terbuka ke dalam (ref-1, ref-2) agar interior lumbung terlihat dan bisa dimasuki
+  },
+  // Tangga bambu sandar di sisi depan (+Z) melewati tepi rok atap menuju pintu atas lumbung (klik / E untuk naik-turun).
+  ladder: {
+    width: 0.54, // jarak antar dua batang sisi tangga
+    footZ: 3.68, // ujung bawah tangga di halaman depan (+Z), miring bersih melewati bibir rok atap tanpa tembus
+    topZ: 1.52, // ujung atas bersandar tepat di bingkai bawah pintu atas
+    topOverhang: 0.14, // perpanjangan ujung batang sisi tangga sedikit di atas ambang pintu
+    railRadius: 0.03,
+    rungRadius: 0.02,
+    rungCount: 11,
+  },
+  // Isi ruang penyimpanan padi di dalam Bale Lumbung (tumpukan ikatan padi, karung beras, bakul, guci).
+  storage: {
+    sheafRadius: 0.11,
+    sheafLength: 0.72,
+    sackRadius: 0.23,
+    sackHeight: 0.52,
+    basketProfile: [[0, 0], [0.17, 0.01], [0.22, 0.18], [0.23, 0.34], [0.212, 0.34], [0.202, 0.18], [0.155, 0.025], [0, 0.025]],
+    jarProfile: [[0, 0], [0.13, 0.01], [0.2, 0.2], [0.17, 0.38], [0.11, 0.44], [0.132, 0.48], [0.114, 0.482], [0.096, 0.44], [0.15, 0.36], [0.175, 0.2], [0.11, 0.03], [0, 0.03]],
+    trayRadius: 0.27,
   },
   // Atap alang-alang ikonik berbentuk topi/lengkung lancip dengan tepi bawah mengembang (flare) 360°.
   roof: {

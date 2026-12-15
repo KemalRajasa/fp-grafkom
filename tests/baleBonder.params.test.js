@@ -15,23 +15,16 @@ test('params default valid dan dikembalikan', () => {
   expect(validateParams(defaultParams)).toBe(defaultParams);
 });
 
-test('pintu 0,75 m (bisa dilewati mode jalan) dan tangga (usul)', () => {
-  expect(defaultParams.door.width).toBe(0.75);
-  expect(defaultParams.stairs).toEqual({ width: 1.0, tread: 0.35 });
-});
-
 test.each([
   ['footprint.side', -1, /positif/],
-  ['stairs.width', 0.5, /tangga/],
-  ['plinth.height', 1.5, /tangga/],
   ['posts.perSide', 11, /genap/],
   ['posts.perSide', 2, /tiang/],
   ['door.width', 1.56, /pintu/],
-  ['door.height', 1.74, /pintu/],
+  ['door.height', 2.0, /pintu/],
   ['roof.topHeight', 2.16, /atap/],
   ['roof.topHalfWidth', 4.8, /atap/],
   ['roof.eaveHalfWidth', 3.6, /jorokan/],
-  ['wall.height', 2.16, /atap/],
+  ['wall.height', 2.4, /atap/],
   ['upperRoof.topHalfWidth', 1.92, /atap atas/],
   ['upperRoof.apexHeight', 5.04, /atap atas/],
   ['upperFrame.halfWidth', 1.44, /rangka/],
@@ -45,7 +38,7 @@ test.each([
   ['interior.pemantok.ballRadius', 0.005, /pemantok/], // bulatan harus lebih besar dari gagang
   ['interior.gantungan.gendangGap', 1.0, /gantungan/], // tiang kanan lewat dinding kanan (3,96 > 3,48)
   ['interior.gantungan.ropeOffset', 0.4, /gantungan/], // tali di luar lingkar gong terkecil (0,355)
-  ['interior.gantungan.clearance', 1.0, /gantungan/], // balok atas lewat atas dinding (2,885 >= 2,82)
+  ['interior.gantungan.clearance', 1.3, /gantungan/], // balok atas lewat atas dinding (3,185 >= 3,08)
   ['interior.gong.beleq.pencon', 0.8, /gong/], // pencon lebih besar dari gong
   ['interior.pemantokGong.headRadius', 0.01, /pemukul gong/], // kepala harus lebih besar dari gagang
   ['interior.baleReyong.gendangGap', 1.0, /petuk/], // petuk lewat dinding kiri (−3,825 < −3,48)
