@@ -16,7 +16,7 @@ const COLORS = {
   cloth: 0x7a2e2a, // kain tenun Sasak (kasur)
   skin: 0xe3d3b0, // membran kulit kambing (rampeng gendang)
   leather: 0x6b4a2e, // tali kulit (jangat, wangkis)
-  iron: 0x2f2d2b, // besi (gong beleq, kempur)
+  iron: 0x746c62, // besi (gong beleq, kempur); dibuat cukup terang agar terbaca di ruangan remang
   bronze: 0x6a4e26, // perunggu (reyong, petuk)
   ember: 0x3a1a0a, // bara tungku (menyala sendiri lewat EMISSIVE)
 };
@@ -24,6 +24,8 @@ const COLORS = {
 // Bahan yang menyala sendiri: [warna, intensitas]. Tanpa tekstur; tetap terlihat di siang hari.
 const EMISSIVE = { ember: [0xff5a14, 2] };
 
+// Kekasaran selain 0,9 (default). Besi gong sedikit mengilap supaya lampu ruangan memberi kilap di muka dan pencon.
+const ROUGHNESS = { iron: 0.45 };
 // Benda putar terbuka (periuk, tempayan, bakul bambu, gong): bagian dalamnya harus terlihat dari segala sudut.
 const DOUBLE_SIDED = new Set(['bamboo', 'clay', 'sootClay', 'iron', 'bronze']);
 
@@ -34,7 +36,7 @@ export function getMaterials() {
   if (!materials) {
     materials = {};
     for (const [name, color] of Object.entries(COLORS)) {
-      materials[name] = new THREE.MeshStandardMaterial({ name, color, roughness: 0.9, metalness: 0,
+      materials[name] = new THREE.MeshStandardMaterial({ name, color, roughness: ROUGHNESS[name] ?? 0.9, metalness: 0,
         side: DOUBLE_SIDED.has(name) ? THREE.DoubleSide : THREE.FrontSide });
       const glow = EMISSIVE[name];
       if (glow) { materials[name].emissive.setHex(glow[0]); materials[name].emissiveIntensity = glow[1]; }
